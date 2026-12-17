@@ -116,25 +116,25 @@
   }
   .seccio-titol .num{
     flex-shrink:0;
-    width:44px;height:44px;
-    border-radius:13px;
+    width:52px;height:52px;
+    border-radius:16px;
     background:linear-gradient(135deg, rgba(124,58,237,.22), rgba(167,139,250,.1));
     border:1px solid rgba(124,58,237,.3);
     color:#c4b5fd;
     display:flex;align-items:center;justify-content:center;
-    font-size:20px;
+    font-size:26px;
   }
   .seccio-titol h2{
-    font-size:clamp(1.3rem,3vw,1.7rem);
+    font-size:clamp(1.4rem,3.4vw,1.9rem);
     font-weight:700;
     color:#f4f6fb;
     flex:1;
   }
   .estat-badge{
     flex-shrink:0;
-    padding:5px 13px;border-radius:999px;
-    font-size:.72rem;font-weight:800;
-    letter-spacing:.5px;text-transform:uppercase;
+    padding:6px 15px;border-radius:999px;
+    font-size:.78rem;font-weight:800;
+    letter-spacing:.4px;
     background:rgba(255,255,255,.05);
     border:1px solid rgba(255,255,255,.12);
     color:#8b95a7;
@@ -146,17 +146,15 @@
   }
   .seccio p{
     color:#c3ccd9;
-    margin-bottom:14px;
-    font-size:1rem;
+    margin-bottom:16px;
+    font-size:1.05rem;
   }
   .seccio p strong{color:#fff}
   .seccio p em{color:#c4b5fd;font-style:normal}
-  .seccio a{color:#a78bfa;text-decoration:underline;text-underline-offset:3px}
-  .seccio a:hover{color:#c4b5fd}
 
-  /* ============ PANEL DE PROGRÉS ============ */
+  /* ============ PANEL D'ESTRELLES ============ */
   .panell{
-    background:linear-gradient(135deg, rgba(124,58,237,.1), rgba(15,20,35,.9));
+    background:linear-gradient(135deg, rgba(124,58,237,.12), rgba(15,20,35,.9));
     border:1px solid rgba(124,58,237,.25);
     border-radius:22px;
     padding:28px;
@@ -177,33 +175,33 @@
     text-align:center;
   }
   .panell-stat .p-val{
-    font-size:2rem;font-weight:900;line-height:1.1;
+    font-size:2.1rem;font-weight:900;line-height:1.1;
     background:linear-gradient(135deg,#a78bfa,#c4b5fd);
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;
     font-variant-numeric:tabular-nums;
   }
   .panell-stat .p-label{
-    font-size:.75rem;color:#8b95a7;
+    font-size:.78rem;color:#8b95a7;
     text-transform:uppercase;letter-spacing:.6px;
     margin-top:6px;font-weight:600;
   }
   .barra-global{
-    height:10px;background:rgba(255,255,255,.07);
+    height:12px;background:rgba(255,255,255,.07);
     border-radius:10px;overflow:hidden;
     margin:6px 0 18px;
   }
   .barra-global .rellen{
     height:100%;width:0;
-    background:linear-gradient(90deg,#8b5cf6,#a78bfa,#c4b5fd);
+    background:linear-gradient(90deg,#8b5cf6,#a78bfa,#fbbf24);
     border-radius:10px;
     transition:width .5s ease;
     box-shadow:0 0 12px rgba(167,139,250,.5);
   }
   .panell-accions{display:flex;gap:12px;flex-wrap:wrap}
   .btn-petit{
-    padding:10px 18px;border-radius:11px;cursor:pointer;
-    font-family:inherit;font-weight:600;font-size:.85rem;
+    padding:12px 20px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-weight:700;font-size:.92rem;
     border:1px solid rgba(255,255,255,.15);
     background:rgba(255,255,255,.05);
     color:#e8ecf4;
@@ -215,115 +213,99 @@
     background:rgba(167,139,250,.12);
     border-color:rgba(167,139,250,.4);
     color:#c4b5fd;
+    transform:translateY(-2px);
   }
 
-  /* ============ TARGETES DE PROBLEMES ============ */
-  .problema{
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:16px;
+  /* ============ TARGETES DE PREGUNTA (MCQ) ============ */
+  .joc-pregunta{
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
     padding:22px;
     margin-bottom:16px;
     transition:border-color .3s;
   }
-  .problema.resolt{border-color:rgba(16,185,129,.35)}
-  .problema h3{
-    font-size:1rem;color:#f4f6fb;margin-bottom:8px;
-    display:flex;align-items:center;gap:10px;
+  .joc-pregunta.fet{border-color:rgba(16,185,129,.35)}
+  .joc-pregunta .frase{
+    font-size:1.15rem;color:#f4f6fb;font-weight:600;
+    margin-bottom:14px;line-height:1.5;
   }
-  .problema h3 .tema{
-    padding:3px 11px;border-radius:999px;
-    background:rgba(124,58,237,.15);
-    border:1px solid rgba(124,58,237,.3);
-    color:#c4b5fd;font-size:.7rem;font-weight:700;
-    letter-spacing:.4px;text-transform:uppercase;
+  .joc-opcions{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
   }
-  .problema .enunciat{color:#c3ccd9;font-size:.95rem;margin-bottom:14px}
-  .problema .enunciat strong{color:#fff}
-  .resposta-row{
-    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-  }
-  .resposta-row input{
-    background:rgba(0,0,0,.35);
-    border:1.5px solid rgba(255,255,255,.15);
-    border-radius:11px;
-    padding:11px 16px;
-    color:#f4f6fb;
-    font-family:inherit;font-size:1rem;font-weight:700;
-    width:130px;
-    outline:none;
-    transition:border-color .2s, box-shadow .2s;
-  }
-  .resposta-row input:focus{
-    border-color:#a78bfa;
-    box-shadow:0 0 0 3px rgba(167,139,250,.15);
-  }
-  .resposta-row .unitat{color:#8b95a7;font-weight:700;font-size:.95rem}
-  .btn-comprovar{
-    padding:11px 20px;border-radius:11px;cursor:pointer;
-    font-family:inherit;font-weight:700;font-size:.9rem;
-    border:none;
-    background:linear-gradient(135deg,#7c3aed,#8b5cf6);
-    color:#fff;
-    transition:all .25s;
-  }
-  .btn-comprovar:hover{filter:brightness(1.12);transform:translateY(-2px)}
-  .btn-pista{
-    padding:10px 16px;border-radius:11px;cursor:pointer;
-    font-family:inherit;font-weight:600;font-size:.85rem;
-    border:1px solid rgba(255,255,255,.15);
+  .joc-opcio{
+    padding:15px 18px;
+    border-radius:14px;
     background:rgba(255,255,255,.04);
-    color:#c3ccd9;
-    transition:all .25s;
+    border:2px solid rgba(255,255,255,.1);
+    cursor:pointer;
+    font-family:inherit;font-size:1.05rem;font-weight:600;
+    color:#e8ecf4;
+    transition:all .22s;
   }
-  .btn-pista:hover{border-color:rgba(251,191,36,.4);color:#fde68a}
-  .feedback-problema{
+  .joc-opcio:hover:not(:disabled){
+    transform:translateY(-3px) scale(1.02);
+    border-color:rgba(167,139,250,.5);
+    background:rgba(139,92,246,.1);
+  }
+  .joc-opcio.correcte{
+    background:rgba(5,150,105,.16);
+    border-color:rgba(16,185,129,.6);
+    color:#6ee7b7;
+  }
+  .joc-opcio.incorrecte{
+    background:rgba(239,68,68,.1);
+    border-color:rgba(239,68,68,.45);
+    color:#fca5a5;
+  }
+  .joc-opcio:disabled{cursor:default}
+  .joc-feedback{
     display:none;
-    margin-top:12px;padding:13px 17px;
-    border-radius:11px;font-size:.9rem;
+    margin-top:13px;padding:13px 17px;
+    border-radius:13px;font-size:1rem;font-weight:600;
   }
-  .feedback-problema.show{display:block}
-  .feedback-problema.ok{
+  .joc-feedback.show{display:block}
+  .joc-feedback.ok{
     background:rgba(5,150,105,.1);
     border:1px solid rgba(16,185,129,.3);
     color:#6ee7b7;
   }
-  .feedback-problema.ko{
-    background:rgba(239,68,68,.08);
-    border:1px solid rgba(239,68,68,.25);
-    color:#fca5a5;
-  }
-  .feedback-problema .solucio{
-    margin-top:8px;padding-top:8px;
-    border-top:1px dashed rgba(255,255,255,.15);
-    color:#c3ccd9;font-size:.88rem;
+  .joc-feedback.ko{
+    background:rgba(251,191,36,.08);
+    border:1px solid rgba(251,191,36,.25);
+    color:#fde68a;
   }
 
-  /* ============ VERTADER O FALS ============ */
-  .vf-llista{display:flex;flex-direction:column;gap:12px}
+  /* ============ VERDADER O FALS ============ */
+  .vf-llista{display:flex;flex-direction:column;gap:14px}
   .vf-item{
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:14px;
-    padding:18px 20px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
+    padding:22px;
   }
-  .vf-item .frase{color:#e8ecf4;font-size:.97rem;margin-bottom:12px;font-weight:500}
-  .vf-botons{display:flex;gap:10px}
+  .vf-item .frase{
+    color:#f4f6fb;font-size:1.15rem;font-weight:600;
+    margin-bottom:14px;line-height:1.5;
+  }
+  .vf-botons{display:flex;gap:12px}
   .vf-btn{
-    padding:9px 22px;border-radius:10px;cursor:pointer;
-    font-family:inherit;font-weight:700;font-size:.88rem;
-    border:1.5px solid rgba(255,255,255,.14);
+    padding:14px 32px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:1.1rem;
+    border:2px solid rgba(255,255,255,.14);
     background:rgba(255,255,255,.04);
     color:#c3ccd9;
     transition:all .2s;
   }
-  .vf-btn:hover:not(:disabled){transform:translateY(-2px)}
+  .vf-btn:hover:not(:disabled){transform:translateY(-3px) scale(1.04)}
   .vf-btn.v:hover:not(:disabled){border-color:rgba(16,185,129,.5);color:#6ee7b7}
   .vf-btn.f:hover:not(:disabled){border-color:rgba(239,68,68,.5);color:#fca5a5}
-  .vf-btn:disabled{cursor:default;opacity:.75}
+  .vf-btn:disabled{cursor:default;opacity:.8}
   .vf-btn.correcte{
-    background:rgba(5,150,105,.15);
-    border-color:rgba(16,185,129,.55);
+    background:rgba(5,150,105,.16);
+    border-color:rgba(16,185,129,.6);
     color:#6ee7b7;
     opacity:1;
   }
@@ -334,11 +316,11 @@
     opacity:1;
   }
   .vf-explicacio{
-    display:none;margin-top:12px;
-    padding:11px 15px;border-radius:10px;
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.08);
-    font-size:.88rem;color:#9aa5b5;
+    display:none;margin-top:13px;
+    padding:13px 17px;border-radius:13px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.09);
+    font-size:1rem;font-weight:600;color:#c4b5fd;
   }
   .vf-explicacio.show{display:block}
 
@@ -348,163 +330,124 @@
     grid-template-columns:1fr 1fr;
     gap:14px;
   }
-  .rel-col{display:flex;flex-direction:column;gap:10px}
+  .rel-col{display:flex;flex-direction:column;gap:12px}
   .rel-item{
-    padding:14px 16px;
-    border-radius:12px;
-    background:rgba(255,255,255,.035);
-    border:1.5px solid rgba(255,255,255,.1);
+    padding:18px 20px;
+    border-radius:16px;
+    background:rgba(255,255,255,.04);
+    border:2px solid rgba(255,255,255,.1);
     cursor:pointer;
-    font-family:inherit;font-size:.92rem;font-weight:600;
-    color:#c3ccd9;
+    font-family:inherit;font-size:1.15rem;font-weight:700;
+    color:#e8ecf4;
     text-align:left;
     transition:all .22s;
   }
   .rel-item:hover:not(:disabled){
-    border-color:rgba(167,139,250,.4);
-    transform:translateX(3px);
+    border-color:rgba(167,139,250,.5);
+    transform:scale(1.03);
   }
   .rel-item.seleccionat{
     border-color:#a78bfa;
-    background:rgba(139,92,246,.12);
+    background:rgba(139,92,246,.15);
     color:#c4b5fd;
-    box-shadow:0 0 18px rgba(139,92,246,.25);
+    box-shadow:0 0 18px rgba(139,92,246,.3);
   }
   .rel-item.lligat{
-    background:rgba(5,150,105,.1);
-    border-color:rgba(16,185,129,.4);
+    background:rgba(5,150,105,.12);
+    border-color:rgba(16,185,129,.45);
     color:#6ee7b7;
     cursor:default;
   }
-  .rel-item.error{animation:shakeX .4s}
+  .rel-item.error{animation:shakeX .45s}
   @keyframes shakeX{
     0%,100%{transform:translateX(0)}
-    25%{transform:translateX(-6px)}
-    75%{transform:translateX(6px)}
+    25%{transform:translateX(-8px)}
+    75%{transform:translateX(8px)}
   }
 
   /* ============ OMPLER ELS BUITS ============ */
-  .buits-llista{display:flex;flex-direction:column;gap:14px}
+  .buits-llista{display:flex;flex-direction:column;gap:16px}
   .buit{
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:14px;
-    padding:18px 20px;
-    font-size:.97rem;color:#e8ecf4;
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
+    padding:22px;
+    font-size:1.2rem;color:#f4f6fb;font-weight:600;
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    line-height:1.7;
   }
   .buit select{
     background:rgba(0,0,0,.4);
-    border:1.5px solid rgba(167,139,250,.35);
-    border-radius:10px;
-    padding:8px 12px;
+    border:2px solid rgba(167,139,250,.4);
+    border-radius:14px;
+    padding:12px 18px;
     color:#c4b5fd;
-    font-family:inherit;font-size:.92rem;font-weight:700;
+    font-family:inherit;font-size:1.15rem;font-weight:800;
     outline:none;cursor:pointer;
     transition:border-color .2s;
   }
   .buit select:focus{border-color:#a78bfa}
-  .buit.correcte{border-color:rgba(16,185,129,.45);background:rgba(5,150,105,.07)}
-  .buit.incorrecte{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.05)}
+  .buit.correcte{border-color:rgba(16,185,129,.5);background:rgba(5,150,105,.08)}
+  .buit.incorrecte{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.05)}
 
-  /* ============ REPTE FINAL ============ */
-  .repte{
-    background:linear-gradient(135deg, rgba(124,58,237,.1), rgba(15,20,35,.92));
-    border:1px solid rgba(124,58,237,.25);
-    border-radius:22px;
-    padding:28px;
+  /* ============ GRAN JOC ============ */
+  .gran-joc{
+    background:linear-gradient(135deg, rgba(124,58,237,.12), rgba(15,20,35,.92));
+    border:1px solid rgba(124,58,237,.28);
+    border-radius:24px;
+    padding:30px;
     margin:20px 0;
+    box-shadow:0 20px 60px -25px rgba(0,0,0,.7);
   }
-  .repte-top{
+  .gran-joc-top{
     display:flex;justify-content:space-between;align-items:center;
     gap:14px;flex-wrap:wrap;
-    margin-bottom:18px;
+    margin-bottom:14px;
+    font-size:1.05rem;font-weight:700;color:#c4b5fd;
   }
-  .repte-comptador{
-    font-size:.85rem;color:#9aa5b5;font-weight:600;
+  .gran-joc .joc-pregunta{background:rgba(255,255,255,.04)}
+  .gran-joc-final{
+    display:none;text-align:center;padding:24px 0;
   }
-  .repte-comptador strong{color:#c4b5fd;font-size:1.05rem}
-  .repte-timer{
-    flex:1;min-width:180px;
-    height:8px;background:rgba(255,255,255,.08);
-    border-radius:8px;overflow:hidden;
+  .gran-joc-final.show{display:block}
+  .gran-joc-final .estrelles-grans{
+    font-size:3.2rem;line-height:1.3;letter-spacing:6px;
+    margin-bottom:10px;
   }
-  .repte-timer .rellen{
-    height:100%;width:100%;
-    background:linear-gradient(90deg,#f43f5e,#fbbf24,#34d399);
-    border-radius:8px;
-    transition:width .12s linear;
-  }
-  .repte-pregunta{
-    font-size:1.12rem;color:#f4f6fb;font-weight:600;
-    margin:18px 0;
-    line-height:1.5;
-  }
-  .repte-opcions{display:flex;flex-direction:column;gap:10px}
-  .repte-opcio{
-    padding:14px 18px;
-    border-radius:12px;
-    background:rgba(255,255,255,.03);
-    border:1.5px solid rgba(255,255,255,.09);
-    cursor:pointer;
-    font-family:inherit;font-size:.95rem;
-    color:#c3ccd9;
-    text-align:left;
-    transition:all .22s;
-    display:flex;align-items:center;gap:12px;
-  }
-  .repte-opcio:hover:not(:disabled){
-    background:rgba(139,92,246,.08);
-    border-color:rgba(167,139,250,.35);
-    transform:translateX(4px);
-  }
-  .repte-opcio .lletra{
-    flex-shrink:0;
-    width:28px;height:28px;border-radius:8px;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.12);
-    display:flex;align-items:center;justify-content:center;
-    font-size:.75rem;font-weight:800;color:#9aa5b5;
-  }
-  .repte-opcio.correcte{
-    background:rgba(5,150,105,.13);
-    border-color:rgba(16,185,129,.5);
-    color:#6ee7b7;
-  }
-  .repte-opcio.incorrecte{
-    background:rgba(239,68,68,.09);
-    border-color:rgba(239,68,68,.42);
-    color:#fca5a5;
-  }
-  .repte-opcio:disabled{cursor:default}
-  .repte-final{
-    display:none;text-align:center;padding:20px 0;
-  }
-  .repte-final.show{display:block}
-  .repte-final .gran{
-    font-size:3.6rem;font-weight:900;line-height:1;
-    background:linear-gradient(135deg,#a78bfa,#c4b5fd);
+  .gran-joc-final .gran{
+    font-size:2.2rem;font-weight:900;
+    background:linear-gradient(135deg,#a78bfa,#fbbf24);
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;
     margin-bottom:12px;
   }
-  .repte-final p{color:#9aa5b5;margin-bottom:20px;font-size:1.02rem}
+  .gran-joc-final p{color:#c3ccd9;margin-bottom:22px;font-size:1.15rem;font-weight:600}
+  .btn-comprovar{
+    padding:15px 30px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:1.1rem;
+    border:none;
+    background:linear-gradient(135deg,#7c3aed,#8b5cf6);
+    color:#fff;
+    transition:all .25s;
+    box-shadow:0 8px 24px -8px rgba(124,58,237,.5);
+  }
+  .btn-comprovar:hover{filter:brightness(1.12);transform:translateY(-3px)}
 
   /* ============ CAIXES ============ */
   .destacat{
     background:linear-gradient(135deg, rgba(124,58,237,.08), rgba(167,139,250,.03));
     border:1px solid rgba(124,58,237,.2);
-    border-left:3px solid #8b5cf6;
-    border-radius:12px;
-    padding:20px 24px;
-    margin:20px 0;
+    border-left:4px solid #8b5cf6;
+    border-radius:14px;
+    padding:22px 26px;
+    margin:22px 0;
   }
   .destacat h4{
-    color:#c4b5fd;font-size:.95rem;font-weight:700;
+    color:#c4b5fd;font-size:1.15rem;font-weight:800;
     margin-bottom:8px;
     display:flex;align-items:center;gap:8px;
   }
-  .destacat p{margin-bottom:0;font-size:.95rem}
+  .destacat p{margin-bottom:0;font-size:1.05rem}
 
   /* ============ SPARKLE ============ */
   .sparkle-trail{
@@ -546,12 +489,15 @@
     .hero-icon{width:88px;height:88px;font-size:38px}
     .contenidor{padding:10px 16px 70px}
     .seccio{margin-bottom:50px}
-    .seccio-titol h2{font-size:1.2rem}
+    .seccio-titol h2{font-size:1.3rem}
     .relaciona{grid-template-columns:1fr}
     .panell{padding:20px}
-    .repte{padding:20px}
+    .gran-joc{padding:20px}
     .btn-tornar{padding:8px 14px;font-size:.8rem}
-    .resposta-row input{width:110px}
+    .joc-opcions{grid-template-columns:1fr}
+    .vf-btn{padding:12px 24px;font-size:1rem}
+    .buit{font-size:1.05rem}
+    .buit select{font-size:1.02rem;padding:10px 14px}
   }
 </style>
 </head>
@@ -569,190 +515,117 @@
 <div class="hero">
   <div class="hero-icon">🎯</div>
   <h1>Activitats</h1>
-  <p class="subtitol">Posa a prova tot el que has après sobre les màquines simples: problemes de càlcul, reptes vertader/fals, relaciona conceptes i un repte final contrarellotge. El teu progrés es desa al navegador!</p>
+  <p class="subtitol">Juga i aprèn amb les màquines simples! Hi ha cinc jocs per triar, respondre, lligar paraules i fer el gran joc final. A cada encert guanyaràs estrelles! ⭐</p>
   <div class="badge">
     <iconify-icon icon="solar:cup-star-bold-duotone"></iconify-icon>
-    5 activitats · Pràctica · Autoavaluació
+    5 jocs divertits · Per a la gent petita
   </div>
 </div>
 
 <div class="contenidor">
 
-  <!-- ============ PANELL DE PROGRÉS ============ -->
+  <!-- ============ PANEL D'ESTRELLES ============ -->
   <div class="panell" id="panell">
     <div class="panell-grid">
       <div class="panell-stat">
+        <div class="p-val" id="pEstrelles">⭐ 0</div>
+        <div class="p-label">Les teves estrelles</div>
+      </div>
+      <div class="panell-stat">
         <div class="p-val" id="pFetes">0/5</div>
-        <div class="p-label">Activitats completades</div>
+        <div class="p-label">Jocs fets</div>
       </div>
       <div class="panell-stat">
-        <div class="p-val" id="pPunts">0</div>
-        <div class="p-label">Punts totals</div>
-      </div>
-      <div class="panell-stat">
-        <div class="p-val" id="pRepte">—</div>
-        <div class="p-label">Millor repte final</div>
+        <div class="p-val" id="pJoc">—</div>
+        <div class="p-label">Millor gran joc</div>
       </div>
     </div>
     <div class="barra-global"><div class="rellen" id="barraGlobal"></div></div>
     <div class="panell-accions">
-      <a class="btn-petit" href="#act1"><iconify-icon icon="solar:calculator-bold"></iconify-icon> Començar pel principi</a>
-      <button class="btn-petit" id="btnReiniciarProgres"><iconify-icon icon="solar:refresh-bold"></iconify-icon> Reiniciar progrés</button>
+      <a class="btn-petit" href="#act1">🎮 Començar a jugar!</a>
+      <button class="btn-petit" id="btnReiniciarProgres">🔄 Tornar a començar</button>
     </div>
   </div>
 
-  <!-- ============ ACTIVITAT 1: PROBLEMES ============ -->
+  <!-- ============ JOC 1: TRIA LA RESPOSTA ============ -->
   <section class="seccio" id="act1">
     <div class="seccio-titol">
-      <div class="num">🧮</div>
-      <h2>Problemes de càlcul</h2>
-      <span class="estat-badge" id="estat-act1">Pendent</span>
+      <div class="num">🧩</div>
+      <h2>Tria la resposta!</h2>
+      <span class="estat-badge" id="estat-act1">Per fer</span>
     </div>
-    <p>Sis problemes, un per a cada màquina simple. Calcula la resposta, escriu-la i comprova-la. Pots fer servir la calculadora i demanar una pista. <em>Fes servir el punt o la coma per als decimals</em> (0,5 o 0.5).</p>
-
-    <div class="problema" id="prob1">
-      <h3><span class="tema">⏱️ Pèndol</span> El rellotge de l'església</h3>
-      <p class="enunciat">Un pèndol simple té una longitud de fil de <strong>0,81 m</strong>. Sabent que T = 2π √(L/g) i g = 9,81 m/s² (π ≈ 3,1416), quant triga una oscil·lació completa? Dona la resposta en segons amb 2 decimals.</p>
-      <div class="resposta-row">
-        <input type="text" id="resp1" placeholder="0,00" inputmode="decimal">
-        <span class="unitat">s</span>
-        <button class="btn-comprovar" onclick="comprovaProblema(1)">Comprovar</button>
-        <button class="btn-pista" onclick="alternaPista(1)">💡 Pista</button>
-      </div>
-      <div class="feedback-problema" id="fb1"></div>
-    </div>
-
-    <div class="problema" id="prob2">
-      <h3><span class="tema">🔄 Politja</span> El palet de la fàbrica</h3>
-      <p class="enunciat">Una politja composta té <strong>4 segments de corda</strong> sostenint una càrrega de <strong>800 N</strong>. Amb la fórmula F = R/n, quina força has de fer per aixecar-la? Resposta en newtons.</p>
-      <div class="resposta-row">
-        <input type="text" id="resp2" placeholder="0" inputmode="numeric">
-        <span class="unitat">N</span>
-        <button class="btn-comprovar" onclick="comprovaProblema(2)">Comprovar</button>
-        <button class="btn-pista" onclick="alternaPista(2)">💡 Pista</button>
-      </div>
-      <div class="feedback-problema" id="fb2"></div>
-    </div>
-
-    <div class="problema" id="prob3">
-      <h3><span class="tema">⚖️ Palanca</span> La pedra del jardí</h3>
-      <p class="enunciat">Vols aixecar una pedra de <strong>600 N</strong> amb una palanca. El braç de la resistència mesura <strong>0,5 m</strong> i el braç de l'esforç <strong>1,5 m</strong>. Amb F = R · d₂ / d₁, quina força has d'aplicar? Resposta en newtons.</p>
-      <div class="resposta-row">
-        <input type="text" id="resp3" placeholder="0" inputmode="numeric">
-        <span class="unitat">N</span>
-        <button class="btn-comprovar" onclick="comprovaProblema(3)">Comprovar</button>
-        <button class="btn-pista" onclick="alternaPista(3)">💡 Pista</button>
-      </div>
-      <div class="feedback-problema" id="fb3"></div>
-    </div>
-
-    <div class="problema" id="prob4">
-      <h3><span class="tema">⛰️ Pla inclinat</span> La rampa del camió</h3>
-      <p class="enunciat">Una caixa de <strong>80 kg</strong> es puja per una rampa de <strong>30°</strong> sense fregament. Amb F = m · g · sin θ (g = 10 m/s², sin 30° = 0,5), quina força cal? Resposta en newtons.</p>
-      <div class="resposta-row">
-        <input type="text" id="resp4" placeholder="0" inputmode="numeric">
-        <span class="unitat">N</span>
-        <button class="btn-comprovar" onclick="comprovaProblema(4)">Comprovar</button>
-        <button class="btn-pista" onclick="alternaPista(4)">💡 Pista</button>
-      </div>
-      <div class="feedback-problema" id="fb4"></div>
-    </div>
-
-    <div class="problema" id="prob5">
-      <h3><span class="tema">🔩 Cargol</span> La premsa del taller</h3>
-      <p class="enunciat">Un cargol té un pas de <strong>2 mm</strong> i es gira amb un mànec de <strong>5 cm</strong> de radi. Amb AM = 2π · r / p (r = 0,05 m, p = 0,002 m), quin avantatge mecànic té? Dona la resposta arrodonida a la unitat.</p>
-      <div class="resposta-row">
-        <input type="text" id="resp5" placeholder="0" inputmode="numeric">
-        <span class="unitat">×</span>
-        <button class="btn-comprovar" onclick="comprovaProblema(5)">Comprovar</button>
-        <button class="btn-pista" onclick="alternaPista(5)">💡 Pista</button>
-      </div>
-      <div class="feedback-problema" id="fb5"></div>
-    </div>
-
-    <div class="problema" id="prob6">
-      <h3><span class="tema">🛞 Roda i eix</span> El cabrestant del port</h3>
-      <p class="enunciat">Un cabrestant té una manovella de <strong>50 cm</strong> de radi i un eix de <strong>10 cm</strong>. Vols aixecar una càrrega de <strong>600 N</strong>. Amb AM = R/r i F = C/AM, quina força has de fer? Resposta en newtons.</p>
-      <div class="resposta-row">
-        <input type="text" id="resp6" placeholder="0" inputmode="numeric">
-        <span class="unitat">N</span>
-        <button class="btn-comprovar" onclick="comprovaProblema(6)">Comprovar</button>
-        <button class="btn-pista" onclick="alternaPista(6)">💡 Pista</button>
-      </div>
-      <div class="feedback-problema" id="fb6"></div>
-    </div>
-
-    <div class="destacat">
-      <h4>🎓 Quan acabis</h4>
-      <p>Si un problema et costa, torna a la pàgina de teoria corresponent: cada tema té la seva fórmula explicada i un simulador per experimentar. La pràctica fa el mestre!</p>
-    </div>
+    <p>Mira la pregunta i clica la resposta que creguis correcta. Si t'equivoques no passa res: podràs provar-ho una altra vegada! 💪</p>
+    <div id="joc1"></div>
   </section>
 
-  <!-- ============ ACTIVITAT 2: VERDADER O FALS ============ -->
+  <!-- ============ JOC 2: VERDADER O FALS ============ -->
   <section class="seccio" id="act2">
     <div class="seccio-titol">
       <div class="num">✅</div>
-      <h2>Vertader o fals</h2>
-      <span class="estat-badge" id="estat-act2">Pendent</span>
+      <h2>Vertader o fals?</h2>
+      <span class="estat-badge" id="estat-act2">Per fer</span>
     </div>
-    <p>Decideix si cada frase és vertadera o falsa. Tindràs l'explicació tan bon punt responguis.</p>
+    <p>Llegeix la frase i decideix si és <strong>vertadera</strong> ✔ o <strong>falsa</strong> ✘. Clica el botó gros que vulguis!</p>
     <div class="vf-llista" id="vfLlista"></div>
   </section>
 
-  <!-- ============ ACTIVITAT 3: RELACIONA ============ -->
+  <!-- ============ JOC 3: RELACIONA ============ -->
   <section class="seccio" id="act3">
     <div class="seccio-titol">
       <div class="num">🔗</div>
-      <h2>Relaciona els conceptes</h2>
-      <span class="estat-badge" id="estat-act3">Pendent</span>
+      <h2>Lliga les parelles</h2>
+      <span class="estat-badge" id="estat-act3">Per fer</span>
     </div>
-    <p>Clica una màquina a l'esquerra i després la seva fórmula o definició de la dreta. Si encertes, les dues targetes quedaran lligades en verd.</p>
+    <p>Clica una màquina de l'esquerra i després la seva parella de la dreta. Si és correcta, totes dues es posaran <strong>de color verd</strong>! 🟩</p>
     <div class="relaciona">
       <div class="rel-col" id="relEsquerra"></div>
       <div class="rel-col" id="relDreta"></div>
     </div>
-    <div class="feedback-problema" id="fbRelaciona" style="margin-top:16px"></div>
+    <div class="joc-feedback" id="fbRelaciona" style="margin-top:16px"></div>
   </section>
 
-  <!-- ============ ACTIVITAT 4: BUITS ============ -->
+  <!-- ============ JOC 4: QUINA PARAULA HI FALTA ============ -->
   <section class="seccio" id="act4">
     <div class="seccio-titol">
       <div class="num">✏️</div>
-      <h2>Omple els buits</h2>
-      <span class="estat-badge" id="estat-act4">Pendent</span>
+      <h2>Quina paraula hi falta?</h2>
+      <span class="estat-badge" id="estat-act4">Per fer</span>
     </div>
-    <p>Tria l'opció correcta per completar cada frase i després comprova-les totes d'una vegada.</p>
+    <p>Tria la paraula que falta a cada frase. Quan les hagis triat totes, clica <strong>"Mira-ho!"</strong> per saber com ho has fet.</p>
     <div class="buits-llista" id="buitsLlista"></div>
-    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
-      <button class="btn-comprovar" onclick="comprovaBuits()">Comprovar-les totes</button>
-      <button class="btn-pista" onclick="reiniciaBuits()">Tornar-ho a intentar</button>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn-comprovar" onclick="comprovaBuits()">👀 Mira-ho!</button>
+      <button class="btn-petit" onclick="reiniciaBuits()">🔄 Tornar-ho a provar</button>
     </div>
-    <div class="feedback-problema" id="fbBuits" style="margin-top:16px"></div>
+    <div class="joc-feedback" id="fbBuits" style="margin-top:16px"></div>
   </section>
 
-  <!-- ============ ACTIVITAT 5: REPTE FINAL ============ -->
+  <!-- ============ JOC 5: EL GRAN JOC ============ -->
   <section class="seccio" id="act5">
     <div class="seccio-titol">
       <div class="num">🏁</div>
-      <h2>Repte final contrarellotge</h2>
-      <span class="estat-badge" id="estat-act5">Pendent</span>
+      <h2>El gran joc!</h2>
+      <span class="estat-badge" id="estat-act5">Per fer</span>
     </div>
-    <p>10 preguntes de tot el projecte amb <strong>25 segons</strong> per a cadascuna. Cada encert val 10 punts. Si el temps s'acaba, es comptarà com a error... així que sigues ràpid però segur!</p>
+    <p>Ja ho tens tot ben après? Ara demostra-ho amb el gran joc! Són 8 preguntes i al final rebràs <strong>estrelles</strong> segons com ho hagis fet. ⭐</p>
 
-    <div class="repte" id="repte">
-      <div id="repteActiu">
-        <div class="repte-top">
-          <div class="repte-comptador">Pregunta <strong id="repteNum">1</strong>/10 · Punts: <strong id="reptePunts">0</strong></div>
-          <div class="repte-timer"><div class="rellen" id="repteTimerBar"></div></div>
+    <div class="gran-joc" id="granJoc">
+      <div id="granJocActiu">
+        <div class="gran-joc-top">
+          <div>Pregunta <strong id="gjNum">1</strong> de 8</div>
+          <div>⭐ Estrelles del joc: <strong id="gjPunts">0</strong></div>
         </div>
-        <div class="repte-pregunta" id="reptePregunta"></div>
-        <div class="repte-opcions" id="repteOpcions"></div>
-        <div class="vf-explicacio" id="repteFeedback"></div>
+        <div class="joc-pregunta" style="margin-bottom:0">
+          <div class="frase" id="gjPregunta"></div>
+          <div class="joc-opcions" id="gjOpcions"></div>
+          <div class="joc-feedback" id="gjFeedback"></div>
+        </div>
       </div>
-      <div class="repte-final" id="repteFinal">
-        <div class="gran" id="reptePuntuacio">0/10</div>
-        <p id="repteMissatge">Bona feina!</p>
-        <button class="btn-comprovar" onclick="iniciaRepte()">🔁 Tornar-ho a provar</button>
+      <div class="gran-joc-final" id="granJocFinal">
+        <div class="estrelles-grans" id="gjEstrelles"></div>
+        <div class="gran" id="gjPuntuacio">0/8</div>
+        <p id="gjMissatge">Bona feina!</p>
+        <button class="btn-comprovar" onclick="iniciaGranJoc()">🔁 Jugar una altra vegada</button>
       </div>
     </div>
   </section>
@@ -810,7 +683,7 @@ animaEst();
 /* ============================================================
    SPARKLE TRAIL
    ============================================================ */
-const spkColors = ['#a78bfa','#c4b5fd','#fbbf24','#22d3ee','#fb7185'];
+const spkColors = ['#a78bfa','#c4b5fd','#fbbf24','#22d3ee','#fb7185','#34d399'];
 let spkTimer = 0;
 addEventListener('mousemove', e => {
   spkTimer++;
@@ -828,52 +701,69 @@ addEventListener('mousemove', e => {
 });
 
 /* ============================================================
-   SISTEMA DE PROGRÉS
+   ESTRELLES I PROGRÉS
    ============================================================ */
-const STORAGE_KEY = 'faig_activitats_v1';
-let progres = { fets: {}, punts: 0, millorRepte: 0 };
+const STORAGE_KEY = 'faig_jocs_petits_v1';
+let progres = { estrelles: 0, fets: {}, millorJoc: 0 };
+let estrellesGuanyades = new Set();
 
 function carregaProgres(){
   try {
     const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (d && typeof d === 'object'){
+      progres.estrelles = d.estrelles || 0;
       progres.fets = d.fets || {};
-      progres.punts = d.punts || 0;
-      progres.millorRepte = d.millorRepte || 0;
+      progres.millorJoc = d.millorJoc || 0;
+      estrellesGuanyades = new Set(d.estrellesIds || []);
     }
   } catch(e){ /* progres nou */ }
 }
 function desaProgres(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progres)); } catch(e){}
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      estrelles: progres.estrelles,
+      fets: progres.fets,
+      millorJoc: progres.millorJoc,
+      estrellesIds: Array.from(estrellesGuanyades)
+    }));
+  } catch(e){}
 }
-function completaActivitat(id, punts){
-  if (!progres.fets[id]){
-    progres.fets[id] = true;
-    progres.punts += punts;
+function guanyaEstrella(id){
+  if (!estrellesGuanyades.has(id)){
+    estrellesGuanyades.add(id);
+    progres.estrelles++;
     desaProgres();
+    actualitzaPanell();
+    return true;
   }
+  return false;
+}
+function completaActivitat(id){
+  progres.fets[id] = true;
+  desaProgres();
   actualitzaPanell();
 }
 function actualitzaPanell(){
   const nFetes = Object.keys(progres.fets).length;
+  document.getElementById('pEstrelles').textContent = '⭐ ' + progres.estrelles;
   document.getElementById('pFetes').textContent = nFetes + '/5';
-  document.getElementById('pPunts').textContent = progres.punts;
-  document.getElementById('pRepte').textContent = progres.millorRepte ? progres.millorRepte + '/10' : '—';
+  document.getElementById('pJoc').textContent = progres.millorJoc ? progres.millorJoc + '/8' : '—';
   document.getElementById('barraGlobal').style.width = (nFetes / 5 * 100) + '%';
   for (let i = 1; i <= 5; i++){
     const b = document.getElementById('estat-act' + i);
     if (progres.fets['act' + i]){
-      b.textContent = '✅ Fet';
+      b.textContent = '⭐ Fet!';
       b.classList.add('fet');
     } else {
-      b.textContent = 'Pendent';
+      b.textContent = 'Per fer';
       b.classList.remove('fet');
     }
   }
 }
 document.getElementById('btnReiniciarProgres').addEventListener('click', () => {
-  if (confirm('Segur que vols esborrar tot el progrés i els punts?')){
-    progres = { fets: {}, punts: 0, millorRepte: 0 };
+  if (confirm("Vols tornar a començar des de zero? S'esborraran les estrelles!")){
+    progres = { estrelles: 0, fets: {}, millorJoc: 0 };
+    estrellesGuanyades = new Set();
     desaProgres();
     actualitzaPanell();
   }
@@ -883,102 +773,116 @@ actualitzaPanell();
 
 function festa(){
   if (typeof confetti === 'function'){
-    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#a78bfa','#c4b5fd','#fbbf24','#34d399','#22d3ee'] });
-    setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 70, origin: { x: 0 } }), 250);
-    setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 70, origin: { x: 1 } }), 400);
+    confetti({ particleCount: 130, spread: 85, origin: { y: 0.6 }, colors: ['#a78bfa','#c4b5fd','#fbbf24','#34d399','#22d3ee','#fb7185'] });
+    setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 75, origin: { x: 0 } }), 250);
+    setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 75, origin: { x: 1 } }), 400);
   }
 }
 
 /* ============================================================
-   ACTIVITAT 1: PROBLEMES DE CÀLCUL
+   JOC 1: TRIA LA RESPOSTA
    ============================================================ */
-const problemes = {
-  1: {
-    resposta: 1.80, tolerancia: 0.03,
-    pista: 'Calcula primer L/g = 0,81 / 9,81 ≈ 0,0826. Després arrel quadrada: √0,0826 ≈ 0,287. I finalment multiplica per 2π ≈ 6,283.',
-    solucio: 'T = 2π √(L/g) = 2π √(0,81/9,81) = 2π · 0,287 = <strong>1,80 s</strong>. Un pèndol d\'uns 80 cm triga gairebé 2 segons per oscil·lar!'
+const joc1Preguntes = [
+  {
+    frase: '🕐 El pèndol és la peça que fa anar els rellotges de...',
+    opcions: ['Pèndol', 'Micròones', 'Neveres'],
+    correcte: 0,
+    explicacio: 'Molt bé! El pèndol va i torna, i així marca el temps. ⏱️'
   },
-  2: {
-    resposta: 200, tolerancia: 0.03,
-    pista: 'La fórmula és F = R/n. Divideix la càrrega entre el nombre de segments de corda.',
-    solucio: 'F = R/n = 800 N / 4 = <strong>200 N</strong>. Amb 4 segments de corda, només cal una quarta part de la força!'
+  {
+    frase: '🛒 El carretó de mà fa servir quina màquina per aixecar les caixes?',
+    opcions: ['Una palanca ⚖️', 'Un núvol', 'Una sabata'],
+    correcte: 0,
+    explicacio: 'Exacte! El carretó és una palanca. Per això pots aixecar coses molt pesades!'
   },
-  3: {
-    resposta: 200, tolerancia: 0.03,
-    pista: 'F = R · d₂ / d₁ = 600 · 0,5 / 1,5. Compte amb l\'ordre: multiplica la resistència pel SEU braç.',
-    solucio: 'F = 600 · 0,5 / 1,5 = <strong>200 N</strong>. L\'avantatge mecànic és 3: la pedra sembla 3 vegades més lleugera!'
+  {
+    frase: '⛰️ La rampa ens ajuda a...',
+    opcions: ['Dormir millor', 'Pujar coses més fàcil', 'Fer el dinar'],
+    correcte: 1,
+    explicacio: 'Sí! Amb una rampa pujar les coses pesades és molt més fàcil.'
   },
-  4: {
-    resposta: 400, tolerancia: 0.03,
-    pista: 'F = m · g · sin θ = 80 · 10 · 0,5. Multiplica la massa per la gravetat i després per sin 30°.',
-    solucio: 'F = 80 · 10 · sin 30° = 800 · 0,5 = <strong>400 N</strong>. La meitat del pes (800 N): aquest és l\'avantatge d\'un pendent de 30°.'
+  {
+    frase: '🏗️ La politja té una corda i serveix per...',
+    opcions: ['Fer música', 'Pintar dibuixos', 'Aixecar coses'],
+    correcte: 2,
+    explicacio: 'Molt bé! Les politges aixequen coses amb l\'ajuda d\'una corda.'
   },
-  5: {
-    resposta: 157, tolerancia: 0.04,
-    pista: 'AM = 2π · r / p = 2 · 3,1416 · 0,05 / 0,002. Atenció a convertir els mil·límetres a metres!',
-    solucio: 'AM = 2π · 0,05 / 0,002 = 0,314 / 0,002 = <strong>157</strong>. La teva força es multiplica 157 vegades... a canvi de moltes voltes!'
+  {
+    frase: '🔩 Un cargol és com una rampa...',
+    opcions: ['Enrotllada', 'De gel', 'Trencada'],
+    correcte: 0,
+    explicacio: 'Sí! La rosca del cargol és una rampa petita enrotllada. Quin invent!'
   },
-  6: {
-    resposta: 120, tolerancia: 0.03,
-    pista: 'Primer l\'avantatge: AM = R/r = 50/10 = 5. Després la força: F = C/AM = 600/5.',
-    solucio: 'AM = 0,5/0,1 = 5 i F = 600 / 5 = <strong>120 N</strong>. Amb la força d\'uns 12 kg aixeques 60 kg!'
+  {
+    frase: '🛞 Les dues rodes de la roda i l\'eix giren...',
+    opcions: ['Mai', 'Cascuna pel seu compte', 'Juntes'],
+    correcte: 2,
+    explicacio: 'Correcte! Giren juntes, i per això s\'ajuden mútuament.'
   }
-};
+];
 
-const problemesResolts = new Set();
+let joc1Respostes = 0;
 
-function comprovaProblema(n){
-  const p = problemes[n];
-  const input = document.getElementById('resp' + n);
-  const fb = document.getElementById('fb' + n);
-  const val = parseFloat((input.value || '').replace(',', '.').trim());
+function renderJoc1(){
+  const cont = document.getElementById('joc1');
+  cont.innerHTML = joc1Preguntes.map((p, i) => `
+    <div class="joc-pregunta" id="j1q${i}">
+      <div class="frase">${i + 1}. ${p.frase}</div>
+      <div class="joc-opcions">
+        ${p.opcions.map((op, j) => `<button class="joc-opcio" data-q="${i}" data-o="${j}">${op}</button>`).join('')}
+      </div>
+      <div class="joc-feedback" id="j1fb${i}"></div>
+    </div>
+  `).join('');
+  joc1Respostes = 0;
 
-  if (isNaN(val)){
-    fb.className = 'feedback-problema ko show';
-    fb.innerHTML = '❌ Escriu un número vàlid.';
-    return;
-  }
-  const correcte = Math.abs(val - p.resposta) <= p.resposta * p.tolerancia;
-  if (correcte){
-    document.getElementById('prob' + n).classList.add('resolt');
-    fb.className = 'feedback-problema ok show';
-    fb.innerHTML = '✅ Correcte! ' + p.solucio;
-    problemesResolts.add(n);
-    if (problemesResolts.size >= 6){
-      completaActivitat('act1', 60);
-    } else {
-      actualitzaPanell();
-    }
-  } else {
-    fb.className = 'feedback-problema ko show';
-    fb.innerHTML = '❌ Encara no és correcte. Revisa els càlculs o mira la pista. <div class="solucio">💡 Pista: ' + p.pista + '</div>';
-  }
+  cont.querySelectorAll('.joc-opcio').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const q = parseInt(btn.dataset.q);
+      const o = parseInt(btn.dataset.o);
+      const p = joc1Preguntes[q];
+      const item = document.getElementById('j1q' + q);
+      if (item.classList.contains('fet')) return;
+
+      const btns = item.querySelectorAll('.joc-opcio');
+      const correcte = o === p.correcte;
+      btns.forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === p.correcte) b.classList.add('correcte');
+        else if (bi === o && !correcte) b.classList.add('incorrecte');
+      });
+      item.classList.add('fet');
+
+      const fb = document.getElementById('j1fb' + q);
+      if (correcte){
+        guanyaEstrella('j1-' + q);
+        fb.className = 'joc-feedback ok show';
+        fb.textContent = '✅ ' + p.explicacio;
+      } else {
+        fb.className = 'joc-feedback ko show';
+        fb.textContent = '😊 Gairebé! La resposta bona és la que surt en verd. ' + p.explicacio;
+      }
+
+      joc1Respostes++;
+      if (joc1Respostes >= joc1Preguntes.length){
+        completaActivitat('act1');
+        festa();
+      }
+    });
+  });
 }
-
-function alternaPista(n){
-  const fb = document.getElementById('fb' + n);
-  if (fb.classList.contains('show') && fb.dataset.pista === '1'){
-    fb.className = 'feedback-problema';
-    fb.dataset.pista = '0';
-    return;
-  }
-  fb.className = 'feedback-problema ko show';
-  fb.dataset.pista = '1';
-  fb.innerHTML = '💡 Pista: ' + problemes[n].pista;
-}
+renderJoc1();
 
 /* ============================================================
-   ACTIVITAT 2: VERDADER O FALS
+   JOC 2: VERDADER O FALS
    ============================================================ */
 const vfFrases = [
-  { frase: 'La massa de la lluentor afecta el període d\'un pèndol.', resposta: false, explicacio: 'Fals! El període només depèn de la longitud del fil i de la gravetat. Una pilota de plom i una de ping-pong triguen el mateix.' },
-  { frase: 'En una politja composta amb 3 segments de corda, l\'avantatge mecànic és 3.', resposta: true, explicacio: 'Vertader! AM = n, on n és el nombre de segments de corda que sostenen la càrrega.' },
-  { frase: 'En una palanca de segon gènere, el punt de suport és al mig.', resposta: false, explicacio: 'Fals! En el segon gènere la resistència és al mig. El punt de suport al mig correspon al primer gènere.' },
-  { frase: 'En un pla inclinat, com més gran és l\'angle, més força cal.', resposta: true, explicacio: 'Vertader! Com més vertical és la rampa, més s\'acosta la força necessària al pes complet.' },
-  { frase: 'Un cargol és un pla inclinat enrotllat al voltant d\'un cilindre.', resposta: true, explicacio: 'Vertader! Cada volta de rosca és una rampa que fa avançar la càrrega una distància igual al pas.' },
-  { frase: 'En la roda i l\'eix, l\'avantatge mecànic depèn del pes de la càrrega.', resposta: false, explicacio: 'Fals! AM = R/r: només depèn de la relació entre els radis de la roda i l\'eix.' },
-  { frase: 'Totes les màquines simples intercanvien força per distància.', resposta: true, explicacio: 'Vertader! Aquest és el principi comú: quan guanyes força, has de recórrer més distància. L\'energia es conserva.' },
-  { frase: 'Una rampa de 5° dona menys avantatge mecànic que una de 45°.', resposta: false, explicacio: 'Fals! És al revés: els angles petits donen MÉS avantatge (AM = 1/sin θ). A 5° l\'AM és d\'uns 11,5.' }
+  { frase: 'La rampa fa que pujar les coses sigui més fàcil.', resposta: true, explicacio: 'És vertader! Per això hi ha rampes als camions, als hospitals i als parcs. ⛰️' },
+  { frase: 'Un pèndol llarg va més de pressa que un de curt.', resposta: false, explicacio: 'És fals! El pèndol llarg va més a poc a poc 🐢. El curt és el més ràpid! 🐇' },
+  { frase: 'La palanca ens ajuda a aixecar coses molt pesades.', resposta: true, explicacio: 'És vertader! Amb una bona palanca, fins i tot un nen pot aixecar una pedra gran. ⚖️' },
+  { frase: 'Les politges serveixen per fer la bugada.', resposta: false, explicacio: 'És fals! Les politges serveixen per aixecar i baixar coses amb cordes. 🔄' },
+  { frase: 'Els cargols serveixen per unir coses.', resposta: true, explicacio: 'És vertader! Mira la teva taula de l\'habitació: deu tenir molts cargols! 🔩' },
+  { frase: 'La roda no serveix per a res.', resposta: false, explicacio: 'És fals! Què faríem sense rodes? Ni carros, ni bicicletes, ni cadires de rodes! 🛞' }
 ];
 
 let vfRespostes = 0;
@@ -1000,31 +904,36 @@ function renderVF(){
 function responVF(i, tria){
   const f = vfFrases[i];
   const item = document.getElementById('vf' + i);
+  if (item.dataset.fet === '1') return;
+  item.dataset.fet = '1';
   const btns = item.querySelectorAll('.vf-btn');
   btns.forEach(b => b.disabled = true);
   const correcte = tria === f.resposta;
   btns[f.resposta ? 0 : 1].classList.add('correcte');
   if (!correcte) btns[tria ? 0 : 1].classList.add('incorrecte');
   const exp = document.getElementById('vfExp' + i);
-  exp.innerHTML = (correcte ? '✅ ' : '❌ ') + f.explicacio;
+  exp.textContent = (correcte ? '✅ ' : '😊 ') + f.explicacio;
   exp.classList.add('show');
+  if (correcte) guanyaEstrella('j2-' + i);
+
   vfRespostes++;
   if (vfRespostes >= vfFrases.length){
-    completaActivitat('act2', 40);
+    completaActivitat('act2');
+    festa();
   }
 }
 renderVF();
 
 /* ============================================================
-   ACTIVITAT 3: RELACIONA
+   JOC 3: LIGA LES PARELLES
    ============================================================ */
 const parelles = [
-  { id: 'pendol', esq: '⏱️ Pèndol', dret: 'T = 2π √(L/g)' },
-  { id: 'politja', esq: '🔄 Politja', dret: 'F = R / n' },
-  { id: 'palanca', esq: '⚖️ Palanca', dret: 'F · d₁ = R · d₂' },
-  { id: 'pla', esq: '⛰️ Pla inclinat', dret: 'F = m · g · sin θ' },
-  { id: 'cargol', esq: '🔩 Cargol', dret: 'AM = 2π · r / p' },
-  { id: 'roda', esq: '🛞 Roda i eix', dret: 'AM = R / r' }
+  { id: 'pendol', esq: '⏱️ El pèndol', dret: 'Fa anar els rellotges' },
+  { id: 'palanca', esq: '⚖️ La palanca', dret: 'Aixeca coses pesades' },
+  { id: 'rampa', esq: '⛰️ La rampa', dret: 'Fa pujar coses més fàcil' },
+  { id: 'politja', esq: '🔄 La politja', dret: 'Aixeca coses amb una corda' },
+  { id: 'cargol', esq: '🔩 El cargol', dret: 'Uneix les coses' },
+  { id: 'roda', esq: '🛞 La roda i l\'eix', dret: 'Mou els carros i les bicicletes' }
 ];
 
 let selEsq = null;
@@ -1064,25 +973,28 @@ function renderRelaciona(){
       } else {
         if (!selEsq){
           const fb = document.getElementById('fbRelaciona');
-          fb.className = 'feedback-problema ko show';
-          fb.innerHTML = '⚠️ Primer selecciona una màquina de la columna esquerra.';
+          fb.className = 'joc-feedback ko show';
+          fb.textContent = '👉 Primer clica una màquina de l\'esquerra!';
           return;
         }
         if (selEsq === id){
           btn.classList.add('lligat');
-          document.querySelector('.rel-item[data-costat=esq][data-id="' + id + '"]').classList.add('lligat');
-          document.querySelector('.rel-item[data-costat=esq][data-id="' + id + '"]').classList.remove('seleccionat');
+          const esqBtn = document.querySelector('.rel-item[data-costat=esq][data-id="' + id + '"]');
+          esqBtn.classList.add('lligat');
+          esqBtn.classList.remove('seleccionat');
           selEsq = null;
           lligades++;
+          guanyaEstrella('j3-' + id);
           if (lligades >= parelles.length){
             const fb = document.getElementById('fbRelaciona');
-            fb.className = 'feedback-problema ok show';
-            fb.innerHTML = '🎉 Perfecte! Has relacionat les sis màquines amb les seves fórmules.';
-            completaActivitat('act3', 50);
+            fb.className = 'joc-feedback ok show';
+            fb.textContent = '🎉 Molt bé! Has lligat totes les parelles!';
+            completaActivitat('act3');
+            festa();
           }
         } else {
           btn.classList.add('error');
-          setTimeout(() => btn.classList.remove('error'), 450);
+          setTimeout(() => btn.classList.remove('error'), 480);
         }
       }
     });
@@ -1091,14 +1003,14 @@ function renderRelaciona(){
 renderRelaciona();
 
 /* ============================================================
-   ACTIVITAT 4: OMPLER ELS BUITS
+   JOC 4: QUINA PARAULA HI FALTA
    ============================================================ */
 const buits = [
-  { abans: 'El punt fix al voltant del qual gira una palanca s\'anomena', opcions: ['punt de suport', 'pas de rosca', 'eix de velocitat'], correcte: 0, despres: '.' },
-  { abans: 'L\'avantatge mecànic d\'una politja composta amb 4 segments de corda és', opcions: ['1', '2', '4'], correcte: 2, despres: '.' },
-  { abans: 'El període d\'un pèndol depèn de la longitud del fil i de la', opcions: ['temperatura', 'gravetat', 'mida de la lluentor'], correcte: 1, despres: ', però no de la massa.' },
-  { abans: 'Un cargol és un', opcions: ['pla inclinat', 'tascó', 'pèndol'], correcte: 0, despres: ' enrotllat al voltant d\'un cilindre.' },
-  { abans: 'En la roda i l\'eix, l\'avantatge mecànic és la relació entre els', opcions: ['colors', 'pesos', 'radis'], correcte: 2, despres: ' de la roda i l\'eix.' }
+  { abans: 'La rampa fa que pujar sigui més', opcions: ['fàcil', 'difícil', 'fosc'], correcte: 0, despres: '.' },
+  { abans: 'El pèndol del rellotge va i', opcions: ['menja', 'torna', 'plou'], correcte: 1, despres: 'tota l\'estona.' },
+  { abans: 'La palanca gira al voltant d\'un punt que es diu', opcions: ['punt de suport', 'ull', 'cabell'], correcte: 0, despres: '.' },
+  { abans: 'La', opcions: ['politja', 'cullera', 'sabata'], correcte: 0, despres: 'ajuda a aixecar coses amb una corda.' },
+  { abans: 'La roda gira al voltant de l\'', opcions: ['arbre', 'eix', 'ou'], correcte: 1, despres: '.' }
 ];
 
 function renderBuits(){
@@ -1124,6 +1036,7 @@ function comprovaBuits(){
     div.classList.remove('correcte', 'incorrecte');
     if (val === b.correcte){
       div.classList.add('correcte');
+      guanyaEstrella('j4-' + i);
       encerts++;
     } else {
       div.classList.add('incorrecte');
@@ -1131,12 +1044,16 @@ function comprovaBuits(){
   });
   const fb = document.getElementById('fbBuits');
   if (encerts === buits.length){
-    fb.className = 'feedback-problema ok show';
-    fb.innerHTML = '🌟 ' + encerts + '/5 correctes! Ho tens tot ben lligat.';
-    completaActivitat('act4', 40);
+    fb.className = 'joc-feedback ok show';
+    fb.textContent = '🌟 Perfecte! ' + encerts + ' de 5! Ets un campió!';
+    completaActivitat('act4');
+    festa();
+  } else if (encerts > 0){
+    fb.className = 'joc-feedback ko show';
+    fb.textContent = '⭐ Has encertat ' + encerts + ' de 5. Les que són grogues les has de mirar de nou. Tu pots!';
   } else {
-    fb.className = 'feedback-problema ko show';
-    fb.innerHTML = '📝 Has encertat ' + encerts + '/5. Les ressaltades en vermell són incorrectes: torna-ho a provar.';
+    fb.className = 'joc-feedback ko show';
+    fb.textContent = '😊 Prova-ho una altra vegada! Tria les paraules i torna a clicar "Mira-ho!".';
   }
 }
 
@@ -1145,194 +1062,147 @@ function reiniciaBuits(){
     document.getElementById('selBuit' + i).value = '-1';
     document.getElementById('buit' + i).classList.remove('correcte', 'incorrecte');
   });
-  document.getElementById('fbBuits').className = 'feedback-problema';
+  document.getElementById('fbBuits').className = 'joc-feedback';
 }
 renderBuits();
 
 /* ============================================================
-   ACTIVITAT 5: REPTE FINAL
+   JOC 5: EL GRAN JOC
    ============================================================ */
-const reptePreguntes = [
+const granJocPreguntes = [
   {
-    pregunta: 'Quina màquina simple fa servir una balança de dos plats?',
-    opcions: ['La politja', 'La palanca', 'El cargol', 'El pla inclinat'],
-    correcte: 1,
-    explicacio: 'La balança és una palanca de primer gènere de braços iguals.'
-  },
-  {
-    pregunta: 'Quina és la fórmula del període d\'un pèndol?',
-    opcions: ['T = 2π √(L/g)', 'T = m · g', 'T = R/n', 'T = 2π · r/p'],
+    frase: 'Quina màquina té un punt de suport al mig i gira?',
+    opcions: ['La palanca ⚖️', 'La nevera', 'El gos'],
     correcte: 0,
-    explicacio: 'T = 2π √(L/g): només hi entren la longitud i la gravetat.'
+    explicacio: 'La palanca! Gira sobre el punt de suport. ⚖️'
   },
   {
-    pregunta: 'L\'avantatge mecànic d\'una politja mòbil és...',
-    opcions: ['1', '2', '3', 'Depèn del pes'],
+    frase: 'Què marca el temps fent balancins?',
+    opcions: ['El pa', 'El pèndol ⏱️', 'La sabata'],
     correcte: 1,
-    explicacio: 'La politja mòbil té 2 segments de corda, per això AM = 2.'
+    explicacio: 'El pèndol! Va i torna, i així marca els segons. ⏱️'
   },
   {
-    pregunta: 'Un pèndol de 2 m de longitud a la Terra triga aproximadament...',
-    opcions: ['0,5 s', '1 s', '2,8 s', '6 s'],
+    frase: 'Com es diu la rampa enrotllada que uneix les coses?',
+    opcions: ['El gelat', 'El cargol 🔩', 'El núvol'],
+    correcte: 1,
+    explicacio: 'El cargol! És una rampa enrotllada molt útil. 🔩'
+  },
+  {
+    frase: 'Què fa la politja amb la corda?',
+    opcions: ['Fa olor', 'Aixeca coses 🔄', 'Canta cançons'],
+    correcte: 1,
+    explicacio: 'La politja aixeca coses amb la corda! 🔄'
+  },
+  {
+    frase: 'Els carretons de mà ens ajuden aixecant pes amb...',
+    opcions: ['La palanca', 'El vent', 'La llum'],
+    correcte: 0,
+    explicacio: 'Sí! El carretó és una palanca que ens fa la vida més fàcil.'
+  },
+  {
+    frase: 'On podem trobar rampes?',
+    opcions: ['A la sopa', 'Als camions i als parcs 🛝', 'Als núvols'],
+    correcte: 1,
+    explicacio: 'A les rampes de càrrega i als tobogans dels parcs! 🛝'
+  },
+  {
+    frase: 'Si el pèndol és molt llarg, com va?',
+    opcions: ['Va més ràpid 🐇', 'Va més a poc a poc 🐢', 'No es mou'],
+    correcte: 1,
+    explicacio: 'Va més a poc a poc! Com més llarg, més lent. 🐢'
+  },
+  {
+    frase: 'Què fan servir els fusters per unir taulons de fusta?',
+    opcions: ['Gelats', 'Pilotes', 'Cargols 🔩'],
     correcte: 2,
-    explicacio: 'T = 2π √(2/9,81) ≈ 2,84 s. Com més llarg, més lent oscil·la.'
-  },
-  {
-    pregunta: 'Quina és les condicions d\'equilibri de la palanca?',
-    opcions: ['F + d₁ = R + d₂', 'F · d₁ = R · d₂', 'F = R sempre', 'd₁ = d₂ sempre'],
-    correcte: 1,
-    explicacio: 'Els moments han de ser iguals: F · d₁ = R · d₂.'
-  },
-  {
-    pregunta: 'Un pla inclinat de 30° té un avantatge mecànic de...',
-    opcions: ['0,5', '1', '2', '30'],
-    correcte: 2,
-    explicacio: 'AM = 1/sin 30° = 1/0,5 = 2.'
-  },
-  {
-    pregunta: 'El pas d\'un cargol és...',
-    opcions: ['La llargada del cargol', 'La distància entre dues voltes de rosca', 'El nombre de voltes', 'El diàmetre del cap'],
-    correcte: 1,
-    explicacio: 'El pas és el que avança el cargol en una volta completa.'
-  },
-  {
-    pregunta: 'Un cabrestant té manovella de 50 cm i eix de 10 cm. El seu AM és...',
-    opcions: ['0,2', '5', '50', '500'],
-    correcte: 1,
-    explicacio: 'AM = R/r = 50/10 = 5.'
-  },
-  {
-    pregunta: 'Quina d\'aquestes NO és una màquina simple?',
-    opcions: ['El tascó', 'La roda i l\'eix', 'Un motor elèctric', 'La politja'],
-    correcte: 2,
-    explicacio: 'El motor elèctric és una màquina complexa; les simples són: palanca, politja, pla inclinat, cargol, roda i eix i tascó.'
-  },
-  {
-    pregunta: 'Quin principi és comú a totes les màquines simples?',
-    opcions: ['Creen energia de la no-res', 'Guanyen força a canvi de distància', 'Redueixen el fregament a zero', 'Funcionen sense punts de suport'],
-    correcte: 1,
-    explicacio: 'L\'avantatge mecànic sempre es paga amb distància: la energia es conserva.'
+    explicacio: 'Cargols! Els fusters en fan servir molts. 🔩'
   }
 ];
 
-let repteActual = 0;
-let reptePunts = 0;
-let repteTimer = null;
-let repteTemps = 25;
+let gjActual = 0;
+let gjPunts = 0;
 
-function iniciaRepte(){
-  repteActual = 0;
-  reptePunts = 0;
-  document.getElementById('repteFinal').classList.remove('show');
-  document.getElementById('repteActiu').style.display = 'block';
-  mostraReptePregunta();
+function iniciaGranJoc(){
+  gjActual = 0;
+  gjPunts = 0;
+  document.getElementById('granJocFinal').classList.remove('show');
+  document.getElementById('granJocActiu').style.display = 'block';
+  mostraGranJocPregunta();
 }
 
-function aturaTimer(){
-  if (repteTimer){ clearInterval(repteTimer); repteTimer = null; }
-}
+function mostraGranJocPregunta(){
+  const p = granJocPreguntes[gjActual];
+  document.getElementById('gjNum').textContent = gjActual + 1;
+  document.getElementById('gjPunts').textContent = gjPunts;
+  document.getElementById('gjPregunta').textContent = p.frase;
+  document.getElementById('gjFeedback').classList.remove('show');
 
-function mostraReptePregunta(){
-  aturaTimer();
-  const p = reptePreguntes[repteActual];
-  document.getElementById('repteNum').textContent = repteActual + 1;
-  document.getElementById('reptePunts').textContent = reptePunts;
-  document.getElementById('reptePregunta').textContent = (repteActual + 1) + '. ' + p.pregunta;
-  document.getElementById('repteFeedback').classList.remove('show');
-
-  const lletres = ['A', 'B', 'C', 'D'];
-  document.getElementById('repteOpcions').innerHTML = p.opcions.map((op, i) => `
-    <button class="repte-opcio" data-i="${i}">
-      <span class="lletra">${lletres[i]}</span>
-      <span>${op}</span>
-    </button>
+  document.getElementById('gjOpcions').innerHTML = p.opcions.map((op, i) => `
+    <button class="joc-opcio" data-i="${i}">${op}</button>
   `).join('');
 
-  document.querySelectorAll('.repte-opcio').forEach(btn => {
-    btn.addEventListener('click', () => responRepte(parseInt(btn.dataset.i)));
+  document.querySelectorAll('#gjOpcions .joc-opcio').forEach(btn => {
+    btn.addEventListener('click', () => responGranJoc(parseInt(btn.dataset.i)));
   });
-
-  // Timer
-  repteTemps = 25;
-  const bar = document.getElementById('repteTimerBar');
-  bar.style.width = '100%';
-  repteTimer = setInterval(() => {
-    repteTemps -= 0.15;
-    bar.style.width = Math.max(0, repteTemps / 25 * 100) + '%';
-    if (repteTemps <= 0){
-      aturaTimer();
-      responRepte(-1); // temps esgotat
-    }
-  }, 150);
 }
 
-function responRepte(i){
-  aturaTimer();
-  const p = reptePreguntes[repteActual];
+function responGranJoc(i){
+  const p = granJocPreguntes[gjActual];
   const correcte = i === p.correcte;
-  const btns = document.querySelectorAll('.repte-opcio');
-  btns.forEach(b => {
+  const btns = document.querySelectorAll('#gjOpcions .joc-opcio');
+  btns.forEach((b, bi) => {
     b.disabled = true;
-    const bi = parseInt(b.dataset.i);
     if (bi === p.correcte) b.classList.add('correcte');
     else if (bi === i && !correcte) b.classList.add('incorrecte');
   });
 
-  const fb = document.getElementById('repteFeedback');
+  const fb = document.getElementById('gjFeedback');
   if (correcte){
-    reptePunts += 10;
-    fb.innerHTML = '✅ Correcte! ' + p.explicacio;
-    fb.style.color = '#6ee7b7';
-    fb.style.borderColor = 'rgba(16,185,129,.3)';
-    fb.style.background = 'rgba(5,150,105,.08)';
-  } else if (i === -1){
-    fb.innerHTML = '⏰ Temps esgotat! ' + p.explicacio;
-    fb.style.color = '#fbbf24';
-    fb.style.borderColor = 'rgba(251,191,36,.3)';
-    fb.style.background = 'rgba(251,191,36,.06)';
+    gjPunts++;
+    guanyaEstrella('j5-' + gjActual);
+    fb.className = 'joc-feedback ok show';
+    fb.textContent = '✅ ' + p.explicacio;
   } else {
-    fb.innerHTML = '❌ Incorrecte. ' + p.explicacio;
-    fb.style.color = '#fca5a5';
-    fb.style.borderColor = 'rgba(239,68,68,.3)';
-    fb.style.background = 'rgba(239,68,68,.06)';
+    fb.className = 'joc-feedback ko show';
+    fb.textContent = '😊 Ups! La bona és la que surt en verd. ' + p.explicacio;
   }
-  fb.classList.add('show');
-  document.getElementById('reptePunts').textContent = reptePunts;
+  document.getElementById('gjPunts').textContent = gjPunts;
 
   setTimeout(() => {
-    repteActual++;
-    if (repteActual >= reptePreguntes.length){
-      acabaRepte();
+    gjActual++;
+    if (gjActual >= granJocPreguntes.length){
+      acabaGranJoc();
     } else {
-      mostraReptePregunta();
+      mostraGranJocPregunta();
     }
-  }, 1900);
+  }, 1800);
 }
 
-function acabaRepte(){
-  aturaTimer();
-  document.getElementById('repteActiu').style.display = 'none';
-  const final = document.getElementById('repteFinal');
+function acabaGranJoc(){
+  document.getElementById('granJocActiu').style.display = 'none';
+  const final = document.getElementById('granJocFinal');
   final.classList.add('show');
-  const encerts = reptePunts / 10;
-  document.getElementById('reptePuntuacio').textContent = encerts + '/10';
 
-  let msg = '';
-  if (encerts === 10){ msg = '🏆 PERFECTE! Ets un mestre de les màquines simples!'; festa(); }
-  else if (encerts >= 7){ msg = '🌟 Molt bé! Domines el tema com un professional.'; festa(); }
-  else if (encerts >= 4){ msg = '👏 No està malament! Repassa les teories que et falten i torna-ho a provar.'; }
-  else { msg = '📚 Continua estudiant: llegeix les teories, prova els simuladors i torna al repte!'; }
-  document.getElementById('repteMissatge').textContent = msg;
+  document.getElementById('gjPuntuacio').textContent = gjPunts + '/8';
 
-  if (reptePunts > progres.millorRepte){
-    progres.millorRepte = reptePunts;
-  }
-  completaActivitat('act5', 100);
+  // Estrelles segons el resultat
+  let nEstrelles, msg;
+  if (gjPunts === 8){ nEstrelles = '⭐⭐⭐⭐⭐'; msg = '🏆 PERFECTE! Ets el campió de les màquines!'; festa(); }
+  else if (gjPunts >= 6){ nEstrelles = '⭐⭐⭐⭐'; msg = '🌟 Molt bé! Ho tens tot ben après!'; festa(); }
+  else if (gjPunts >= 4){ nEstrelles = '⭐⭐⭐'; msg = '👏 No està gens malament! Torna-ho a jugar per millorar.'; }
+  else if (gjPunts >= 2){ nEstrelles = '⭐⭐'; msg = '💪 Ja ho tens a prop! Prova-ho una altra vegada.'; }
+  else { nEstrelles = '⭐'; msg = '😊 Cap problema! Juga una altra vegada i segur que hi arribes.'; }
+  document.getElementById('gjEstrelles').textContent = nEstrelles;
+  document.getElementById('gjMissatge').textContent = msg;
+
+  if (gjPunts > progres.millorJoc) progres.millorJoc = gjPunts;
+  completaActivitat('act5');
   desaProgres();
   actualitzaPanell();
 }
 
-iniciaRepte();
+iniciaGranJoc();
 </script>
 </body>
 </html>
