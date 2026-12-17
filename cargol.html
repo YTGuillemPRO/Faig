@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Cargol · Menú de Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:#04060c;
+    color:#e8ecf4;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  /* ============ FONS ESPACIAL ============ */
+  #estrelles{position:fixed;inset:0;z-index:-3}
+  .nebulosa{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(ellipse 700px 500px at 20% 15%, rgba(180,120,20,.08), transparent),
+      radial-gradient(ellipse 600px 450px at 80% 85%, rgba(130,80,150,.06), transparent);
+  }
+
+  /* ============ BOTÓ TORNAR ============ */
+  .btn-tornar{
+    position:fixed;top:16px;left:16px;z-index:100;
+    padding:10px 18px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:.88rem;font-weight:600;
+    color:#e8ecf4;background:rgba(14,17,26,.78);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    display:flex;align-items:center;gap:8px;
+    text-decoration:none;
+    transition:all .25s;
+  }
+  .btn-tornar:hover{
+    color:#fde68a;
+    border-color:rgba(251,191,36,.5);
+    background:rgba(251,191,36,.08);
+    transform:translateX(-3px);
+  }
+  .btn-tornar svg{width:14px;height:14px;fill:currentColor}
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align:center;
+    padding:90px 20px 50px;
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .hero-icon{
+    width:110px;height:110px;
+    margin:0 auto 24px;
+    border-radius:30px;
+    background:linear-gradient(135deg, rgba(180,83,9,.15), rgba(217,119,6,.08));
+    border:1px solid rgba(180,83,9,.3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:48px;color:#fbbf24;
+    box-shadow:0 0 60px rgba(180,83,9,.25), inset 0 1px 0 rgba(255,255,255,.1);
+    animation:flotaIcon 4s ease-in-out infinite;
+  }
+  @keyframes flotaIcon{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-8px) rotate(3deg)}
+  }
+  .hero h1{
+    font-size:clamp(2rem,6vw,3.4rem);
+    font-weight:900;
+    letter-spacing:-.02em;
+    line-height:1.1;
+    margin-bottom:14px;
+    background:linear-gradient(105deg,#fff 0%,#fff 40%,#f59e0b 50%,#fbbf24 60%,#fff 70%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:200% center}}
+  .hero .subtitol{
+    color:#9aa5b5;
+    font-size:1.05rem;
+    max-width:600px;
+    margin:0 auto;
+  }
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:20px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(180,83,9,.1);
+    border:1px solid rgba(180,83,9,.25);
+    color:#fbbf24;font-size:.82rem;font-weight:600;
+    letter-spacing:.5px;
+  }
+
+  /* ============ CONTENIDOR ============ */
+  .contenidor{
+    max-width:920px;
+    margin:0 auto;
+    padding:20px 20px 100px;
+  }
+  .seccio{margin-bottom:70px}
+  .seccio-titol{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:22px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .seccio-titol .num{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:11px;
+    background:linear-gradient(135deg, rgba(180,83,9,.2), rgba(217,119,6,.1));
+    border:1px solid rgba(180,83,9,.3);
+    color:#fbbf24;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1rem;
+  }
+  .seccio-titol h2{
+    font-size:clamp(1.3rem,3vw,1.7rem);
+    font-weight:700;
+    color:#f4f6fb;
+  }
+  .seccio p{
+    color:#c3ccd9;
+    margin-bottom:14px;
+    font-size:1rem;
+  }
+  .seccio p strong{color:#fff}
+  .seccio p em{color:#fde68a;font-style:normal}
+  .seccio a{color:#fbbf24;text-decoration:underline;text-underline-offset:3px}
+  .seccio a:hover{color:#fde68a}
+
+  /* ============ CAIXES ============ */
+  .destacat{
+    background:linear-gradient(135deg, rgba(180,83,9,.08), rgba(217,119,6,.04));
+    border:1px solid rgba(180,83,9,.2);
+    border-left:3px solid #f59e0b;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .destacat h4{
+    color:#fbbf24;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .destacat p{margin-bottom:0;font-size:.95rem}
+
+  .info{
+    background:rgba(37,99,235,.06);
+    border:1px solid rgba(37,99,235,.2);
+    border-left:3px solid #3b82f6;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .info h4{
+    color:#60a5fa;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .info p{margin-bottom:0;font-size:.95rem}
+
+  .avis{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    border-left:3px solid #ef4444;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .avis h4{
+    color:#f87171;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .avis p{margin-bottom:0;font-size:.95rem}
+
+  /* ============ DIAGRAMA ============ */
+  .diagrama{
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:30px 20px;
+    margin:24px 0;
+    display:flex;
+    justify-content:center;
+  }
+  .diagrama svg{max-width:100%;height:auto}
+
+  /* ============ PARTS ============ */
+  .parts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .part{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    transition:transform .3s, border-color .3s;
+  }
+  .part:hover{
+    transform:translateY(-3px);
+    border-color:rgba(217,119,6,.35);
+  }
+  .part .ico{
+    width:36px;height:36px;
+    border-radius:10px;
+    background:rgba(180,83,9,.12);
+    border:1px solid rgba(180,83,9,.25);
+    color:#fbbf24;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    margin-bottom:10px;
+  }
+  .part h3{font-size:.95rem;color:#f4f6fb;margin-bottom:4px}
+  .part p{font-size:.85rem;color:#9aa5b5;margin:0}
+
+  /* ============ FÓRMULA ============ */
+  .formula-card{
+    background:linear-gradient(135deg, rgba(124,58,237,.08), rgba(139,92,246,.03));
+    border:1px solid rgba(124,58,237,.25);
+    border-radius:20px;
+    padding:36px 24px;
+    text-align:center;
+    margin:26px 0;
+  }
+  .formula-principal{
+    font-family:'Times New Roman',serif;
+    font-size:clamp(1.6rem,4.5vw,2.4rem);
+    color:#c4b5fd;
+    margin:18px 0;
+    letter-spacing:2px;
+    font-style:italic;
+  }
+  .formula-principal .frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.15;margin:0 4px}
+  .formula-principal .frac span{display:block}
+  .formula-principal .frac .num{border-bottom:2px solid #c4b5fd;padding-bottom:2px}
+  .formula-principal .frac .den{padding-top:2px}
+  .formula-legend{
+    display:flex;flex-wrap:wrap;gap:20px;justify-content:center;
+    margin-top:22px;color:#9aa5b5;font-size:.9rem;
+  }
+  .formula-legend span{display:flex;align-items:center;gap:6px}
+  .formula-legend strong{color:#c4b5fd;font-size:1.05rem}
+
+  /* ============ SIMULADOR ============ */
+  .simulador{
+    background:linear-gradient(180deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    overflow:hidden;
+    margin:26px 0;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,.8);
+  }
+  .sim-canvas-wrap{
+    position:relative;
+    height:380px;
+    background:radial-gradient(ellipse at center, #0a1020 0%, #02030a 100%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  #simCanvas{
+    width:100%;height:100%;display:block;
+  }
+  .sim-controls{
+    padding:24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .control{margin-bottom:14px}
+  .control label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:.85rem;color:#9aa5b5;margin-bottom:8px;
+  }
+  .control label .val{
+    color:#fbbf24;font-weight:700;font-size:.95rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .control input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:5px;border-radius:5px;
+    background:rgba(255,255,255,.1);
+    outline:none;
+  }
+  .control input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#d97706,#f59e0b);
+    cursor:pointer;
+    border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(245,158,11,.6);
+  }
+  .control input[type=range]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#d97706,#f59e0b);
+    cursor:pointer;border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(245,158,11,.6);
+  }
+  .sim-resultat{
+    grid-column:1/-1;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:16px;
+    text-align:center;
+  }
+  .resultat-item .r-label{
+    font-size:.75rem;color:#9aa5b5;
+    text-transform:uppercase;letter-spacing:.5px;
+    margin-bottom:6px;
+  }
+  .resultat-item .r-val{
+    font-size:1.4rem;font-weight:800;color:#fbbf24;
+    font-variant-numeric:tabular-nums;
+  }
+  .resultat-item .r-unit{
+    font-size:.75rem;color:#7c8698;margin-left:2px;font-weight:600;
+  }
+  .sim-botons{
+    grid-column:1/-1;
+    display:flex;gap:12px;justify-content:center;
+    flex-wrap:wrap;
+  }
+  .sim-btn{
+    padding:11px 22px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-weight:600;font-size:.9rem;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    color:#e8ecf4;
+    transition:all .25s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sim-btn:hover{
+    background:rgba(245,158,11,.12);
+    border-color:rgba(245,158,11,.4);
+    color:#fbbf24;
+  }
+  .sim-btn.primari{
+    background:linear-gradient(135deg,#b45309,#f59e0b);
+    border-color:rgba(245,158,11,.5);
+    color:#fff;
+  }
+  .sim-btn.primari:hover{filter:brightness(1.1)}
+
+  /* ============ TAULA ============ */
+  .taula-wrap{
+    overflow-x:auto;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.08);
+    margin:24px 0;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.92rem;
+  }
+  thead{background:rgba(180,83,9,.1)}
+  th{
+    text-align:left;
+    padding:14px 18px;
+    color:#fbbf24;
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:.3px;
+    text-transform:uppercase;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  td{
+    padding:14px 18px;
+    color:#c3ccd9;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .si{color:#34d399;font-weight:700}
+  .no{color:#f87171;font-weight:700}
+
+  /* ============ TIPUS ============ */
+  .tipus-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .tipus{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:22px;
+    transition:transform .3s, border-color .3s;
+  }
+  .tipus:hover{
+    transform:translateY(-4px);
+    border-color:rgba(217,119,6,.35);
+  }
+  .tipus .ico{
+    font-size:2rem;
+    margin-bottom:12px;
+    display:block;
+  }
+  .tipus h3{font-size:1rem;color:#f4f6fb;margin-bottom:8px}
+  .tipus p{font-size:.88rem;color:#9aa5b5;margin:0;line-height:1.55}
+  .tipus .ordre{
+    display:inline-block;
+    margin-bottom:10px;
+    padding:3px 11px;border-radius:999px;
+    background:rgba(180,83,9,.12);
+    border:1px solid rgba(180,83,9,.3);
+    color:#fbbf24;font-size:.72rem;font-weight:700;
+    letter-spacing:.5px;text-transform:uppercase;
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline{
+    position:relative;
+    padding-left:36px;
+    margin:26px 0;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:11px;top:8px;bottom:8px;
+    width:2px;
+    background:linear-gradient(180deg, #f59e0b, rgba(245,158,11,.1));
+    border-radius:2px;
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:28px;
+  }
+  .timeline-item:last-child{padding-bottom:0}
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-31px;top:6px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:#f59e0b;
+    border:3px solid #0a0c12;
+    box-shadow:0 0 12px rgba(245,158,11,.6);
+  }
+  .timeline-item .any{
+    font-size:.8rem;
+    color:#fbbf24;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:4px;
+  }
+  .timeline-item h4{
+    font-size:1rem;color:#f4f6fb;margin-bottom:6px;font-weight:700;
+  }
+  .timeline-item p{font-size:.9rem;color:#9aa5b5;margin:0;line-height:1.55}
+
+  /* ============ APLICACIONS ============ */
+  .apps-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .app{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:20px;
+    text-align:center;
+  }
+  .app .emoji{font-size:2.2rem;display:block;margin-bottom:10px}
+  .app h3{font-size:.95rem;color:#f4f6fb;margin-bottom:6px}
+  .app p{font-size:.82rem;color:#9aa5b5;margin:0;line-height:1.5}
+
+  /* ============ CURIOSITATS ============ */
+  .curiositats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .curiositat{
+    background:linear-gradient(135deg, rgba(251,191,36,.05), rgba(245,158,11,.02));
+    border:1px solid rgba(251,191,36,.2);
+    border-radius:16px;
+    padding:20px;
+  }
+  .curiositat .ico{
+    font-size:1.6rem;margin-bottom:10px;display:block;
+  }
+  .curiositat h3{font-size:.95rem;color:#fde68a;margin-bottom:6px}
+  .curiositat p{font-size:.86rem;color:#c3ccd9;margin:0;line-height:1.55}
+
+  /* ============ QUIZ ============ */
+  .quiz{
+    background:linear-gradient(135deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:28px;
+    margin:20px 0;
+  }
+  .quiz-progres{
+    height:6px;background:rgba(255,255,255,.08);
+    border-radius:6px;overflow:hidden;
+    margin-bottom:20px;
+  }
+  .quiz-progres-bar{
+    height:100%;width:0;
+    background:linear-gradient(90deg,#f59e0b,#fbbf24);
+    transition:width .4s ease;
+    border-radius:6px;
+  }
+  .quiz-pregunta{
+    font-size:1.05rem;
+    color:#f4f6fb;
+    font-weight:600;
+    margin-bottom:18px;
+    line-height:1.5;
+  }
+  .quiz-opcions{display:flex;flex-direction:column;gap:10px}
+  .quiz-opcio{
+    padding:14px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,.03);
+    border:1.5px solid rgba(255,255,255,.08);
+    cursor:pointer;
+    font-family:inherit;
+    font-size:.95rem;
+    color:#c3ccd9;
+    text-align:left;
+    transition:all .25s;
+    display:flex;align-items:center;gap:12px;
+  }
+  .quiz-opcio:hover:not(:disabled){
+    background:rgba(245,158,11,.06);
+    border-color:rgba(245,158,11,.3);
+    transform:translateX(4px);
+  }
+  .quiz-opcio .lletra{
+    flex-shrink:0;
+    width:28px;height:28px;border-radius:8px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:800;color:#9aa5b5;
+  }
+  .quiz-opcio.correcte{
+    background:rgba(5,150,105,.12);
+    border-color:rgba(16,185,129,.5);
+    color:#6ee7b7;
+  }
+  .quiz-opcio.correcte .lletra{
+    background:rgba(16,185,129,.25);
+    color:#6ee7b7;border-color:rgba(16,185,129,.5);
+  }
+  .quiz-opcio.incorrecte{
+    background:rgba(239,68,68,.08);
+    border-color:rgba(239,68,68,.4);
+    color:#fca5a5;
+  }
+  .quiz-opcio.incorrecte .lletra{
+    background:rgba(239,68,68,.2);
+    color:#fca5a5;border-color:rgba(239,68,68,.5);
+  }
+  .quiz-opcio:disabled{cursor:default}
+  .quiz-feedback{
+    margin-top:16px;padding:14px 18px;
+    border-radius:12px;font-size:.9rem;
+    display:none;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{
+    background:rgba(5,150,105,.08);
+    border:1px solid rgba(16,185,129,.25);
+    color:#6ee7b7;
+  }
+  .quiz-feedback.ko{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    color:#fca5a5;
+  }
+  .quiz-final{
+    text-align:center;
+    display:none;
+  }
+  .quiz-final.show{display:block}
+  .quiz-final .puntuacio{
+    font-size:3.5rem;
+    font-weight:900;
+    background:linear-gradient(135deg,#fbbf24,#fde68a);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    line-height:1;margin-bottom:10px;
+  }
+  .quiz-final p{color:#9aa5b5;margin-bottom:20px}
+
+  /* ============ SPARKLE ============ */
+  .sparkle-trail{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+    animation:sparkleFade 1s ease-out forwards;
+  }
+  @keyframes sparkleFade{0%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+
+  /* ============ NAV FINAL ============ */
+  .seguir-nav{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:26px 0 10px;
+  }
+  .seguir-nav a{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:16px 14px;
+    text-align:center;
+    text-decoration:none;
+    color:#c3ccd9;
+    font-size:.88rem;
+    font-weight:600;
+    transition:all .25s;
+  }
+  .seguir-nav a:hover{
+    transform:translateY(-3px);
+    border-color:rgba(251,191,36,.4);
+    color:#fde68a;
+  }
+  .seguir-nav a .emoji{display:block;font-size:1.5rem;margin-bottom:6px}
+  .seguir-nav a.actiu{border-color:rgba(251,191,36,.35);color:#fbbf24}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:640px){
+    .hero{padding:70px 16px 40px}
+    .hero-icon{width:88px;height:88px;font-size:38px}
+    .contenidor{padding:10px 16px 70px}
+    .sim-canvas-wrap{height:300px}
+    .sim-controls{grid-template-columns:1fr;padding:18px}
+    .formula-legend{font-size:.82rem;gap:12px}
+    .seccio{margin-bottom:50px}
+    .parts-grid{grid-template-columns:1fr}
+    .seccio-titol h2{font-size:1.2rem}
+    .quiz{padding:20px}
+    .btn-tornar{padding:8px 14px;font-size:.8rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="estrelles"></canvas>
+<div class="nebulosa"></div>
+
+<a class="btn-tornar" href="index.html">
+  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  Tornar
+</a>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="hero-icon">🔩</div>
+  <h1>El Cargol</h1>
+  <p class="subtitol">Un pla inclinat enrotllat amagat dins de la pràctica totalitat del que fabriquem: des del cargol d'una estanteria fins a les premses gegants. Gira i multiplica la força!</p>
+  <div class="badge">
+    <iconify-icon icon="solar:book-bold-duotone"></iconify-icon>
+    Teoria · Màquines simples · Física
+  </div>
+</div>
+
+<div class="contenidor">
+
+  <!-- ============ 1. QUÈ ÉS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">1</div>
+      <h2>Què és un cargol?</h2>
+    </div>
+    <p>Un <strong>cargol</strong> és una màquina simple formada per un cilindre amb una <em>rosca</em> enrotllada al voltant. No és res més que un <a href="pla-inclinat.html">pla inclinat</a> <strong>enrotllat sobre si mateix</strong>: cada volta de rosca és una rampa que, en girar, fa avançar (o fa pujar) la càrrega.</p>
+    <p>Quan gires el cargol amb un mànec o una clau, converteix el <strong>moviment de gir</strong> en un <strong>moviment lineal</strong> (recte), i ho fa amb un <em>enorme</em> avantatge mecànic: pots exercir forces gegants amb poca força a les mans.</p>
+
+    <div class="destacat">
+      <h4>🎯 Idea clau</h4>
+      <p>El cargol és l'exemple perfecte del <strong>guany de força a canvi de distància</strong>: cada volta que gires el mànec recorre un camí llarg, però la càrrega només avança el <em>pas</em> de la rosca (pocs mil·límetres). Aquesta és la raó del seu poder.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. PARTS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">2</div>
+      <h2>Les parts del cargol</h2>
+    </div>
+
+    <div class="diagrama">
+      <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cap -->
+        <rect x="185" y="42" width="150" height="34" rx="10" fill="#b45309" stroke="#f59e0b" stroke-width="2.5"/>
+        <rect x="238" y="30" width="44" height="14" rx="5" fill="#92400e" stroke="#d97706" stroke-width="2"/>
+
+        <!-- Cos cilíndric -->
+        <rect x="215" y="76" width="90" height="210" rx="8" fill="#78350f" stroke="#d97706" stroke-width="2.5"/>
+
+        <!-- Rosca (corbes) -->
+        <path d="M215 100 Q260 118 305 100" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M215 124 Q260 142 305 124" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M215 148 Q260 166 305 148" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M215 172 Q260 190 305 172" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M215 196 Q260 214 305 196" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M215 220 Q260 238 305 220" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M215 244 Q260 262 305 244" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M215 268 Q260 286 305 268" fill="none" stroke="#fbbf24" stroke-width="3"/>
+
+        <!-- Punta -->
+        <polygon points="215,286 305,286 260,318" fill="#92400e" stroke="#d97706" stroke-width="2"/>
+
+        <!-- Etiqueta: cap -->
+        <line x1="335" y1="58" x2="395" y2="44" stroke="#fbbf24" stroke-width="1"/>
+        <text x="400" y="48" fill="#fbbf24" font-size="13" font-family="Arial" font-weight="bold">Cap</text>
+
+        <!-- Etiqueta: rosca -->
+        <line x1="307" y1="160" x2="395" y2="140" stroke="#fde68a" stroke-width="1"/>
+        <text x="400" y="144" fill="#fde68a" font-size="13" font-family="Arial" font-weight="bold">Rosca</text>
+
+        <!-- Etiqueta: pas -->
+        <line x1="180" y1="100" x2="120" y2="86" stroke="#60a5fa" stroke-width="1"/>
+        <text x="42" y="90" fill="#60a5fa" font-size="13" font-family="Arial" font-weight="bold">Pas (p): distància</text>
+        <text x="42" y="106" fill="#60a5fa" font-size="13" font-family="Arial" font-weight="bold">entre voltes</text>
+
+        <!-- Marcador de pas -->
+        <line x1="205" y1="100" x2="205" y2="124" stroke="#60a5fa" stroke-width="2"/>
+        <line x1="199" y1="100" x2="211" y2="100" stroke="#60a5fa" stroke-width="2"/>
+        <line x1="199" y1="124" x2="211" y2="124" stroke="#60a5fa" stroke-width="2"/>
+        <text x="178" y="117" fill="#60a5fa" font-size="14" font-family="Arial" font-style="italic" font-weight="bold">p</text>
+
+        <!-- Etiqueta: diàmetre -->
+        <line x1="215" y1="298" x2="305" y2="298" stroke="#c4b5fd" stroke-width="1.5"/>
+        <line x1="215" y1="292" x2="215" y2="304" stroke="#c4b5fd" stroke-width="1.5"/>
+        <line x1="305" y1="292" x2="305" y2="304" stroke="#c4b5fd" stroke-width="1.5"/>
+        <text x="245" y="318" fill="#c4b5fd" font-size="14" font-family="Arial" font-style="italic" font-weight="bold">d</text>
+
+        <!-- Etiqueta: punta -->
+        <line x1="262" y1="318" x2="330" y2="330" stroke="#fbbf24" stroke-width="1"/>
+        <text x="335" y="334" fill="#fbbf24" font-size="13" font-family="Arial" font-weight="bold">Punta</text>
+      </svg>
+    </div>
+
+    <div class="parts-grid">
+      <div class="part">
+        <div class="ico">🧢</div>
+        <h3>Cap</h3>
+        <p>La part superior, on apliquem el gir amb un tornavís, una clau o un mànec.</p>
+      </div>
+      <div class="part">
+        <div class="ico">🌀</div>
+        <h3>Rosca</h3>
+        <p>La rampa enrotllada. Pot ser de pas fi o grosseguda segons el que necessitem.</p>
+      </div>
+      <div class="part">
+        <div class="ico">📏</div>
+        <h3>Pas (p)</h3>
+        <p>La distància entre dues voltes de rosca. És com el "pendent" de la rampa: com més petit, més avantatge.</p>
+      </div>
+      <div class="part">
+        <div class="ico">⭕</div>
+        <h3>Diàmetre (d)</h3>
+        <p>L'amplada del cos del cargol. Determina la resistència que pot suportar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. FÓRMULA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">3</div>
+      <h2>Com funciona: la fórmula</h2>
+    </div>
+    <p>En una volta completa, la mà que gira el mànec recorre la circumferència de radi <em>r</em> (2π·r), mentre que la càrrega només avança el pas <em>p</em>. D'aquí surt l'avantatge mecànic:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Avantatge mecànic del cargol</p>
+      <div class="formula-principal">
+        AM = <span class="frac"><span class="num">2π · r</span><span class="den">p</span></span>
+      </div>
+      <div class="formula-legend">
+        <span><strong>r</strong> = radi del mànec (m)</span>
+        <span><strong>p</strong> = pas de la rosca (m)</span>
+        <span><strong>2π·r</strong> = camí que fa la mà</span>
+      </div>
+    </div>
+
+    <p>I la força que has d'aplicar és:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Força necessària</p>
+      <div class="formula-principal">
+        F = <span class="frac"><span class="num">R</span><span class="den">AM</span></span> =
+        R · <span class="frac"><span class="num">p</span><span class="den">2π · r</span></span>
+      </div>
+      <div class="formula-legend">
+        <span><strong>F</strong> = força de la mà (N)</span>
+        <span><strong>R</strong> = resistència (N)</span>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>🔎 Exemple ràpid</h4>
+      <p>Un cargol de pas <strong>2 mm</strong> que gires amb un mànec de <strong>10 cm</strong> de radi (r = 0,1 m): AM = 2π · 0,1 / 0,002 ≈ <em>314</em>. Podries aixecar un pes de 314 vegades la teva força... sempre que acceptis fer moltes voltes!</p>
+    </div>
+
+    <div class="avis">
+      <h4>⚠️ El fregament, el gran aliat (i enemic)</h4>
+      <p>La rosca té molt de fregament. Això sembla un problema, però en realitat és <strong>una virtut</strong>: és el que impedeix que el cargol es "torni" sol. Un cargol de fregar (sense fi) té tant de fregament que <em>mai no retrocedeix</em> sol.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. SIMULADOR ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">4</div>
+      <h2>Prova-ho tu mateix!</h2>
+    </div>
+    <p>Ajusta el radi del mànec, el pas de la rosca i la càrrega. Clica <strong>"Fer girar"</strong> per veure com el cargol aixeca el pes volta rere volta.</p>
+
+    <div class="simulador">
+      <div class="sim-canvas-wrap">
+        <canvas id="simCanvas"></canvas>
+      </div>
+      <div class="sim-controls">
+        <div class="control">
+          <label>Radi del mànec (r) <span class="val" id="valR">10,0 cm</span></label>
+          <input type="range" id="ctrlR" min="2" max="30" step="0.5" value="10">
+        </div>
+        <div class="control">
+          <label>Pas de la rosca (p) <span class="val" id="valP">2,0 mm</span></label>
+          <input type="range" id="ctrlP" min="0.5" max="8" step="0.1" value="2">
+        </div>
+        <div class="control">
+          <label>Càrrega (R) <span class="val" id="valC">500 kg</span></label>
+          <input type="range" id="ctrlC" min="50" max="2000" step="50" value="500">
+        </div>
+        <div class="sim-resultat">
+          <div class="resultat-item">
+            <div class="r-label">Avantatge (AM)</div>
+            <div class="r-val"><span id="resAM">314</span><span class="r-unit">×</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Força de la mà (F)</div>
+            <div class="r-val"><span id="resF">15,6</span><span class="r-unit">N</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Voltes per pujar 10 cm</div>
+            <div class="r-val"><span id="resVoltes">50</span><span class="r-unit">voltes</span></div>
+          </div>
+        </div>
+        <div class="sim-botons">
+          <button class="sim-btn primari" id="btnGirar">
+            <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+            Fer girar (4 voltes)
+          </button>
+          <button class="sim-btn" id="btnReset">
+            <iconify-icon icon="solar:play-from-line-bold"></iconify-icon>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="destacat">
+      <h4>💡 Experimenta això</h4>
+      <p>1. Redueix el pas fins a <strong>0,5 mm</strong>: l'AM es dispara! Però fixa't en les voltes que calen per pujar 10 cm.</p>
+      <p style="margin-top:6px">2. Augmenta el radi del mànec fins a <strong>30 cm</strong>: un mànec llarg multiplica l'avantatge, igual que el braç d'una <a href="palanca.html">palanca</a>.</p>
+      <p style="margin-top:6px">3. Canvia la càrrega: la força de la mà canvia, però l'AM <strong>no</strong>. Depèn només del mànec i del pas.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. TIPUS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">5</div>
+      <h2>Tipus de cargols i rosques</h2>
+    </div>
+    <div class="tipus-grid">
+      <div class="tipus">
+        <span class="ordre">Ús general</span>
+        <span class="ico">🪵</span>
+        <h3>Cargol de fusta</h3>
+        <p>Rosca grossa i punxeguda, s'endinsa directament en la fusta. El més comú a les estanteries i els mobles.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">Precisió</span>
+        <span class="ico">⚙️</span>
+        <h3>Cargol metàl·lic amb rosca fina</h3>
+        <p>Pas petit per a màquines que necessiten moviments precisos: premses, torns, instruments.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">Seguretat</span>
+        <span class="ico">🔒</span>
+        <h3>Cargols autoblocants</h3>
+        <p>Porten insertos de niló o rosques deformades perquè les vibracions no els facin afluixar. Als cotxes i als avions!</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">Especial</span>
+        <span class="ico">💧</span>
+        <h3>Cargol d'Arquimedes</h3>
+        <p>Una hèlix gegant dins d'un tub per aixecar aigua. S'usa encara avui en regadius i plantes depuradores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. TAULA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">6</div>
+      <h2>Com afecta el pas a l'avantatge</h2>
+    </div>
+    <p>Amb un mànec de <strong>10 cm</strong> de radi, aquesta taula compara diferents passes de rosca:</p>
+
+    <div class="taula-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pas (p)</th>
+            <th>AM</th>
+            <th>Força per aixecar 500 kg</th>
+            <th>Voltes per pujar 10 cm</th>
+            <th>Veredicte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0,5 mm</td><td class="si">1.257</td><td class="si">3,9 N</td><td class="no">200 voltes</td><td>Molt guany, molta estona</td></tr>
+          <tr><td>1 mm</td><td class="si">628</td><td class="si">7,8 N</td><td>100 voltes</td><td>Molt eficient</td></tr>
+          <tr><td>2 mm</td><td>314</td><td>15,6 N</td><td>50 voltes</td><td>Equilibri habitual</td></tr>
+          <tr><td>5 mm</td><td>126</td><td>39 N</td><td>20 voltes</td><td>Ràpid, menys guany</td></tr>
+          <tr><td>8 mm</td><td class="no">79</td><td class="no">62 N</td><td class="si">13 voltes</td><td>Poc guany, molta velocitat</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info">
+      <h4>🔑 Conclusió</h4>
+      <p>El pas petit és com un pendent suau en un <a href="pla-inclinat.html">pla inclinat</a>: guanyes força però perds velocitat. El pas gros fa el contrari. Els enginyers trien el pas segons què necessitin: força (premses) o velocitat (transportadors).</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. HISTÒRIA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">7</div>
+      <h2>Una mica d'història</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="any">SEGLE III aC</div>
+        <h4>El cargol d'Arquimedes</h4>
+        <p>Arquimedes va inventar un cargol gegant per aixecar aigua des de rius i pous fins als camps de regadiu. S'han trobat cargols similars a l'antic Egipte, encara més antics!</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLES XV–XVI</div>
+        <h4>La premsa d'impremta</h4>
+        <p>La premsa de cargol de Gutenberg va revolucionar la difusió del coneixement. També es van estendre les premses de cargol per extreure oli i vi.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">1841</div>
+        <h4>Les rosques estàndard</h4>
+        <p>Joseph Whitworth va proposar el primer estàndard de rosques al Regne Unit: tots els cargols iguals! Sense això, la indústria moderna seria impossible.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLE XXI</div>
+        <h4>Milers de milions</h4>
+        <p>Avui es fabriquen més de 200.000 milions de cargols l'any al món. Són a cada avió, cada telèfon, cada cotxe i cada moble de la teva habitació.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. APLICACIONS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">8</div>
+      <h2>Aplicacions al món real</h2>
+    </div>
+    <div class="apps-grid">
+      <div class="app">
+        <span class="emoji">🗜️</span>
+        <h3>Premses</h3>
+        <p>Premses de cargol per amassar, embotellar o estampar: forces enormes amb un simple gir de mans.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🔧</span>
+        <h3>Unions mecàniques</h3>
+        <p>Cargols, caragols i femelles uneixen peces de manera ferma però desmuntable.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">💧</span>
+        <h3>Transport d'aigua</h3>
+        <p>El cargol d'Arquimedes encara mou aigua en regadius, mines i estacions depuradores.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">💉</span>
+        <h3>Mecanismes de precisió</h3>
+        <p>Les impressores 3D, els microscopis i les seringues automàtiques mouen peces amb rosques de pas fi.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🎸</span>
+        <h3>Afinadors d'instruments</h3>
+        <p>Les clavilles de la guitarra o el contrabaix són cargols que tiben les cordes amb precisió mil·limètrica.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🚗</span>
+        <h3>El cotxe</h3>
+        <p>Un cotxe porta milers de cargols: des dels frens fins al motor. Fins i tot el parabrisa es regula amb cargols.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CURIOSITATS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">9</div>
+      <h2>Curiositats</h2>
+    </div>
+    <div class="curiositats">
+      <div class="curiositat">
+        <span class="ico">🌀</span>
+        <h3>Per què no cauen els cargols?</h3>
+        <p>Gràcies al fregament de la rosca, un cargol ben ajustat es "bloca" sol. És l'exemple més conegut del que es diu <em>autosubjecció</em>.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🔩</span>
+        <h3>Esquerra o dreta?</h3>
+        <p>La majoria de cargols del món giren a la dreta per tancar ("righty-tighty"). Però els de les rodes del cotxe esquerre i algunes màquines especials giren a l'esquerra!</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🦷</span>
+        <h3>Cargols al cos humà</h3>
+        <p>En cirurgia ortopèdica s'implanten cargols de titani per unir ossos fracturats. El cos els accepta perfectament.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🏗️</span>
+        <h3>El cargol més gran</h3>
+        <p>Els cargols de les grues de port i de les estructures offshore poden fer més d'1 metre de llarg i suportar centenes de tones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. QUIZ ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">10</div>
+      <h2>Posa't a prova!</h2>
+    </div>
+    <p>5 preguntes ràpides per veure si domines el cargol. Endavant!</p>
+
+    <div class="quiz" id="quiz">
+      <div class="quiz-progres">
+        <div class="quiz-progres-bar" id="quizBar"></div>
+      </div>
+      <div id="quizContingut"></div>
+      <div class="quiz-final" id="quizFinal">
+        <div class="puntuacio" id="quizPuntuacio">0/5</div>
+        <p id="quizMissatge">Continua aprenent!</p>
+        <button class="sim-btn primari" onclick="reiniciarQuiz()">
+          <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+          Tornar-ho a provar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NAV FINAL ============ -->
+  <div class="seguir-nav">
+    <a href="pendol.html"><span class="emoji">⏱️</span>Pèndol</a>
+    <a href="politja.html"><span class="emoji">🔄</span>Politja</a>
+    <a href="palanca.html"><span class="emoji">⚖️</span>Palanca</a>
+    <a href="pla-inclinat.html"><span class="emoji">⛰️</span>Pla inclinat</a>
+    <a class="actiu" href="cargol.html"><span class="emoji">🔩</span>Cargol</a>
+    <a href="roda.html"><span class="emoji">🛞</span>Roda i eix</a>
+    <a href="activitats.html"><span class="emoji">🎯</span>Activitats</a>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#5c6678;font-size:.85rem">
+    <p>Fet amb 🧡 per a l'aula de Tecnologia · 2n d'ESO</p>
+    <p style="margin-top:6px"><a href="index.html" style="color:#fbbf24;text-decoration:none">← Tornar al menú principal</a></p>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   ESTRELLES DE FONS
+   ============================================================ */
+const canvasEst = document.getElementById('estrelles');
+const ctxEst = canvasEst.getContext('2d');
+function midaEst(){ canvasEst.width = innerWidth; canvasEst.height = innerHeight; }
+midaEst(); addEventListener('resize', midaEst);
+const estrelles = [];
+for (let i = 0; i < 220; i++){
+  estrelles.push({
+    x: Math.random(), y: Math.random(),
+    r: Math.random()*1.2+0.25,
+    fase: Math.random()*Math.PI*2,
+    vel: 0.004+Math.random()*0.012,
+    color: ['255,255,255','255,255,255','205,218,255','255,228,196'][Math.floor(Math.random()*4)]
+  });
+}
+function animaEst(){
+  ctxEst.clearRect(0,0,canvasEst.width,canvasEst.height);
+  for (const e of estrelles){
+    e.fase += e.vel;
+    const a = 0.2 + Math.abs(Math.sin(e.fase))*0.7;
+    ctxEst.beginPath();
+    ctxEst.arc(e.x*canvasEst.width, e.y*canvasEst.height, e.r, 0, Math.PI*2);
+    ctxEst.fillStyle = `rgba(${e.color},${a})`;
+    ctxEst.fill();
+  }
+  requestAnimationFrame(animaEst);
+}
+animaEst();
+
+/* ============================================================
+   SPARKLE TRAIL
+   ============================================================ */
+const spkColors = ['#f59e0b','#fbbf24','#fde68a','#f97316','#60a5fa'];
+let spkTimer = 0;
+addEventListener('mousemove', e => {
+  spkTimer++;
+  if (spkTimer % 5) return;
+  const s = document.createElement('div');
+  s.className = 'sparkle-trail';
+  s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+  const c = spkColors[Math.floor(Math.random()*spkColors.length)];
+  s.style.background = c;
+  s.style.boxShadow = '0 0 8px ' + c;
+  const sz = 2 + Math.random()*3;
+  s.style.width = s.style.height = sz + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+});
+
+/* ============================================================
+   SIMULADOR DEL CARGOL
+   ============================================================ */
+const simCanvas = document.getElementById('simCanvas');
+const simCtx = simCanvas.getContext('2d');
+let simW, simH;
+
+function resizeSim(){
+  const wrap = simCanvas.parentElement;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  simW = wrap.clientWidth;
+  simH = wrap.clientHeight;
+  simCanvas.width = simW * dpr;
+  simCanvas.height = simH * dpr;
+  simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeSim();
+addEventListener('resize', () => { resizeSim(); });
+
+const sim = {
+  r: 0.10,      // radi del mànec (m)
+  p: 0.002,     // pas de la rosca (m)
+  C: 500,       // càrrega (kg)
+  gir: 0,       // angle de gir actual (rad)
+  girObj: 0,    // angle objectiu
+  voltesFetes: 0
+};
+
+function fmt(n, d=2){ return n.toFixed(d).replace('.', ','); }
+
+function actualitzaValors(){
+  document.getElementById('valR').textContent = fmt(sim.r * 100, 1) + ' cm';
+  document.getElementById('valP').textContent = fmt(sim.p * 1000, 1) + ' mm';
+  document.getElementById('valC').textContent = Math.round(sim.C) + ' kg';
+
+  const AM = 2 * Math.PI * sim.r / sim.p;
+  const F = sim.C * 9.81 / AM;
+  const voltes = 0.10 / sim.p;
+
+  document.getElementById('resAM').textContent = Math.round(AM);
+  document.getElementById('resF').textContent = fmt(F, F >= 100 ? 0 : 1);
+  document.getElementById('resVoltes').textContent = Math.round(voltes);
+}
+
+document.getElementById('ctrlR').addEventListener('input', e => { sim.r = parseFloat(e.target.value) / 100; actualitzaValors(); });
+document.getElementById('ctrlP').addEventListener('input', e => { sim.p = parseFloat(e.target.value) / 1000; actualitzaValors(); });
+document.getElementById('ctrlC').addEventListener('input', e => { sim.C = parseFloat(e.target.value); actualitzaValors(); });
+
+document.getElementById('btnGirar').addEventListener('click', () => {
+  sim.girObj += Math.PI * 8; // 4 voltes
+  sim.voltesFetes += 4;
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  sim.gir = 0;
+  sim.girObj = 0;
+  sim.voltesFetes = 0;
+});
+
+function dibuixaCargol(){
+  simCtx.clearRect(0, 0, simW, simH);
+
+  const cx = simW / 2;
+  const cosAmple = Math.min(simW * 0.11, 70);
+  const capY = simH * 0.16;
+  const cosAlt = simH * 0.52;
+  const baseY = capY + 28 + cosAlt;
+
+  // Mànec (giratori amb perspectiva)
+  const llargadaM = Math.min(sim.r * 420, simW * 0.32);
+  const gir = sim.gir;
+  const handleX = cx + Math.cos(gir) * llargadaM;
+  const handleY = capY + 16 + Math.sin(gir) * llargadaM * 0.35;
+
+  // Barra del mànec
+  simCtx.strokeStyle = '#92400e';
+  simCtx.lineWidth = 10;
+  simCtx.lineCap = 'round';
+  simCtx.beginPath();
+  simCtx.moveTo(cx - Math.cos(gir) * llargadaM, capY + 16 - Math.sin(gir) * llargadaM * 0.35);
+  simCtx.lineTo(handleX, handleY);
+  simCtx.stroke();
+  simCtx.strokeStyle = '#d97706';
+  simCtx.lineWidth = 5;
+  simCtx.beginPath();
+  simCtx.moveTo(cx - Math.cos(gir) * llargadaM, capY + 16 - Math.sin(gir) * llargadaM * 0.35);
+  simCtx.lineTo(handleX, handleY);
+  simCtx.stroke();
+
+  // Boles del mànec
+  for (const costat of [1, -1]){
+    const bx = cx + Math.cos(gir) * llargadaM * costat;
+    const by = capY + 16 + Math.sin(gir) * llargadaM * 0.35 * costat;
+    const grad = simCtx.createRadialGradient(bx - 4, by - 4, 2, bx, by, 12);
+    grad.addColorStop(0, '#fbbf24');
+    grad.addColorStop(1, '#b45309');
+    simCtx.beginPath();
+    simCtx.arc(bx, by, 11, 0, Math.PI * 2);
+    simCtx.fillStyle = grad;
+    simCtx.fill();
+    simCtx.strokeStyle = 'rgba(253,230,138,.5)';
+    simCtx.lineWidth = 2;
+    simCtx.stroke();
+  }
+
+  // Cap del cargol
+  const gradCap = simCtx.createLinearGradient(cx - cosAmple * 1.3, capY, cx + cosAmple * 1.3, capY + 30);
+  gradCap.addColorStop(0, '#d97706');
+  gradCap.addColorStop(1, '#78350f');
+  simCtx.fillStyle = gradCap;
+  simCtx.beginPath();
+  simCtx.roundRect(cx - cosAmple * 1.3, capY, cosAmple * 2.6, 28, 9);
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(251,191,36,.5)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+
+  // Cos del cargol
+  const gradCos = simCtx.createLinearGradient(cx - cosAmple, 0, cx + cosAmple, 0);
+  gradCos.addColorStop(0, '#6b2d0c');
+  gradCos.addColorStop(0.5, '#92400e');
+  gradCos.addColorStop(1, '#5b2608');
+  simCtx.fillStyle = gradCos;
+  simCtx.fillRect(cx - cosAmple, capY + 28, cosAmple * 2, cosAlt);
+
+  // Rosca (corbes sinusoïdals amb fase del gir)
+  const voltes = Math.floor(cosAlt / 34);
+  simCtx.lineWidth = 3;
+  for (let k = 0; k <= voltes; k++){
+    const yBase = capY + 44 + k * (cosAlt - 20) / voltes;
+    const fase = sim.gir + k * 1.2;
+    simCtx.beginPath();
+    for (let px = -cosAmple; px <= cosAmple; px += 4){
+      const t = px / cosAmple;
+      const y = yBase + Math.sin(t * Math.PI + fase) * 11 * (1 - Math.abs(t) * 0.35);
+      if (px === -cosAmple) simCtx.moveTo(cx + px, y);
+      else simCtx.lineTo(cx + px, y);
+    }
+    const gr = simCtx.createLinearGradient(cx - cosAmple, 0, cx + cosAmple, 0);
+    gr.addColorStop(0, 'rgba(217,119,6,.5)');
+    gr.addColorStop(0.5, '#fbbf24');
+    gr.addColorStop(1, 'rgba(217,119,6,.5)');
+    simCtx.strokeStyle = gr;
+    simCtx.stroke();
+  }
+
+  // Punta
+  simCtx.beginPath();
+  simCtx.moveTo(cx - cosAmple, baseY);
+  simCtx.lineTo(cx + cosAmple, baseY);
+  simCtx.lineTo(cx, baseY + 34);
+  simCtx.closePath();
+  simCtx.fillStyle = '#78350f';
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(251,191,36,.4)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+
+  // Pes penjat (puja amb les voltes)
+  const pujada = (sim.voltesFetes * sim.p) * 900; // escala visual
+  const pesY = Math.min(baseY + 74 - pujada, baseY + 40);
+  simCtx.strokeStyle = '#9aa5b5';
+  simCtx.lineWidth = 2.5;
+  simCtx.beginPath();
+  simCtx.moveTo(cx, baseY + 34);
+  simCtx.lineTo(cx, pesY - 18);
+  simCtx.stroke();
+
+  const costatPes = 22 + Math.min(sim.C / 60, 26);
+  const gradPes = simCtx.createLinearGradient(cx - costatPes, pesY, cx + costatPes, pesY + costatPes);
+  gradPes.addColorStop(0, '#fb7185');
+  gradPes.addColorStop(1, '#9f1239');
+  simCtx.fillStyle = gradPes;
+  simCtx.beginPath();
+  simCtx.roundRect(cx - costatPes, pesY, costatPes * 2, costatPes * 1.4, 8);
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(251,113,133,.5)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+  simCtx.fillStyle = '#fff';
+  simCtx.font = 'bold 13px Arial';
+  simCtx.textAlign = 'center';
+  simCtx.fillText(Math.round(sim.C) + ' kg', cx, pesY + costatPes * 0.85);
+
+  // Informació
+  const AM = 2 * Math.PI * sim.r / sim.p;
+  simCtx.fillStyle = 'rgba(255,255,255,.7)';
+  simCtx.font = 'bold 15px Arial';
+  simCtx.textAlign = 'left';
+  simCtx.fillText('AM = ' + Math.round(AM) + ' · ' + sim.voltesFetes + ' voltes', 18, 30);
+}
+
+function animaSim(){
+  // Gir suau cap a l'angle objectiu
+  sim.gir += (sim.girObj - sim.gir) * 0.06;
+  if (Math.abs(sim.girObj - sim.gir) < 0.001) sim.gir = sim.girObj;
+  dibuixaCargol();
+  requestAnimationFrame(animaSim);
+}
+
+actualitzaValors();
+requestAnimationFrame(animaSim);
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+const preguntesQuiz = [
+  {
+    pregunta: "Un cargol és, en realitat...",
+    opcions: ["Una politja enrotllada", "Un pla inclinat enrotllat al voltant d'un cilindre", "Una palanca corbada", "Un pèndol metàl·lic"],
+    correcte: 1,
+    explicacio: "Correcte! La rosca del cargol és una rampa (pla inclinat) enrotllada: cada volta fa pujar la càrrega una mica."
+  },
+  {
+    pregunta: "El pas d'un cargol és...",
+    opcions: ["La llargada total del cargol", "La distància entre dues voltes de rosca", "El diàmetre del cap", "El nombre de voltes"],
+    correcte: 1,
+    explicacio: "Correcte! El pas (p) és la distància que avança el cargol en una volta completa. Com més petit és, més avantatge mecànic."
+  },
+  {
+    pregunta: "Com es pot augmentar l'avantatge mecànic d'un cargol?",
+    opcions: ["Fent servir un mànec més llarg", "Fent servir un pas més gros", "Fent-lo més curt", "Tornant-lo de color vermell"],
+    correcte: 0,
+    explicacio: "Correcte! Un mànec més llarg (radi r gran) augmenta l'AM = 2πr/p. També ajuda reduir el pas."
+  },
+  {
+    pregunta: "Per a què servia el cargol d'Arquimedes?",
+    opcions: ["Per unir pedres", "Per aixecar aigua", "Per enfonsar vaixells", "Per mesurar el temps"],
+    correcte: 1,
+    explicacio: "Correcte! El cargol d'Arquimedes és una hèlix que aixeca aigua des de rius i pous fins als camps de regadiu."
+  },
+  {
+    pregunta: "Un cargol amb pas petit requereix...",
+    opcions: ["Més força i menys voltes", "Menys força però més voltes", "El mateix de tot", "Només més fregament"],
+    correcte: 1,
+    explicacio: "Correcte! El pas petit dona un avantatge mecànic gran (menys força), però has de fer moltes voltes per avançar una distància petita."
+  }
+];
+
+let quizActual = 0;
+let quizEncerts = 0;
+
+function mostrarPregunta(){
+  const contingut = document.getElementById('quizContingut');
+  const final = document.getElementById('quizFinal');
+  const bar = document.getElementById('quizBar');
+
+  if (quizActual >= preguntesQuiz.length){
+    contingut.innerHTML = '';
+    final.classList.add('show');
+    bar.style.width = '100%';
+    document.getElementById('quizPuntuacio').textContent = quizEncerts + '/' + preguntesQuiz.length;
+    let missatge = '';
+    if (quizEncerts === 5) missatge = '🌟 Perfecte! Ets un crack dels cargols!';
+    else if (quizEncerts >= 3) missatge = '👏 Molt bé! Ho has entès força bé.';
+    else missatge = '📚 Continua aprenent! Torna a llegir la teoria.';
+    document.getElementById('quizMissatge').textContent = missatge;
+    return;
+  }
+
+  final.classList.remove('show');
+  const p = preguntesQuiz[quizActual];
+  bar.style.width = (quizActual / preguntesQuiz.length * 100) + '%';
+
+  const lletres = ['A', 'B', 'C', 'D'];
+  let opcionsHTML = '';
+  p.opcions.forEach((op, i) => {
+    opcionsHTML += `
+      <button class="quiz-opcio" data-i="${i}">
+        <span class="lletra">${lletres[i]}</span>
+        <span>${op}</span>
+      </button>
+    `;
+  });
+
+  contingut.innerHTML = `
+    <div class="quiz-pregunta">${quizActual + 1}. ${p.pregunta}</div>
+    <div class="quiz-opcions">${opcionsHTML}</div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  `;
+
+  document.querySelectorAll('.quiz-opcio').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.i);
+      const correcte = i === p.correcte;
+      const feedback = document.getElementById('quizFeedback');
+
+      document.querySelectorAll('.quiz-opcio').forEach(b => {
+        b.disabled = true;
+        const bi = parseInt(b.dataset.i);
+        if (bi === p.correcte) b.classList.add('correcte');
+        else if (bi === i && !correcte) b.classList.add('incorrecte');
+      });
+
+      if (correcte){
+        quizEncerts++;
+        feedback.className = 'quiz-feedback ok show';
+        feedback.textContent = '✅ ' + p.explicacio;
+      } else {
+        feedback.className = 'quiz-feedback ko show';
+        feedback.textContent = '❌ ' + p.explicacio;
+      }
+
+      setTimeout(() => {
+        quizActual++;
+        mostrarPregunta();
+      }, 2200);
+    });
+  });
+}
+
+function reiniciarQuiz(){
+  quizActual = 0;
+  quizEncerts = 0;
+  document.getElementById('quizFinal').classList.remove('show');
+  mostrarPregunta();
+}
+
+mostrarPregunta();
+</script>
+</body>
+</html>

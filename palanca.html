@@ -1,1 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Palanca · Menú de Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:#04060c;
+    color:#e8ecf4;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
 
+  /* ============ FONS ESPACIAL ============ */
+  #estrelles{position:fixed;inset:0;z-index:-3}
+  .nebulosa{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(ellipse 700px 500px at 20% 15%, rgba(40,160,120,.08), transparent),
+      radial-gradient(ellipse 600px 450px at 80% 85%, rgba(130,80,150,.06), transparent);
+  }
+
+  /* ============ BOTÓ TORNAR ============ */
+  .btn-tornar{
+    position:fixed;top:16px;left:16px;z-index:100;
+    padding:10px 18px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:.88rem;font-weight:600;
+    color:#e8ecf4;background:rgba(14,17,26,.78);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    display:flex;align-items:center;gap:8px;
+    text-decoration:none;
+    transition:all .25s;
+  }
+  .btn-tornar:hover{
+    color:#a7f3d0;
+    border-color:rgba(52,211,153,.5);
+    background:rgba(52,211,153,.08);
+    transform:translateX(-3px);
+  }
+  .btn-tornar svg{width:14px;height:14px;fill:currentColor}
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align:center;
+    padding:90px 20px 50px;
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .hero-icon{
+    width:110px;height:110px;
+    margin:0 auto 24px;
+    border-radius:30px;
+    background:linear-gradient(135deg, rgba(5,150,105,.15), rgba(16,185,129,.08));
+    border:1px solid rgba(5,150,105,.3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:48px;color:#34d399;
+    box-shadow:0 0 60px rgba(5,150,105,.25), inset 0 1px 0 rgba(255,255,255,.1);
+    animation:flotaIcon 4s ease-in-out infinite;
+  }
+  @keyframes flotaIcon{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-8px) rotate(3deg)}
+  }
+  .hero h1{
+    font-size:clamp(2rem,6vw,3.4rem);
+    font-weight:900;
+    letter-spacing:-.02em;
+    line-height:1.1;
+    margin-bottom:14px;
+    background:linear-gradient(105deg,#fff 0%,#fff 40%,#10b981 50%,#34d399 60%,#fff 70%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:200% center}}
+  .hero .subtitol{
+    color:#9aa5b5;
+    font-size:1.05rem;
+    max-width:600px;
+    margin:0 auto;
+  }
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:20px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(5,150,105,.1);
+    border:1px solid rgba(5,150,105,.25);
+    color:#34d399;font-size:.82rem;font-weight:600;
+    letter-spacing:.5px;
+  }
+
+  /* ============ CONTENIDOR ============ */
+  .contenidor{
+    max-width:920px;
+    margin:0 auto;
+    padding:20px 20px 100px;
+  }
+  .seccio{margin-bottom:70px}
+  .seccio-titol{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:22px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .seccio-titol .num{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:11px;
+    background:linear-gradient(135deg, rgba(5,150,105,.2), rgba(16,185,129,.1));
+    border:1px solid rgba(5,150,105,.3);
+    color:#34d399;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1rem;
+  }
+  .seccio-titol h2{
+    font-size:clamp(1.3rem,3vw,1.7rem);
+    font-weight:700;
+    color:#f4f6fb;
+  }
+  .seccio p{
+    color:#c3ccd9;
+    margin-bottom:14px;
+    font-size:1rem;
+  }
+  .seccio p strong{color:#fff}
+  .seccio p em{color:#a7f3d0;font-style:normal}
+  .seccio a{color:#34d399;text-decoration:underline;text-underline-offset:3px}
+  .seccio a:hover{color:#a7f3d0}
+
+  /* ============ CAIXES DE DESTACAT ============ */
+  .destacat{
+    background:linear-gradient(135deg, rgba(5,150,105,.08), rgba(16,185,129,.04));
+    border:1px solid rgba(5,150,105,.2);
+    border-left:3px solid #10b981;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .destacat h4{
+    color:#34d399;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .destacat p{margin-bottom:0;font-size:.95rem}
+
+  .info{
+    background:rgba(37,99,235,.06);
+    border:1px solid rgba(37,99,235,.2);
+    border-left:3px solid #3b82f6;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .info h4{
+    color:#60a5fa;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .info p{margin-bottom:0;font-size:.95rem}
+
+  .avis{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    border-left:3px solid #ef4444;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .avis h4{
+    color:#f87171;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .avis p{margin-bottom:0;font-size:.95rem}
+
+  /* ============ DIAGRAMA ============ */
+  .diagrama{
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:30px 20px;
+    margin:24px 0;
+    display:flex;
+    justify-content:center;
+  }
+  .diagrama svg{max-width:100%;height:auto}
+
+  /* ============ PARTS ============ */
+  .parts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .part{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    transition:transform .3s, border-color .3s;
+  }
+  .part:hover{
+    transform:translateY(-3px);
+    border-color:rgba(16,185,129,.35);
+  }
+  .part .ico{
+    width:36px;height:36px;
+    border-radius:10px;
+    background:rgba(5,150,105,.12);
+    border:1px solid rgba(5,150,105,.25);
+    color:#34d399;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    margin-bottom:10px;
+  }
+  .part h3{font-size:.95rem;color:#f4f6fb;margin-bottom:4px}
+  .part p{font-size:.85rem;color:#9aa5b5;margin:0}
+
+  /* ============ FÓRMULA ============ */
+  .formula-card{
+    background:linear-gradient(135deg, rgba(124,58,237,.08), rgba(139,92,246,.03));
+    border:1px solid rgba(124,58,237,.25);
+    border-radius:20px;
+    padding:36px 24px;
+    text-align:center;
+    margin:26px 0;
+  }
+  .formula-principal{
+    font-family:'Times New Roman',serif;
+    font-size:clamp(1.7rem,5vw,2.6rem);
+    color:#c4b5fd;
+    margin:18px 0;
+    letter-spacing:2px;
+    font-style:italic;
+  }
+  .formula-principal .frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.15;margin:0 4px}
+  .formula-principal .frac span{display:block}
+  .formula-principal .frac .num{border-bottom:2px solid #c4b5fd;padding-bottom:2px}
+  .formula-principal .frac .den{padding-top:2px}
+  .formula-legend{
+    display:flex;flex-wrap:wrap;gap:20px;justify-content:center;
+    margin-top:22px;color:#9aa5b5;font-size:.9rem;
+  }
+  .formula-legend span{display:flex;align-items:center;gap:6px}
+  .formula-legend strong{color:#c4b5fd;font-size:1.05rem}
+
+  /* ============ SIMULADOR ============ */
+  .simulador{
+    background:linear-gradient(180deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    overflow:hidden;
+    margin:26px 0;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,.8);
+  }
+  .sim-canvas-wrap{
+    position:relative;
+    height:380px;
+    background:radial-gradient(ellipse at center, #0a1020 0%, #02030a 100%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  #simCanvas{
+    width:100%;height:100%;display:block;
+  }
+  .sim-controls{
+    padding:24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .control{margin-bottom:14px}
+  .control label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:.85rem;color:#9aa5b5;margin-bottom:8px;
+  }
+  .control label .val{
+    color:#34d399;font-weight:700;font-size:.95rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .control input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:5px;border-radius:5px;
+    background:rgba(255,255,255,.1);
+    outline:none;
+  }
+  .control input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#059669,#10b981);
+    cursor:pointer;
+    border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(16,185,129,.6);
+  }
+  .control input[type=range]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#059669,#10b981);
+    cursor:pointer;border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(16,185,129,.6);
+  }
+  .sim-resultat{
+    grid-column:1/-1;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:16px;
+    text-align:center;
+  }
+  .resultat-item .r-label{
+    font-size:.75rem;color:#9aa5b5;
+    text-transform:uppercase;letter-spacing:.5px;
+    margin-bottom:6px;
+  }
+  .resultat-item .r-val{
+    font-size:1.4rem;font-weight:800;color:#34d399;
+    font-variant-numeric:tabular-nums;
+  }
+  .resultat-item .r-unit{
+    font-size:.75rem;color:#7c8698;margin-left:2px;font-weight:600;
+  }
+  .sim-botons{
+    grid-column:1/-1;
+    display:flex;gap:12px;justify-content:center;
+    flex-wrap:wrap;
+  }
+  .sim-btn{
+    padding:11px 22px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-weight:600;font-size:.9rem;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    color:#e8ecf4;
+    transition:all .25s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sim-btn:hover{
+    background:rgba(16,185,129,.12);
+    border-color:rgba(16,185,129,.4);
+    color:#34d399;
+  }
+  .sim-btn.primari{
+    background:linear-gradient(135deg,#047857,#10b981);
+    border-color:rgba(16,185,129,.5);
+    color:#fff;
+  }
+  .sim-btn.primari:hover{filter:brightness(1.1)}
+
+  /* ============ TAULA ============ */
+  .taula-wrap{
+    overflow-x:auto;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.08);
+    margin:24px 0;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.92rem;
+  }
+  thead{background:rgba(5,150,105,.1)}
+  th{
+    text-align:left;
+    padding:14px 18px;
+    color:#34d399;
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:.3px;
+    text-transform:uppercase;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  td{
+    padding:14px 18px;
+    color:#c3ccd9;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .si{color:#34d399;font-weight:700}
+  .no{color:#f87171;font-weight:700}
+
+  /* ============ TIPUS ============ */
+  .tipus-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .tipus{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:22px;
+    transition:transform .3s, border-color .3s;
+  }
+  .tipus:hover{
+    transform:translateY(-4px);
+    border-color:rgba(16,185,129,.35);
+  }
+  .tipus .ico{
+    font-size:2rem;
+    margin-bottom:12px;
+    display:block;
+  }
+  .tipus h3{font-size:1rem;color:#f4f6fb;margin-bottom:8px}
+  .tipus p{font-size:.88rem;color:#9aa5b5;margin:0;line-height:1.55}
+  .tipus .ordre{
+    display:inline-block;
+    margin-bottom:10px;
+    padding:3px 11px;border-radius:999px;
+    background:rgba(5,150,105,.12);
+    border:1px solid rgba(5,150,105,.3);
+    color:#34d399;font-size:.72rem;font-weight:700;
+    letter-spacing:.5px;text-transform:uppercase;
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline{
+    position:relative;
+    padding-left:36px;
+    margin:26px 0;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:11px;top:8px;bottom:8px;
+    width:2px;
+    background:linear-gradient(180deg, #10b981, rgba(16,185,129,.1));
+    border-radius:2px;
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:28px;
+  }
+  .timeline-item:last-child{padding-bottom:0}
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-31px;top:6px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:#10b981;
+    border:3px solid #0a0c12;
+    box-shadow:0 0 12px rgba(16,185,129,.6);
+  }
+  .timeline-item .any{
+    font-size:.8rem;
+    color:#34d399;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:4px;
+  }
+  .timeline-item h4{
+    font-size:1rem;color:#f4f6fb;margin-bottom:6px;font-weight:700;
+  }
+  .timeline-item p{font-size:.9rem;color:#9aa5b5;margin:0;line-height:1.55}
+
+  /* ============ APLICACIONS ============ */
+  .apps-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .app{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:20px;
+    text-align:center;
+  }
+  .app .emoji{font-size:2.2rem;display:block;margin-bottom:10px}
+  .app h3{font-size:.95rem;color:#f4f6fb;margin-bottom:6px}
+  .app p{font-size:.82rem;color:#9aa5b5;margin:0;line-height:1.5}
+
+  /* ============ CURIOSITATS ============ */
+  .curiositats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .curiositat{
+    background:linear-gradient(135deg, rgba(251,191,36,.05), rgba(16,185,129,.02));
+    border:1px solid rgba(251,191,36,.2);
+    border-radius:16px;
+    padding:20px;
+  }
+  .curiositat .ico{
+    font-size:1.6rem;margin-bottom:10px;display:block;
+  }
+  .curiositat h3{font-size:.95rem;color:#fde68a;margin-bottom:6px}
+  .curiositat p{font-size:.86rem;color:#c3ccd9;margin:0;line-height:1.55}
+
+  /* ============ QUIZ ============ */
+  .quiz{
+    background:linear-gradient(135deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:28px;
+    margin:20px 0;
+  }
+  .quiz-progres{
+    height:6px;background:rgba(255,255,255,.08);
+    border-radius:6px;overflow:hidden;
+    margin-bottom:20px;
+  }
+  .quiz-progres-bar{
+    height:100%;width:0;
+    background:linear-gradient(90deg,#10b981,#34d399);
+    transition:width .4s ease;
+    border-radius:6px;
+  }
+  .quiz-pregunta{
+    font-size:1.05rem;
+    color:#f4f6fb;
+    font-weight:600;
+    margin-bottom:18px;
+    line-height:1.5;
+  }
+  .quiz-opcions{display:flex;flex-direction:column;gap:10px}
+  .quiz-opcio{
+    padding:14px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,.03);
+    border:1.5px solid rgba(255,255,255,.08);
+    cursor:pointer;
+    font-family:inherit;
+    font-size:.95rem;
+    color:#c3ccd9;
+    text-align:left;
+    transition:all .25s;
+    display:flex;align-items:center;gap:12px;
+  }
+  .quiz-opcio:hover:not(:disabled){
+    background:rgba(16,185,129,.06);
+    border-color:rgba(16,185,129,.3);
+    transform:translateX(4px);
+  }
+  .quiz-opcio .lletra{
+    flex-shrink:0;
+    width:28px;height:28px;border-radius:8px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:800;color:#9aa5b5;
+  }
+  .quiz-opcio.correcte{
+    background:rgba(5,150,105,.12);
+    border-color:rgba(16,185,129,.5);
+    color:#6ee7b7;
+  }
+  .quiz-opcio.correcte .lletra{
+    background:rgba(16,185,129,.25);
+    color:#6ee7b7;border-color:rgba(16,185,129,.5);
+  }
+  .quiz-opcio.incorrecte{
+    background:rgba(239,68,68,.08);
+    border-color:rgba(239,68,68,.4);
+    color:#fca5a5;
+  }
+  .quiz-opcio.incorrecte .lletra{
+    background:rgba(239,68,68,.2);
+    color:#fca5a5;border-color:rgba(239,68,68,.5);
+  }
+  .quiz-opcio:disabled{cursor:default}
+  .quiz-feedback{
+    margin-top:16px;padding:14px 18px;
+    border-radius:12px;font-size:.9rem;
+    display:none;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{
+    background:rgba(5,150,105,.08);
+    border:1px solid rgba(16,185,129,.25);
+    color:#6ee7b7;
+  }
+  .quiz-feedback.ko{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    color:#fca5a5;
+  }
+  .quiz-final{
+    text-align:center;
+    display:none;
+  }
+  .quiz-final.show{display:block}
+  .quiz-final .puntuacio{
+    font-size:3.5rem;
+    font-weight:900;
+    background:linear-gradient(135deg,#34d399,#6ee7b7);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    line-height:1;margin-bottom:10px;
+  }
+  .quiz-final p{color:#9aa5b5;margin-bottom:20px}
+
+  /* ============ SPARKLE ============ */
+  .sparkle-trail{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+    animation:sparkleFade 1s ease-out forwards;
+  }
+  @keyframes sparkleFade{0%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+
+  /* ============ NAV FINAL ============ */
+  .seguir-nav{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:26px 0 10px;
+  }
+  .seguir-nav a{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:16px 14px;
+    text-align:center;
+    text-decoration:none;
+    color:#c3ccd9;
+    font-size:.88rem;
+    font-weight:600;
+    transition:all .25s;
+  }
+  .seguir-nav a:hover{
+    transform:translateY(-3px);
+    border-color:rgba(52,211,153,.4);
+    color:#a7f3d0;
+  }
+  .seguir-nav a .emoji{display:block;font-size:1.5rem;margin-bottom:6px}
+  .seguir-nav a.actiu{border-color:rgba(52,211,153,.35);color:#34d399}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:640px){
+    .hero{padding:70px 16px 40px}
+    .hero-icon{width:88px;height:88px;font-size:38px}
+    .contenidor{padding:10px 16px 70px}
+    .sim-canvas-wrap{height:300px}
+    .sim-controls{grid-template-columns:1fr;padding:18px}
+    .formula-legend{font-size:.82rem;gap:12px}
+    .seccio{margin-bottom:50px}
+    .parts-grid{grid-template-columns:1fr}
+    .seccio-titol h2{font-size:1.2rem}
+    .quiz{padding:20px}
+    .btn-tornar{padding:8px 14px;font-size:.8rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="estrelles"></canvas>
+<div class="nebulosa"></div>
+
+<a class="btn-tornar" href="index.html">
+  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  Tornar
+</a>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="hero-icon">⚖️</div>
+  <h1>La Palanca</h1>
+  <p class="subtitol">La màquina simple més antiga i poderosa: amb una barra i un punt de suport, Arquimedes prometia aixecar el món. Descobreix com multiplica la força.</p>
+  <div class="badge">
+    <iconify-icon icon="solar:book-bold-duotone"></iconify-icon>
+    Teoria · Màquines simples · Física
+  </div>
+</div>
+
+<div class="contenidor">
+
+  <!-- ============ 1. QUÈ ÉS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">1</div>
+      <h2>Què és una palanca?</h2>
+    </div>
+    <p>Una <strong>palanca</strong> és una barra rígida que pot <em>girar lliurement</em> al voltant d'un punt fix anomenat <strong>punt de suport</strong> (o <em>fulcre</em>). Quan apliques una força (l'<em>esforç</em>) en un punt de la barra, aquesta transmet i <strong>multiplica la força</strong> en un altre punt, on actua la <em>resistència</em> (el pes que vols moure).</p>
+    <p>És considerada la <strong>màquina simple més antiga de la humanitat</strong>: els nostres avantpassats ja feien servir branques d'arbres per aixecar pedres fa centenars de milers d'anys. Avui la trobem a tot arreu: en unes tisores, una balança, un martell o fins i tot dins del nostre cos!</p>
+
+    <div class="destacat">
+      <h4>🎯 Idea clau</h4>
+      <p>Una palanca no crea energia de la no-res: <strong>intercanvia distància per força</strong>. Si guanyes força en un extrem, has de moure l'altre extrem una distància més gran. Com sempre en física, no hi ha res de franc!</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. PARTS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">2</div>
+      <h2>Les parts de la palanca</h2>
+    </div>
+    <p>Tota palanca, per simple que sembli, té cinc elements fonamentals:</p>
+
+    <div class="diagrama">
+      <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg">
+        <!-- Barra -->
+        <rect x="70" y="150" width="380" height="16" rx="8" fill="#2e4a42" stroke="#4a7a68" stroke-width="2" transform="rotate(-4 260 158)"/>
+
+        <!-- Fulcre (triangle) -->
+        <polygon points="260,120 235,175 285,175" fill="#10b981" stroke="#34d399" stroke-width="2"/>
+        <circle cx="260" cy="158" r="7" fill="#34d399" stroke="#a7f3d0" stroke-width="2"/>
+
+        <!-- Pes (resistència) a la dreta -->
+        <rect x="372" y="98" width="52" height="46" rx="7" fill="#f43f5e" stroke="#fb7185" stroke-width="2.5" transform="rotate(-4 398 121)"/>
+        <text x="384" y="127" fill="#fff" font-size="17" font-family="Arial" font-weight="bold">R</text>
+
+        <!-- Fletxa esforç amunt a l'esquerra -->
+        <line x1="122" y1="215" x2="122" y2="155" stroke="#34d399" stroke-width="5"/>
+        <polygon points="122,138 112,160 132,160" fill="#34d399"/>
+        <text x="108" y="238" fill="#34d399" font-size="17" font-family="Arial" font-weight="bold">F</text>
+
+        <!-- Fletxa resistència avall -->
+        <line x1="398" y1="150" x2="398" y2="196" stroke="#fb7185" stroke-width="4"/>
+        <polygon points="398,212 389,192 407,192" fill="#fb7185"/>
+
+        <!-- Dimensió d1 -->
+        <line x1="122" y1="268" x2="258" y2="268" stroke="#60a5fa" stroke-width="1.5"/>
+        <line x1="122" y1="262" x2="122" y2="274" stroke="#60a5fa" stroke-width="1.5"/>
+        <line x1="258" y1="262" x2="258" y2="274" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="178" y="290" fill="#60a5fa" font-size="16" font-family="Arial" font-style="italic" font-weight="bold">d₁</text>
+
+        <!-- Dimensió d2 -->
+        <line x1="262" y1="268" x2="398" y2="268" stroke="#c4b5fd" stroke-width="1.5"/>
+        <line x1="398" y1="262" x2="398" y2="274" stroke="#c4b5fd" stroke-width="1.5"/>
+        <text x="318" y="290" fill="#c4b5fd" font-size="16" font-family="Arial" font-style="italic" font-weight="bold">d₂</text>
+
+        <!-- Etiqueta fulcre -->
+        <line x1="260" y1="112" x2="330" y2="70" stroke="#34d399" stroke-width="1"/>
+        <text x="335" y="66" fill="#34d399" font-size="13" font-family="Arial" font-weight="bold">Punt de suport</text>
+
+        <!-- Etiqueta esforç -->
+        <line x1="112" y1="150" x2="60" y2="110" stroke="#34d399" stroke-width="1"/>
+        <text x="14" y="102" fill="#34d399" font-size="13" font-family="Arial" font-weight="bold">Esforç (F)</text>
+
+        <!-- Etiqueta resistència -->
+        <line x1="428" y1="110" x2="470" y2="80" stroke="#fb7185" stroke-width="1"/>
+        <text x="416" y="72" fill="#fb7185" font-size="13" font-family="Arial" font-weight="bold">Resistència (R)</text>
+
+        <!-- Terra -->
+        <line x1="180" y1="178" x2="340" y2="178" stroke="#5a6a7a" stroke-width="3"/>
+        <line x1="195" y1="184" x2="185" y2="194" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="225" y1="184" x2="215" y2="194" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="255" y1="184" x2="245" y2="194" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="285" y1="184" x2="275" y2="194" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="315" y1="184" x2="305" y2="194" stroke="#5a6a7a" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="parts-grid">
+      <div class="part">
+        <div class="ico">🔺</div>
+        <h3>Punt de suport (fulcre)</h3>
+        <p>El punt fix al voltant del qual gira la barra. És el cor de la palanca.</p>
+      </div>
+      <div class="part">
+        <div class="ico">💪</div>
+        <h3>Esforç (F)</h3>
+        <p>La força que apliques tu per fer moure la palanca.</p>
+      </div>
+      <div class="part">
+        <div class="ico">🧱</div>
+        <h3>Resistència (R)</h3>
+        <p>La força que has de vèncer: normalment el pes de l'objecte que vols moure.</p>
+      </div>
+      <div class="part">
+        <div class="ico">📏</div>
+        <h3>Braç de l'esforç (d₁)</h3>
+        <p>La distància del punt de suport fins on apliques l'esforç.</p>
+      </div>
+      <div class="part">
+        <div class="ico">📐</div>
+        <h3>Braç de la resistència (d₂)</h3>
+        <p>La distància del punt de suport fins on actua la resistència.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PRINCIPI ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">3</div>
+      <h2>El principi de la palanca</h2>
+    </div>
+    <p>La palanca està en <strong>equilibri</strong> quan el gir que provoca l'esforç compensa exactament el gir que provoca la resistència. Això passa quan es compleix aquesta relació, descoberta per <strong>Arquimedes</strong> fa més de 2.200 anys:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Condició d'equilibri de la palanca</p>
+      <div class="formula-principal">
+        F · d₁ = R · d₂
+      </div>
+      <div class="formula-legend">
+        <span><strong>F</strong> = esforç (N)</span>
+        <span><strong>R</strong> = resistència (N)</span>
+        <span><strong>d₁</strong> = braç de l'esforç (m)</span>
+        <span><strong>d₂</strong> = braç de la resistència (m)</span>
+      </div>
+    </div>
+
+    <p>I si vols saber quantes vegades et multiplica la força, fem servir l'<strong>avantatge mecànic (AM)</strong>:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Avantatge mecànic</p>
+      <div class="formula-principal">
+        AM = <span class="frac"><span class="num">R</span><span class="den">F</span></span> =
+        <span class="frac"><span class="num">d₁</span><span class="den">d₂</span></span>
+      </div>
+      <div class="formula-legend">
+        <span><strong>AM &gt; 1</strong> → guanyes força</span>
+        <span><strong>AM = 1</strong> → ni guanyes ni perds</span>
+        <span><strong>AM &lt; 1</strong> → guanyes velocitat</span>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>🔎 Exemple ràpid</h4>
+      <p>Vols aixecar una pedra de <strong>400 N</strong> (uns 40 kg) amb una palanca. El braç de la resistència mesura <strong>0,3 m</strong> i el teu braç d'esforç <strong>1,2 m</strong>. Llavors: F = R · d₂ / d₁ = 400 · 0,3 / 1,2 = <em>100 N</em>. Només calen 10 kg de força per aixecar-ne 40! L'AM és 4.</p>
+    </div>
+
+    <div class="avis">
+      <h4>⚠️ Atenció!</h4>
+      <p>Com més llarg és el braç de l'esforç, menys força necessites... però hauràs de <strong>desplaçar la mà molt més</strong> per fer pujar la resistència la mateixa distància. L'avantatge mecànic sempre es paga amb distància.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. SIMULADOR ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">4</div>
+      <h2>Prova-ho tu mateix!</h2>
+    </div>
+    <p>Mou els controls per canviar la posició del pes i on apliques la força. Observa com canvien l'esforç necessari i l'avantatge mecànic. Clica <strong>"Aplicar la força"</strong> per veure la palanca en acció.</p>
+
+    <div class="simulador">
+      <div class="sim-canvas-wrap">
+        <canvas id="simCanvas"></canvas>
+      </div>
+      <div class="sim-controls">
+        <div class="control">
+          <label>Braç de l'esforç (d₁) <span class="val" id="valD1">1,20 m</span></label>
+          <input type="range" id="ctrlD1" min="0.2" max="1.8" step="0.05" value="1.2">
+        </div>
+        <div class="control">
+          <label>Braç de la resistència (d₂) <span class="val" id="valD2">0,30 m</span></label>
+          <input type="range" id="ctrlD2" min="0.2" max="1.8" step="0.05" value="0.3">
+        </div>
+        <div class="control">
+          <label>Resistència (R) <span class="val" id="valR">400 N</span></label>
+          <input type="range" id="ctrlR" min="50" max="1000" step="10" value="400">
+        </div>
+        <div class="sim-resultat">
+          <div class="resultat-item">
+            <div class="r-label">Esforç necessari (F)</div>
+            <div class="r-val"><span id="resF">100</span><span class="r-unit">N</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Avantatge (AM)</div>
+            <div class="r-val"><span id="resAM">4,0</span><span class="r-unit">×</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Relació de braços</div>
+            <div class="r-val"><span id="resBracos">1,20 : 0,30</span><span class="r-unit">m</span></div>
+          </div>
+        </div>
+        <div class="sim-botons">
+          <button class="sim-btn primari" id="btnAplicar">
+            <iconify-icon icon="solar:play-bold"></iconify-icon>
+            Aplicar la força
+          </button>
+          <button class="sim-btn" id="btnReset">
+            <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="destacat">
+      <h4>💡 Experimenta això</h4>
+      <p>1. Deixa la resistència a <strong>0,3 m</strong> del fulcre i allunya l'esforç fins a <strong>1,8 m</strong>. L'esforç necessari cau en picat!</p>
+      <p style="margin-top:6px">2. Inverteix els braços (esforç curt i resistència llarga): ara l'AM és menor que 1 i has de fer <strong>més</strong> força... però el pes puja ràpid.</p>
+      <p style="margin-top:6px">3. Fixa't que canviar la resistència (R) modifica la força necessària, però <strong>no</strong> l'avantatge mecànic: aquest només depèn dels braços.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. TRES GÈNERES ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">5</div>
+      <h2>Els tres gèneres de palanques</h2>
+    </div>
+    <p>Segons l'ordre en què apareixen <strong>esforç</strong>, <strong>punt de suport</strong> i <strong>resistència</strong> sobre la barra, les palanques es classifiquen en tres gèneres:</p>
+
+    <div class="tipus-grid">
+      <div class="tipus">
+        <span class="ordre">Primer gènere</span>
+        <span class="ico">⚖️</span>
+        <h3>El punt de suport, al mig</h3>
+        <p>L'esforç i la resistència estan a costats oposats del fulcre. Pot multiplicar la força o la velocitat segons els braços.</p>
+        <p style="margin-top:10px"><strong style="color:#34d399">Exemples:</strong> balança, tisores, gronxador, martell d'arrencar claus, alicates.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">Segon gènere</span>
+        <span class="ico">🛒</span>
+        <h3>La resistència, al mig</h3>
+        <p>El punt de suport és a un extrem i l'esforç a l'altre; la resistència queda entremig. Sempre <strong>multiplica la força</strong> (AM &gt; 1).</p>
+        <p style="margin-top:10px"><strong style="color:#34d399">Exemples:</strong> carretó de mà, obrellaunes, trencanous, porta de garatge basculant.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">Tercer gènere</span>
+        <span class="ico">🎣</span>
+        <h3>L'esforç, al mig</h3>
+        <p>El punt de suport és a un extrem i la resistència a l'altre; l'esforç actua entremig. Multiplica la <strong>velocitat i l'amplitud</strong> del moviment (AM &lt; 1).</p>
+        <p style="margin-top:10px"><strong style="color:#34d399">Exemples:</strong> pinces, canya de pescar, rasclet, el teu avantbraç (el bíceps!), una pala.</p>
+      </div>
+    </div>
+
+    <div class="taula-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gènere</th>
+            <th>Ordre dels elements</th>
+            <th>Avantatge</th>
+            <th>Exemples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1r</strong></td>
+            <td>E — Suport — R</td>
+            <td class="si">Pot ser &gt; 1 o &lt; 1</td>
+            <td>Balança, tisores, gronxador</td>
+          </tr>
+          <tr>
+            <td><strong>2n</strong></td>
+            <td>Suport — R — E</td>
+            <td class="si">Sempre &gt; 1</td>
+            <td>Carretó, obrellaunes, trencanous</td>
+          </tr>
+          <tr>
+            <td><strong>3r</strong></td>
+            <td>Suport — E — R</td>
+            <td class="no">Sempre &lt; 1</td>
+            <td>Pinces, canya, pala, avantbraç</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 6. COMPARATIVA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">6</div>
+      <h2>Com es comporta la força?</h2>
+    </div>
+    <p>Amb la mateixa resistència de <strong>500 N</strong> (uns 50 kg), aquesta taula mostra com canvia l'esforç segons la relació de braços:</p>
+
+    <div class="taula-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>d₁ (esforç)</th>
+            <th>d₂ (resistència)</th>
+            <th>AM</th>
+            <th>Força necessària (F)</th>
+            <th>Veredicte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0,25 m</td><td>1,00 m</td><td class="no">0,25</td><td class="no">2.000 N</td><td>Perds força, guanyes velocitat</td></tr>
+          <tr><td>0,50 m</td><td>1,00 m</td><td>0,50</td><td>1.000 N</td><td>Encara perds força</td></tr>
+          <tr><td>1,00 m</td><td>1,00 m</td><td>1,00</td><td>500 N</td><td>Equilibri exacte</td></tr>
+          <tr><td>1,50 m</td><td>0,50 m</td><td class="si">3,00</td><td class="si">167 N</td><td>Triples la força!</td></tr>
+          <tr><td>2,00 m</td><td>0,25 m</td><td class="si">8,00</td><td class="si">62,5 N</td><td>Només 6,25 kg de força</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info">
+      <h4>🔑 Conclusió</h4>
+      <p>La palanca guanya <strong>com més llarg és el braç de l'esforç</strong> respecte al de la resistència. Aquesta és la raó per la qual un nen pot aixecar un cotxe amb un bon punt de suport i una barra prou llarga... sempre que accepti moure la barra molta distància.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. HISTÒRIA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">7</div>
+      <h2>Una mica d'història</h2>
+    </div>
+    <p>La palanca va ser la primera màquina que va multiplicar la força humana. Aquest és el seu recorregut:</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="any">FA MILERS D'ANYS</div>
+        <h4>La primera màquina</h4>
+        <p>Els humans prehistòrics ja feien servir branques i pals per aixecar pedres i troncs. Fins i tot els animals fan servir palanques: els corbs i els lloros fan palanca amb branques per extreure llavors!</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLE III aC</div>
+        <h4>Arquimedes i la famosa frase</h4>
+        <p>Arquimedes de Siracusa va formular per primera vegada la <strong>llei de la palanca</strong>: "Força × braç de la força = resistència × braç de la resistència". La llegenda diu que va dir al rei Hieró: <em>"Doneu-me un punt de suport i aixecaré el món!"</em> (Del puncto surgat).</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLES XVI–XVIII</div>
+        <h4>La balança i la indústria</h4>
+        <p>Les balances de precisió van permetre el comerç just, i les palanques es van convertir en peces clau de les primeres màquines industrials: premses, mecanismes de rellotges i grues manuals.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLE XXI</div>
+        <h4>Amagada a tot arreu</h4>
+        <p>Avui les palanques són dins dels frens del teu cotxe, les tisores quirúrgiques, els comandaments a distància dels drons i fins i tot en cadascun dels teus ossos i músculs. El principi d'Arquimedes continua viu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. APLICACIONS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">8</div>
+      <h2>Aplicacions al món real</h2>
+    </div>
+    <div class="apps-grid">
+      <div class="app">
+        <span class="emoji">🛒</span>
+        <h3>Carretó de mà</h3>
+        <p>Palanca de 2n gènere: la roda és el fulcre i el pes queda entremig. Amb poca força aixeques càrregues grans.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">⚖️</span>
+        <h3>Balança de dos plats</h3>
+        <p>Palanca de 1r gènere de braços iguals: si pesa el mateix, queda en equilibri perfecte.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">✂️</span>
+        <h3>Tisores</h3>
+        <p>Dues palanques de 1r gènere acoblades. Com més llargs són els mànecs, més fàcil tallar materials durs.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">💪</span>
+        <h3>El cos humà</h3>
+        <p>Els ossos són barres, les articulacions són fulcres i els músculs apliquen l'esforç. La majoria són de 3r gènere!</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🔧</span>
+        <h3>Clau anglesa</h3>
+        <p>Com més llarg és el mànec, més parell de força tens per destorcar femelles renyines.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🎣</span>
+        <h3>Canya de pescar</h3>
+        <p>Palanca de 3r gènere: perds força, però guanyes velocitat i amplitud per llançar l'esquer lluny.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CURIOSITATS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">9</div>
+      <h2>Curiositats</h2>
+    </div>
+    <div class="curiositats">
+      <div class="curiositat">
+        <span class="ico">🐦</span>
+        <h3>Els animals fan palanca</h3>
+        <p>Els corbs de Nova Caledònia fabriquen eines de fusta i en fan palanca per extreure insectes de les escletxes. Són uns enginyers naturals!</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🏗️</span>
+        <h3>Aixecar un cotxe</h3>
+        <p>Amb una barra de 3 metres i un punt de suport ben col·locat, una sola persona pot aixecar la roda d'un cotxe. El secret: un AM de més de 30.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🦷</span>
+        <h3>Les teves dents també</h3>
+        <p>Quan mossegues una poma, la mandíbula actua com una palanca de 3r gènere amb el múscul temporal aplicant l'esforç.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🎮</span>
+        <h3>Palanques invisibles</h3>
+        <p>Un comandament de videojoc, un interruptor de la llum o una tecla del piano: tots són palanques miniaturitzades.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. QUIZ ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">10</div>
+      <h2>Posa't a prova!</h2>
+    </div>
+    <p>5 preguntes ràpides per veure si domines les palanques. Endavant!</p>
+
+    <div class="quiz" id="quiz">
+      <div class="quiz-progres">
+        <div class="quiz-progres-bar" id="quizBar"></div>
+      </div>
+      <div id="quizContingut"></div>
+      <div class="quiz-final" id="quizFinal">
+        <div class="puntuacio" id="quizPuntuacio">0/5</div>
+        <p id="quizMissatge">Continua aprenent!</p>
+        <button class="sim-btn primari" onclick="reiniciarQuiz()">
+          <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+          Tornar-ho a provar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NAV FINAL ============ -->
+  <div class="seguir-nav">
+    <a href="pendol.html"><span class="emoji">⏱️</span>Pèndol</a>
+    <a href="politja.html"><span class="emoji">🔄</span>Politja</a>
+    <a class="actiu" href="palanca.html"><span class="emoji">⚖️</span>Palanca</a>
+    <a href="pla-inclinat.html"><span class="emoji">⛰️</span>Pla inclinat</a>
+    <a href="cargol.html"><span class="emoji">🔩</span>Cargol</a>
+    <a href="roda.html"><span class="emoji">🛞</span>Roda i eix</a>
+    <a href="activitats.html"><span class="emoji">🎯</span>Activitats</a>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#5c6678;font-size:.85rem">
+    <p>Fet amb 🧡 per a l'aula de Tecnologia · 2n d'ESO</p>
+    <p style="margin-top:6px"><a href="index.html" style="color:#34d399;text-decoration:none">← Tornar al menú principal</a></p>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   ESTRELLES DE FONS
+   ============================================================ */
+const canvasEst = document.getElementById('estrelles');
+const ctxEst = canvasEst.getContext('2d');
+function midaEst(){ canvasEst.width = innerWidth; canvasEst.height = innerHeight; }
+midaEst(); addEventListener('resize', midaEst);
+const estrelles = [];
+for (let i = 0; i < 220; i++){
+  estrelles.push({
+    x: Math.random(), y: Math.random(),
+    r: Math.random()*1.2+0.25,
+    fase: Math.random()*Math.PI*2,
+    vel: 0.004+Math.random()*0.012,
+    color: ['255,255,255','255,255,255','205,218,255','255,228,196'][Math.floor(Math.random()*4)]
+  });
+}
+function animaEst(){
+  ctxEst.clearRect(0,0,canvasEst.width,canvasEst.height);
+  for (const e of estrelles){
+    e.fase += e.vel;
+    const a = 0.2 + Math.abs(Math.sin(e.fase))*0.7;
+    ctxEst.beginPath();
+    ctxEst.arc(e.x*canvasEst.width, e.y*canvasEst.height, e.r, 0, Math.PI*2);
+    ctxEst.fillStyle = `rgba(${e.color},${a})`;
+    ctxEst.fill();
+  }
+  requestAnimationFrame(animaEst);
+}
+animaEst();
+
+/* ============================================================
+   SPARKLE TRAIL
+   ============================================================ */
+const spkColors = ['#10b981','#34d399','#6ee7b7','#a7f3d0','#60a5fa'];
+let spkTimer = 0;
+addEventListener('mousemove', e => {
+  spkTimer++;
+  if (spkTimer % 5) return;
+  const s = document.createElement('div');
+  s.className = 'sparkle-trail';
+  s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+  const c = spkColors[Math.floor(Math.random()*spkColors.length)];
+  s.style.background = c;
+  s.style.boxShadow = '0 0 8px ' + c;
+  const sz = 2 + Math.random()*3;
+  s.style.width = s.style.height = sz + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+});
+
+/* ============================================================
+   SIMULADOR DE LA PALANCA
+   ============================================================ */
+const simCanvas = document.getElementById('simCanvas');
+const simCtx = simCanvas.getContext('2d');
+let simW, simH;
+
+function resizeSim(){
+  const wrap = simCanvas.parentElement;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  simW = wrap.clientWidth;
+  simH = wrap.clientHeight;
+  simCanvas.width = simW * dpr;
+  simCanvas.height = simH * dpr;
+  simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeSim();
+addEventListener('resize', () => { resizeSim(); });
+
+const sim = {
+  d1: 1.2,      // braç esforç (m)
+  d2: 0.3,      // braç resistència (m)
+  R: 400,       // resistència (N)
+  angle: 0,     // angle actual de la barra (radiants)
+  angleObj: 0,  // angle objectiu
+  animant: false
+};
+
+function fmt(n, d=2){ return n.toFixed(d).replace('.', ','); }
+
+function actualitzaValors(){
+  document.getElementById('valD1').textContent = fmt(sim.d1) + ' m';
+  document.getElementById('valD2').textContent = fmt(sim.d2) + ' m';
+  document.getElementById('valR').textContent = Math.round(sim.R) + ' N';
+
+  const F = sim.R * sim.d2 / sim.d1;
+  const AM = sim.d1 / sim.d2;
+  document.getElementById('resF').textContent = fmt(F, F >= 100 ? 0 : 1);
+  document.getElementById('resAM').textContent = fmt(AM, 2);
+  document.getElementById('resBracos').textContent = fmt(sim.d1) + ' : ' + fmt(sim.d2);
+}
+
+document.getElementById('ctrlD1').addEventListener('input', e => { sim.d1 = parseFloat(e.target.value); actualitzaValors(); });
+document.getElementById('ctrlD2').addEventListener('input', e => { sim.d2 = parseFloat(e.target.value); actualitzaValors(); });
+document.getElementById('ctrlR').addEventListener('input', e => { sim.R = parseFloat(e.target.value); actualitzaValors(); });
+
+document.getElementById('btnAplicar').addEventListener('click', () => {
+  sim.animant = true;
+  sim.angleObj = -9 * Math.PI / 180; // l'esforç (esquerra) baixa
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  sim.animant = true;
+  sim.angleObj = 0;
+});
+
+function dibuixaFletxa(x1, y1, x2, y2, color, ample){
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  const cap = 11;
+  simCtx.strokeStyle = color;
+  simCtx.lineWidth = ample;
+  simCtx.beginPath();
+  simCtx.moveTo(x1, y1);
+  simCtx.lineTo(x2 - Math.cos(angle) * cap * 0.8, y2 - Math.sin(angle) * cap * 0.8);
+  simCtx.stroke();
+  simCtx.beginPath();
+  simCtx.moveTo(x2, y2);
+  simCtx.lineTo(x2 - Math.cos(angle - 0.45) * cap, y2 - Math.sin(angle - 0.45) * cap);
+  simCtx.lineTo(x2 - Math.cos(angle + 0.45) * cap, y2 - Math.sin(angle + 0.45) * cap);
+  simCtx.closePath();
+  simCtx.fillStyle = color;
+  simCtx.fill();
+}
+
+function dibuixaPalanca(){
+  simCtx.clearRect(0, 0, simW, simH);
+
+  const cx = simW / 2;
+  const cy = simH * 0.52;
+  const escala = Math.min(simW * 0.24, 190); // px per metre
+  const ampladaBarra = 14;
+
+  // Terra
+  simCtx.strokeStyle = '#3a4a5a';
+  simCtx.lineWidth = 3;
+  simCtx.beginPath();
+  simCtx.moveTo(cx - 190, cy + 74);
+  simCtx.lineTo(cx + 190, cy + 74);
+  simCtx.stroke();
+  simCtx.lineWidth = 2;
+  for (let i = -4; i <= 4; i++){
+    simCtx.beginPath();
+    simCtx.moveTo(cx + i * 42, cy + 78);
+    simCtx.lineTo(cx + i * 42 - 10, cy + 92);
+    simCtx.stroke();
+  }
+
+  // Fulcre (triangle)
+  simCtx.beginPath();
+  simCtx.moveTo(cx, cy - 6);
+  simCtx.lineTo(cx - 34, cy + 72);
+  simCtx.lineTo(cx + 34, cy + 72);
+  simCtx.closePath();
+  const gradFul = simCtx.createLinearGradient(cx - 34, cy, cx + 34, cy + 72);
+  gradFul.addColorStop(0, '#10b981');
+  gradFul.addColorStop(1, '#065f46');
+  simCtx.fillStyle = gradFul;
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(52,211,153,.6)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+
+  // Barra (rotada)
+  simCtx.save();
+  simCtx.translate(cx, cy);
+  simCtx.rotate(sim.angle);
+
+  const xE = -sim.d1 * escala; // punt d'esforç
+  const xR = sim.d2 * escala;  // punt de resistència
+
+  const gradBarra = simCtx.createLinearGradient(0, -ampladaBarra, 0, ampladaBarra);
+  gradBarra.addColorStop(0, '#4a6a5e');
+  gradBarra.addColorStop(0.5, '#2e4a42');
+  gradBarra.addColorStop(1, '#1c2f2a');
+  simCtx.fillStyle = gradBarra;
+  simCtx.beginPath();
+  simCtx.roundRect(-Math.max(Math.abs(xE), Math.abs(xR)) - 40, -ampladaBarra/2, (Math.max(Math.abs(xE), Math.abs(xR)) + 40) * 2, ampladaBarra, 8);
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(110,231,183,.35)';
+  simCtx.lineWidth = 1.5;
+  simCtx.stroke();
+
+  // Pilota de l'esforç (mà)
+  const radiE = 15;
+  const gradE = simCtx.createRadialGradient(xE - 4, -ampladaBarra - radiE - 4, 2, xE, -ampladaBarra - radiE, radiE);
+  gradE.addColorStop(0, '#6ee7b7');
+  gradE.addColorStop(1, '#059669');
+  simCtx.beginPath();
+  simCtx.arc(xE, -ampladaBarra - radiE, radiE, 0, Math.PI * 2);
+  simCtx.fillStyle = gradE;
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(167,243,208,.5)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+  simCtx.fillStyle = '#fff';
+  simCtx.font = 'bold 13px Arial';
+  simCtx.textAlign = 'center';
+  simCtx.fillText('F', xE, -ampladaBarra - radiE + 5);
+
+  // Caixa de la resistència
+  const costat = 26 + Math.min(sim.R / 40, 22);
+  const gradR = simCtx.createLinearGradient(xR - costat, -costat * 2, xR + costat, 0);
+  gradR.addColorStop(0, '#fb7185');
+  gradR.addColorStop(1, '#9f1239');
+  simCtx.fillStyle = gradR;
+  simCtx.beginPath();
+  simCtx.roundRect(xR - costat, -ampladaBarra/2 - costat * 1.9, costat * 2, costat * 1.9, 7);
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(251,113,133,.5)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+  simCtx.fillStyle = '#fff';
+  simCtx.font = 'bold 14px Arial';
+  simCtx.fillText('R', xR, -ampladaBarra/2 - costat * 0.9 + 5);
+
+  // Línies de distància
+  simCtx.lineWidth = 1.5;
+  simCtx.setLineDash([5, 5]);
+  simCtx.strokeStyle = 'rgba(96,165,250,.7)';
+  simCtx.beginPath();
+  simCtx.moveTo(xE, ampladaBarra + 30);
+  simCtx.lineTo(0, ampladaBarra + 30);
+  simCtx.stroke();
+  simCtx.strokeStyle = 'rgba(196,181,253,.7)';
+  simCtx.beginPath();
+  simCtx.moveTo(0, ampladaBarra + 30);
+  simCtx.lineTo(xR, ampladaBarra + 30);
+  simCtx.stroke();
+  simCtx.setLineDash([]);
+
+  simCtx.font = 'bold 15px Arial';
+  simCtx.fillStyle = '#60a5fa';
+  simCtx.fillText('d₁ = ' + fmt(sim.d1) + ' m', xE / 2, ampladaBarra + 52);
+  simCtx.fillStyle = '#c4b5fd';
+  simCtx.fillText('d₂ = ' + fmt(sim.d2) + ' m', xR / 2, ampladaBarra + 52);
+
+  // Punt de suport
+  simCtx.beginPath();
+  simCtx.arc(0, 0, 8, 0, Math.PI * 2);
+  simCtx.fillStyle = '#34d399';
+  simCtx.fill();
+  simCtx.strokeStyle = '#a7f3d0';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+
+  simCtx.restore();
+
+  // Etiqueta AM
+  const AM = sim.d1 / sim.d2;
+  simCtx.fillStyle = 'rgba(255,255,255,.7)';
+  simCtx.font = 'bold 15px Arial';
+  simCtx.textAlign = 'left';
+  simCtx.fillText('AM = ' + fmt(AM, 2), 18, 30);
+  simCtx.textAlign = 'center';
+}
+
+function animaSim(){
+  // Animació cap a l'angle objectiu
+  sim.angle += (sim.angleObj - sim.angle) * 0.08;
+  if (Math.abs(sim.angleObj - sim.angle) < 0.0005) sim.angle = sim.angleObj;
+  dibuixaPalanca();
+  requestAnimationFrame(animaSim);
+}
+
+actualitzaValors();
+requestAnimationFrame(animaSim);
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+const preguntesQuiz = [
+  {
+    pregunta: "On es troba el punt de suport en una palanca de primer gènere?",
+    opcions: ["A un extrem de la barra", "Entre l'esforç i la resistència", "Al mig de la resistència", "No en té"],
+    correcte: 1,
+    explicacio: "Correcte! En el primer gènere el fulcre està al mig, com en una balança o un gronxador: esforç — suport — resistència."
+  },
+  {
+    pregunta: "Si el braç de l'esforç és el doble que el de la resistència, l'avantatge mecànic és...",
+    opcions: ["0,5", "1", "2", "4"],
+    correcte: 2,
+    explicacio: "Correcte! AM = d₁/d₂ = 2. Amb la meitat de la força seràs prou per moure la resistència... però hauràs de moure el doble de distància."
+  },
+  {
+    pregunta: "Quin d'aquests exemples és una palanca de segon gènere?",
+    opcions: ["Unes tisores", "Un carretó de mà", "Una canya de pescar", "Un gronxador"],
+    correcte: 1,
+    explicacio: "Correcte! En el carretó la resistència (el pes) queda entre el punt de suport (la roda) i l'esforç (les mans). Sempre multiplica la força."
+  },
+  {
+    pregunta: "Quina és la condició d'equilibri d'una palanca?",
+    opcions: ["F + d₁ = R + d₂", "F · d₁ = R · d₂", "F = R", "d₁ = d₂ sempre"],
+    correcte: 1,
+    explicacio: "Correcte! Els moments (força × distància al fulcre) han de ser iguals als dos costats: F · d₁ = R · d₂."
+  },
+  {
+    pregunta: "Què va dir Arquimedes sobre la palanca?",
+    opcions: ["«La palanca és la reina de les màquines»", "«Doneu-me un punt de suport i aixecaré el món»", "«Tot és relatiu»", "«La força és energia»"],
+    correcte: 1,
+    explicacio: "Correcte! «Del puncto surgat»: amb un punt de suport i una barra prou llarga, prometia moure la Terra sencera."
+  }
+];
+
+let quizActual = 0;
+let quizEncerts = 0;
+
+function mostrarPregunta(){
+  const contingut = document.getElementById('quizContingut');
+  const final = document.getElementById('quizFinal');
+  const bar = document.getElementById('quizBar');
+
+  if (quizActual >= preguntesQuiz.length){
+    contingut.innerHTML = '';
+    final.classList.add('show');
+    bar.style.width = '100%';
+    document.getElementById('quizPuntuacio').textContent = quizEncerts + '/' + preguntesQuiz.length;
+    let missatge = '';
+    if (quizEncerts === 5) missatge = '🌟 Perfecte! Ets un mestre de les palanques!';
+    else if (quizEncerts >= 3) missatge = '👏 Molt bé! Ho has entès força bé.';
+    else missatge = '📚 Continua aprenent! Torna a llegir la teoria.';
+    document.getElementById('quizMissatge').textContent = missatge;
+    return;
+  }
+
+  final.classList.remove('show');
+  const p = preguntesQuiz[quizActual];
+  bar.style.width = (quizActual / preguntesQuiz.length * 100) + '%';
+
+  const lletres = ['A', 'B', 'C', 'D'];
+  let opcionsHTML = '';
+  p.opcions.forEach((op, i) => {
+    opcionsHTML += `
+      <button class="quiz-opcio" data-i="${i}">
+        <span class="lletra">${lletres[i]}</span>
+        <span>${op}</span>
+      </button>
+    `;
+  });
+
+  contingut.innerHTML = `
+    <div class="quiz-pregunta">${quizActual + 1}. ${p.pregunta}</div>
+    <div class="quiz-opcions">${opcionsHTML}</div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  `;
+
+  document.querySelectorAll('.quiz-opcio').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.i);
+      const correcte = i === p.correcte;
+      const feedback = document.getElementById('quizFeedback');
+
+      document.querySelectorAll('.quiz-opcio').forEach(b => {
+        b.disabled = true;
+        const bi = parseInt(b.dataset.i);
+        if (bi === p.correcte) b.classList.add('correcte');
+        else if (bi === i && !correcte) b.classList.add('incorrecte');
+      });
+
+      if (correcte){
+        quizEncerts++;
+        feedback.className = 'quiz-feedback ok show';
+        feedback.textContent = '✅ ' + p.explicacio;
+      } else {
+        feedback.className = 'quiz-feedback ko show';
+        feedback.textContent = '❌ ' + p.explicacio;
+      }
+
+      setTimeout(() => {
+        quizActual++;
+        mostrarPregunta();
+      }, 2200);
+    });
+  });
+}
+
+function reiniciarQuiz(){
+  quizActual = 0;
+  quizEncerts = 0;
+  document.getElementById('quizFinal').classList.remove('show');
+  mostrarPregunta();
+}
+
+mostrarPregunta();
+</script>
+</body>
+</html>
