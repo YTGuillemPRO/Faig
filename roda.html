@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Roda i l'Eix · Menú de Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:#04060c;
+    color:#e8ecf4;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  /* ============ FONS ESPACIAL ============ */
+  #estrelles{position:fixed;inset:0;z-index:-3}
+  .nebulosa{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(ellipse 700px 500px at 20% 15%, rgba(190,60,90,.08), transparent),
+      radial-gradient(ellipse 600px 450px at 80% 85%, rgba(130,80,150,.06), transparent);
+  }
+
+  /* ============ BOTÓ TORNAR ============ */
+  .btn-tornar{
+    position:fixed;top:16px;left:16px;z-index:100;
+    padding:10px 18px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:.88rem;font-weight:600;
+    color:#e8ecf4;background:rgba(14,17,26,.78);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    display:flex;align-items:center;gap:8px;
+    text-decoration:none;
+    transition:all .25s;
+  }
+  .btn-tornar:hover{
+    color:#fda4af;
+    border-color:rgba(251,113,133,.5);
+    background:rgba(251,113,133,.08);
+    transform:translateX(-3px);
+  }
+  .btn-tornar svg{width:14px;height:14px;fill:currentColor}
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align:center;
+    padding:90px 20px 50px;
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .hero-icon{
+    width:110px;height:110px;
+    margin:0 auto 24px;
+    border-radius:30px;
+    background:linear-gradient(135deg, rgba(190,18,93,.15), rgba(225,29,72,.08));
+    border:1px solid rgba(190,18,93,.3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:48px;color:#fb7185;
+    box-shadow:0 0 60px rgba(190,18,93,.25), inset 0 1px 0 rgba(255,255,255,.1);
+    animation:flotaIcon 4s ease-in-out infinite;
+  }
+  @keyframes flotaIcon{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-8px) rotate(3deg)}
+  }
+  .hero h1{
+    font-size:clamp(2rem,6vw,3.4rem);
+    font-weight:900;
+    letter-spacing:-.02em;
+    line-height:1.1;
+    margin-bottom:14px;
+    background:linear-gradient(105deg,#fff 0%,#fff 40%,#f43f5e 50%,#fb7185 60%,#fff 70%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:200% center}}
+  .hero .subtitol{
+    color:#9aa5b5;
+    font-size:1.05rem;
+    max-width:600px;
+    margin:0 auto;
+  }
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:20px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(190,18,93,.1);
+    border:1px solid rgba(190,18,93,.25);
+    color:#fb7185;font-size:.82rem;font-weight:600;
+    letter-spacing:.5px;
+  }
+
+  /* ============ CONTENIDOR ============ */
+  .contenidor{
+    max-width:920px;
+    margin:0 auto;
+    padding:20px 20px 100px;
+  }
+  .seccio{margin-bottom:70px}
+  .seccio-titol{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:22px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .seccio-titol .num{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:11px;
+    background:linear-gradient(135deg, rgba(190,18,93,.2), rgba(225,29,72,.1));
+    border:1px solid rgba(190,18,93,.3);
+    color:#fb7185;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1rem;
+  }
+  .seccio-titol h2{
+    font-size:clamp(1.3rem,3vw,1.7rem);
+    font-weight:700;
+    color:#f4f6fb;
+  }
+  .seccio p{
+    color:#c3ccd9;
+    margin-bottom:14px;
+    font-size:1rem;
+  }
+  .seccio p strong{color:#fff}
+  .seccio p em{color:#fda4af;font-style:normal}
+  .seccio a{color:#fb7185;text-decoration:underline;text-underline-offset:3px}
+  .seccio a:hover{color:#fda4af}
+
+  /* ============ CAIXES ============ */
+  .destacat{
+    background:linear-gradient(135deg, rgba(190,18,93,.08), rgba(225,29,72,.04));
+    border:1px solid rgba(190,18,93,.2);
+    border-left:3px solid #f43f5e;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .destacat h4{
+    color:#fb7185;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .destacat p{margin-bottom:0;font-size:.95rem}
+
+  .info{
+    background:rgba(37,99,235,.06);
+    border:1px solid rgba(37,99,235,.2);
+    border-left:3px solid #3b82f6;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .info h4{
+    color:#60a5fa;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .info p{margin-bottom:0;font-size:.95rem}
+
+  .avis{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    border-left:3px solid #ef4444;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .avis h4{
+    color:#f87171;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .avis p{margin-bottom:0;font-size:.95rem}
+
+  /* ============ DIAGRAMA ============ */
+  .diagrama{
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:30px 20px;
+    margin:24px 0;
+    display:flex;
+    justify-content:center;
+  }
+  .diagrama svg{max-width:100%;height:auto}
+
+  /* ============ PARTS ============ */
+  .parts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .part{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    transition:transform .3s, border-color .3s;
+  }
+  .part:hover{
+    transform:translateY(-3px);
+    border-color:rgba(225,29,72,.35);
+  }
+  .part .ico{
+    width:36px;height:36px;
+    border-radius:10px;
+    background:rgba(190,18,93,.12);
+    border:1px solid rgba(190,18,93,.25);
+    color:#fb7185;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    margin-bottom:10px;
+  }
+  .part h3{font-size:.95rem;color:#f4f6fb;margin-bottom:4px}
+  .part p{font-size:.85rem;color:#9aa5b5;margin:0}
+
+  /* ============ FÓRMULA ============ */
+  .formula-card{
+    background:linear-gradient(135deg, rgba(124,58,237,.08), rgba(139,92,246,.03));
+    border:1px solid rgba(124,58,237,.25);
+    border-radius:20px;
+    padding:36px 24px;
+    text-align:center;
+    margin:26px 0;
+  }
+  .formula-principal{
+    font-family:'Times New Roman',serif;
+    font-size:clamp(1.6rem,4.5vw,2.4rem);
+    color:#c4b5fd;
+    margin:18px 0;
+    letter-spacing:2px;
+    font-style:italic;
+  }
+  .formula-principal .frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.15;margin:0 4px}
+  .formula-principal .frac span{display:block}
+  .formula-principal .frac .num{border-bottom:2px solid #c4b5fd;padding-bottom:2px}
+  .formula-principal .frac .den{padding-top:2px}
+  .formula-legend{
+    display:flex;flex-wrap:wrap;gap:20px;justify-content:center;
+    margin-top:22px;color:#9aa5b5;font-size:.9rem;
+  }
+  .formula-legend span{display:flex;align-items:center;gap:6px}
+  .formula-legend strong{color:#c4b5fd;font-size:1.05rem}
+
+  /* ============ SIMULADOR ============ */
+  .simulador{
+    background:linear-gradient(180deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    overflow:hidden;
+    margin:26px 0;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,.8);
+  }
+  .sim-canvas-wrap{
+    position:relative;
+    height:380px;
+    background:radial-gradient(ellipse at center, #0a1020 0%, #02030a 100%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  #simCanvas{
+    width:100%;height:100%;display:block;
+  }
+  .sim-controls{
+    padding:24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .control{margin-bottom:14px}
+  .control label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:.85rem;color:#9aa5b5;margin-bottom:8px;
+  }
+  .control label .val{
+    color:#fb7185;font-weight:700;font-size:.95rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .control input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:5px;border-radius:5px;
+    background:rgba(255,255,255,.1);
+    outline:none;
+  }
+  .control input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#e11d48,#f43f5e);
+    cursor:pointer;
+    border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(244,63,94,.6);
+  }
+  .control input[type=range]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#e11d48,#f43f5e);
+    cursor:pointer;border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(244,63,94,.6);
+  }
+  .sim-resultat{
+    grid-column:1/-1;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:16px;
+    text-align:center;
+  }
+  .resultat-item .r-label{
+    font-size:.75rem;color:#9aa5b5;
+    text-transform:uppercase;letter-spacing:.5px;
+    margin-bottom:6px;
+  }
+  .resultat-item .r-val{
+    font-size:1.4rem;font-weight:800;color:#fb7185;
+    font-variant-numeric:tabular-nums;
+  }
+  .resultat-item .r-unit{
+    font-size:.75rem;color:#7c8698;margin-left:2px;font-weight:600;
+  }
+  .sim-botons{
+    grid-column:1/-1;
+    display:flex;gap:12px;justify-content:center;
+    flex-wrap:wrap;
+  }
+  .sim-btn{
+    padding:11px 22px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-weight:600;font-size:.9rem;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    color:#e8ecf4;
+    transition:all .25s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sim-btn:hover{
+    background:rgba(244,63,94,.12);
+    border-color:rgba(244,63,94,.4);
+    color:#fb7185;
+  }
+  .sim-btn.primari{
+    background:linear-gradient(135deg,#be123c,#f43f5e);
+    border-color:rgba(244,63,94,.5);
+    color:#fff;
+  }
+  .sim-btn.primari:hover{filter:brightness(1.1)}
+
+  /* ============ TAULA ============ */
+  .taula-wrap{
+    overflow-x:auto;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.08);
+    margin:24px 0;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.92rem;
+  }
+  thead{background:rgba(190,18,93,.1)}
+  th{
+    text-align:left;
+    padding:14px 18px;
+    color:#fb7185;
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:.3px;
+    text-transform:uppercase;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  td{
+    padding:14px 18px;
+    color:#c3ccd9;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .si{color:#34d399;font-weight:700}
+  .no{color:#f87171;font-weight:700}
+
+  /* ============ TIPUS ============ */
+  .tipus-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .tipus{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:22px;
+    transition:transform .3s, border-color .3s;
+  }
+  .tipus:hover{
+    transform:translateY(-4px);
+    border-color:rgba(225,29,72,.35);
+  }
+  .tipus .ico{
+    font-size:2rem;
+    margin-bottom:12px;
+    display:block;
+  }
+  .tipus h3{font-size:1rem;color:#f4f6fb;margin-bottom:8px}
+  .tipus p{font-size:.88rem;color:#9aa5b5;margin:0;line-height:1.55}
+  .tipus .ordre{
+    display:inline-block;
+    margin-bottom:10px;
+    padding:3px 11px;border-radius:999px;
+    background:rgba(190,18,93,.12);
+    border:1px solid rgba(190,18,93,.3);
+    color:#fb7185;font-size:.72rem;font-weight:700;
+    letter-spacing:.5px;text-transform:uppercase;
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline{
+    position:relative;
+    padding-left:36px;
+    margin:26px 0;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:11px;top:8px;bottom:8px;
+    width:2px;
+    background:linear-gradient(180deg, #f43f5e, rgba(244,63,94,.1));
+    border-radius:2px;
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:28px;
+  }
+  .timeline-item:last-child{padding-bottom:0}
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-31px;top:6px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:#f43f5e;
+    border:3px solid #0a0c12;
+    box-shadow:0 0 12px rgba(244,63,94,.6);
+  }
+  .timeline-item .any{
+    font-size:.8rem;
+    color:#fb7185;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:4px;
+  }
+  .timeline-item h4{
+    font-size:1rem;color:#f4f6fb;margin-bottom:6px;font-weight:700;
+  }
+  .timeline-item p{font-size:.9rem;color:#9aa5b5;margin:0;line-height:1.55}
+
+  /* ============ APLICACIONS ============ */
+  .apps-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .app{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:20px;
+    text-align:center;
+  }
+  .app .emoji{font-size:2.2rem;display:block;margin-bottom:10px}
+  .app h3{font-size:.95rem;color:#f4f6fb;margin-bottom:6px}
+  .app p{font-size:.82rem;color:#9aa5b5;margin:0;line-height:1.5}
+
+  /* ============ CURIOSITATS ============ */
+  .curiositats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .curiositat{
+    background:linear-gradient(135deg, rgba(251,191,36,.05), rgba(244,63,94,.02));
+    border:1px solid rgba(251,191,36,.2);
+    border-radius:16px;
+    padding:20px;
+  }
+  .curiositat .ico{
+    font-size:1.6rem;margin-bottom:10px;display:block;
+  }
+  .curiositat h3{font-size:.95rem;color:#fde68a;margin-bottom:6px}
+  .curiositat p{font-size:.86rem;color:#c3ccd9;margin:0;line-height:1.55}
+
+  /* ============ QUIZ ============ */
+  .quiz{
+    background:linear-gradient(135deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:28px;
+    margin:20px 0;
+  }
+  .quiz-progres{
+    height:6px;background:rgba(255,255,255,.08);
+    border-radius:6px;overflow:hidden;
+    margin-bottom:20px;
+  }
+  .quiz-progres-bar{
+    height:100%;width:0;
+    background:linear-gradient(90deg,#f43f5e,#fb7185);
+    transition:width .4s ease;
+    border-radius:6px;
+  }
+  .quiz-pregunta{
+    font-size:1.05rem;
+    color:#f4f6fb;
+    font-weight:600;
+    margin-bottom:18px;
+    line-height:1.5;
+  }
+  .quiz-opcions{display:flex;flex-direction:column;gap:10px}
+  .quiz-opcio{
+    padding:14px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,.03);
+    border:1.5px solid rgba(255,255,255,.08);
+    cursor:pointer;
+    font-family:inherit;
+    font-size:.95rem;
+    color:#c3ccd9;
+    text-align:left;
+    transition:all .25s;
+    display:flex;align-items:center;gap:12px;
+  }
+  .quiz-opcio:hover:not(:disabled){
+    background:rgba(244,63,94,.06);
+    border-color:rgba(244,63,94,.3);
+    transform:translateX(4px);
+  }
+  .quiz-opcio .lletra{
+    flex-shrink:0;
+    width:28px;height:28px;border-radius:8px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:800;color:#9aa5b5;
+  }
+  .quiz-opcio.correcte{
+    background:rgba(5,150,105,.12);
+    border-color:rgba(16,185,129,.5);
+    color:#6ee7b7;
+  }
+  .quiz-opcio.correcte .lletra{
+    background:rgba(16,185,129,.25);
+    color:#6ee7b7;border-color:rgba(16,185,129,.5);
+  }
+  .quiz-opcio.incorrecte{
+    background:rgba(239,68,68,.08);
+    border-color:rgba(239,68,68,.4);
+    color:#fca5a5;
+  }
+  .quiz-opcio.incorrecte .lletra{
+    background:rgba(239,68,68,.2);
+    color:#fca5a5;border-color:rgba(239,68,68,.5);
+  }
+  .quiz-opcio:disabled{cursor:default}
+  .quiz-feedback{
+    margin-top:16px;padding:14px 18px;
+    border-radius:12px;font-size:.9rem;
+    display:none;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{
+    background:rgba(5,150,105,.08);
+    border:1px solid rgba(16,185,129,.25);
+    color:#6ee7b7;
+  }
+  .quiz-feedback.ko{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    color:#fca5a5;
+  }
+  .quiz-final{
+    text-align:center;
+    display:none;
+  }
+  .quiz-final.show{display:block}
+  .quiz-final .puntuacio{
+    font-size:3.5rem;
+    font-weight:900;
+    background:linear-gradient(135deg,#fb7185,#fda4af);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    line-height:1;margin-bottom:10px;
+  }
+  .quiz-final p{color:#9aa5b5;margin-bottom:20px}
+
+  /* ============ SPARKLE ============ */
+  .sparkle-trail{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+    animation:sparkleFade 1s ease-out forwards;
+  }
+  @keyframes sparkleFade{0%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+
+  /* ============ NAV FINAL ============ */
+  .seguir-nav{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:26px 0 10px;
+  }
+  .seguir-nav a{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:16px 14px;
+    text-align:center;
+    text-decoration:none;
+    color:#c3ccd9;
+    font-size:.88rem;
+    font-weight:600;
+    transition:all .25s;
+  }
+  .seguir-nav a:hover{
+    transform:translateY(-3px);
+    border-color:rgba(251,113,133,.4);
+    color:#fda4af;
+  }
+  .seguir-nav a .emoji{display:block;font-size:1.5rem;margin-bottom:6px}
+  .seguir-nav a.actiu{border-color:rgba(251,113,133,.35);color:#fb7185}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:640px){
+    .hero{padding:70px 16px 40px}
+    .hero-icon{width:88px;height:88px;font-size:38px}
+    .contenidor{padding:10px 16px 70px}
+    .sim-canvas-wrap{height:300px}
+    .sim-controls{grid-template-columns:1fr;padding:18px}
+    .formula-legend{font-size:.82rem;gap:12px}
+    .seccio{margin-bottom:50px}
+    .parts-grid{grid-template-columns:1fr}
+    .seccio-titol h2{font-size:1.2rem}
+    .quiz{padding:20px}
+    .btn-tornar{padding:8px 14px;font-size:.8rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="estrelles"></canvas>
+<div class="nebulosa"></div>
+
+<a class="btn-tornar" href="index.html">
+  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  Tornar
+</a>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="hero-icon">🛞</div>
+  <h1>La Roda i l'Eix</h1>
+  <p class="subtitol">Dues rodes de mida diferent unides que giren juntes: el mecanisme que mou des d'una manovella de finestra fins als vaixells de creuer. Senzilla, elegant i omnipresent.</p>
+  <div class="badge">
+    <iconify-icon icon="solar:book-bold-duotone"></iconify-icon>
+    Teoria · Màquines simples · Física
+  </div>
+</div>
+
+<div class="contenidor">
+
+  <!-- ============ 1. QUÈ ÉS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">1</div>
+      <h2>Què és la roda i l'eix?</h2>
+    </div>
+    <p>La <strong>roda i l'eix</strong> és una màquina simple formada per dues rodes (o una roda i un cilindre) de <em>radis diferents</em> fixes entre elles, que <strong>giren juntes</strong> al voltant del mateix eix. La roda gran rep (o dóna) la força, i la roda petita (l'<em>eix</em>) treballa amb la càrrega.</p>
+    <p>És una mena de <a href="palanca.html">palanca</a> que gira contínuament: el punt de suport és el centre de l'eix, i els braços són els radis de les dues rodes. D'aquí que la seva fórmula sigui tan senzilla.</p>
+
+    <div class="destacat">
+      <h4>🎯 Idea clau</h4>
+      <p>Si actues sobre la <strong>roda gran</strong> (com en un cabrestant), <strong>guanyes força</strong>. Si actues sobre la <strong>roda petita</strong> (com en un molí o una bicicleta), <strong>guanyes velocitat</strong>. El mateix mecanisme, dues estratègies!</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. PARTS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">2</div>
+      <h2>Les parts de la roda i l'eix</h2>
+    </div>
+
+    <div class="diagrama">
+      <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg">
+        <!-- Roda gran -->
+        <circle cx="230" cy="160" r="118" fill="none" stroke="#f43f5e" stroke-width="6"/>
+        <circle cx="230" cy="160" r="118" fill="rgba(244,63,94,.05)"/>
+        <!-- Radis -->
+        <line x1="230" y1="42" x2="230" y2="278" stroke="rgba(251,113,133,.4)" stroke-width="3"/>
+        <line x1="112" y1="160" x2="348" y2="160" stroke="rgba(251,113,133,.4)" stroke-width="3"/>
+        <line x1="147" y1="77" x2="313" y2="243" stroke="rgba(251,113,133,.3)" stroke-width="3"/>
+        <line x1="147" y1="243" x2="313" y2="77" stroke="rgba(251,113,133,.3)" stroke-width="3"/>
+
+        <!-- Eix (roda petita) -->
+        <circle cx="230" cy="160" r="42" fill="#9f1239" stroke="#fb7185" stroke-width="5"/>
+        <circle cx="230" cy="160" r="10" fill="#fda4af"/>
+
+        <!-- Mànec -->
+        <line x1="230" y1="160" x2="230" y2="30" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="230" cy="26" r="13" fill="#f59e0b" stroke="#fbbf24" stroke-width="3"/>
+
+        <!-- Corda i pes -->
+        <path d="M272 160 Q290 200 288 250" fill="none" stroke="#9aa5b5" stroke-width="3"/>
+        <rect x="258" y="250" width="60" height="46" rx="8" fill="#60a5fa" stroke="#93c5fd" stroke-width="2.5"/>
+        <text x="272" y="280" fill="#fff" font-size="15" font-family="Arial" font-weight="bold">R</text>
+
+        <!-- Radi roda -->
+        <line x1="230" y1="160" x2="230" y2="42" stroke="#fda4af" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="238" y="100" fill="#fda4af" font-size="17" font-family="Arial" font-style="italic" font-weight="bold">R</text>
+
+        <!-- Radi eix -->
+        <line x1="230" y1="160" x2="272" y2="160" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="246" y="182" fill="#c4b5fd" font-size="15" font-family="Arial" font-style="italic" font-weight="bold">r</text>
+
+        <!-- Etiquetes -->
+        <line x1="348" y1="86" x2="420" y2="58" stroke="#f43f5e" stroke-width="1"/>
+        <text x="424" y="62" fill="#f43f5e" font-size="13" font-family="Arial" font-weight="bold">Roda (R)</text>
+
+        <line x1="196" y1="122" x2="118" y2="66" stroke="#fb7185" stroke-width="1"/>
+        <text x="28" y="62" fill="#fb7185" font-size="13" font-family="Arial" font-weight="bold">Eix (r)</text>
+
+        <line x1="242" y1="30" x2="330" y2="26" stroke="#fbbf24" stroke-width="1"/>
+        <text x="334" y="30" fill="#fbbf24" font-size="13" font-family="Arial" font-weight="bold">Mànec</text>
+
+        <line x1="320" y1="272" x2="392" y2="286" stroke="#93c5fd" stroke-width="1"/>
+        <text x="396" y="290" fill="#93c5fd" font-size="13" font-family="Arial" font-weight="bold">Càrrega</text>
+      </svg>
+    </div>
+
+    <div class="parts-grid">
+      <div class="part">
+        <div class="ico">🛞</div>
+        <h3>Roda gran (R)</h3>
+        <p>On apliquem l'esforç. El seu radi és el "braç llarg" del mecanisme.</p>
+      </div>
+      <div class="part">
+        <div class="ico">⚙️</div>
+        <h3>Eix o roda petita (r)</h3>
+        <p>Gira solidàriament amb la roda gran i és on s'enrotlla la corda de la càrrega.</p>
+      </div>
+      <div class="part">
+        <div class="ico">🔄</div>
+        <h3>Eix de gir</h3>
+        <p>El punt de suport comú, com el fulcre d'una palanca que gira sense parar.</p>
+      </div>
+      <div class="part">
+        <div class="ico">🧶</div>
+        <h3>Corda o mànec</h3>
+        <p>Transmet la força: la corda de la càrrega s'enrotlla a l'eix, i el mànec gira la roda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. FÓRMULA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">3</div>
+      <h2>La fórmula</h2>
+    </div>
+    <p>Com que les dues rodes giren juntes i són com dos braços de palanca, l'<strong>avantatge mecànic</strong> és simplement la relació entre els seus radis:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Avantatge mecànic</p>
+      <div class="formula-principal">
+        AM = <span class="frac"><span class="num">R</span><span class="den">r</span></span>
+      </div>
+      <div class="formula-legend">
+        <span><strong>R</strong> = radi de la roda gran (m)</span>
+        <span><strong>r</strong> = radi de l'eix (m)</span>
+      </div>
+    </div>
+
+    <p>I la força necessària per aixecar la càrrega:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Força necessària</p>
+      <div class="formula-principal">
+        F = <span class="frac"><span class="num">C · r</span><span class="den">R</span></span>
+      </div>
+      <div class="formula-legend">
+        <span><strong>F</strong> = força aplicada (N)</span>
+        <span><strong>C</strong> = càrrega (N)</span>
+        <span><strong>AM = C / F</strong></span>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>🔎 Exemple ràpid</h4>
+      <p>Un cabrestant té una manovella de <strong>40 cm</strong> de radi (R = 0,4 m) i un eix de <strong>10 cm</strong> (r = 0,1 m). AM = 0,4 / 0,1 = <em>4</em>. Per aixecar una càrrega de 800 N (uns 80 kg) en prou feines calen 200 N de força: com 20 kg!</p>
+    </div>
+
+    <div class="avis">
+      <h4>⚠️ El mateix intercanvi de sempre</h4>
+      <p>Amb AM = 4, has de girar la manovella <strong>4 voltes</strong> perquè la corda s'enrotlli una sola volta. Guanyes força, però la mà recorre molt més camí que la càrrega. La energia no es crea ni es destrueix!</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. SIMULADOR ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">4</div>
+      <h2>Prova-ho tu mateix!</h2>
+    </div>
+    <p>Ajusta el radi de la roda, el radi de l'eix i la càrrega. Clica <strong>"Enrotllar la corda"</strong> per veure com la roda gran aixeca el pes fent girar l'eix.</p>
+
+    <div class="simulador">
+      <div class="sim-canvas-wrap">
+        <canvas id="simCanvas"></canvas>
+      </div>
+      <div class="sim-controls">
+        <div class="control">
+          <label>Radi de la roda (R) <span class="val" id="valR">40 cm</span></label>
+          <input type="range" id="ctrlR" min="15" max="80" step="1" value="40">
+        </div>
+        <div class="control">
+          <label>Radi de l'eix (r) <span class="val" id="valE">10 cm</span></label>
+          <input type="range" id="ctrlE" min="3" max="30" step="1" value="10">
+        </div>
+        <div class="control">
+          <label>Càrrega (C) <span class="val" id="valC">80 kg</span></label>
+          <input type="range" id="ctrlC" min="10" max="300" step="5" value="80">
+        </div>
+        <div class="sim-resultat">
+          <div class="resultat-item">
+            <div class="r-label">Avantatge (AM)</div>
+            <div class="r-val"><span id="resAM">4,0</span><span class="r-unit">×</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Força necessària (F)</div>
+            <div class="r-val"><span id="resF">196</span><span class="r-unit">N</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Voltes per pujar 1 m</div>
+            <div class="r-val"><span id="resVoltes">16</span><span class="r-unit">voltes</span></div>
+          </div>
+        </div>
+        <div class="sim-botons">
+          <button class="sim-btn primari" id="btnGirar">
+            <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+            Enrotllar la corda (4 voltes)
+          </button>
+          <button class="sim-btn" id="btnReset">
+            <iconify-icon icon="solar:play-from-line-bold"></iconify-icon>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="destacat">
+      <h4>💡 Experimenta això</h4>
+      <p>1. Deixa l'eix a <strong>10 cm</strong> i augmenta la roda fins a <strong>80 cm</strong>: l'AM es dobla. Més roda = més força.</p>
+      <p style="margin-top:6px">2. Fes l'eix més gros (25 cm): l'AM cau. Un eix gruixut redueix l'avantatge però fa pujar el pes més ràpid per volta.</p>
+      <p style="margin-top:6px">3. Fixa't en el càlcul de voltes per pujar 1 metre: com més AM, més voltes has de fer. Sempre es paga amb distància!</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. FAMÍLIA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">5</div>
+      <h2>La família de la roda i l'eix</h2>
+    </div>
+    <div class="tipus-grid">
+      <div class="tipus">
+        <span class="ordre">El clàssic</span>
+        <span class="ico">⚓</span>
+        <h3>El cabrestant</h3>
+        <p>Una manovella gran (roda) que gira un eix on s'enrotlla un cable. Aixeca àncores, cotxes i càrregues de tones.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">El més quotidià</span>
+        <span class="ico">🪟</span>
+        <h3>La manovella</h3>
+        <p>Les manovelles de les finestres, els timons dels vaixells o les clavilles d'una guitarra són roda i eix pur.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">El gegant</span>
+        <span class="ico">🌾</span>
+        <h3>El molí</h3>
+        <p>Una gran roda (de vent o d'aigua) mou un eix petit que fa girar les moles de pedra per moldre gra.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">L'esportiu</span>
+        <span class="ico">🚲</span>
+        <h3>La bicicleta</h3>
+        <p>Els pinyons i els plats són rodes acoblades: canviant de mida, guanyes velocitat o força segons el pendent.</p>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>🔗 I la politja?</h4>
+      <p>Una <a href="politja.html">politja</a> no és res més que una roda i un eix utilitzats de manera especial: la corda passa per sobre de la roda per canviar la direcció de la força o multiplicar-la. Estan emparentades!</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. TAULA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">6</div>
+      <h2>Com afecten els radis</h2>
+    </div>
+    <p>Per a una càrrega de <strong>1.000 N</strong> (uns 100 kg), aquesta taula mostra la força necessària segons la combinació de radis:</p>
+
+    <div class="taula-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Roda (R)</th>
+            <th>Eix (r)</th>
+            <th>AM</th>
+            <th>Força (F)</th>
+            <th>Veredicte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>80 cm</td><td>10 cm</td><td class="si">8,0</td><td class="si">125 N</td><td>Molt de guany</td></tr>
+          <tr><td>40 cm</td><td>10 cm</td><td class="si">4,0</td><td class="si">250 N</td><td>Molt útil</td></tr>
+          <tr><td>20 cm</td><td>10 cm</td><td>2,0</td><td>500 N</td><td>Guany moderat</td></tr>
+          <tr><td>20 cm</td><td>20 cm</td><td>1,0</td><td>1.000 N</td><td>Ni guany ni pèrdua</td></tr>
+          <tr><td>10 cm</td><td>20 cm</td><td class="no">0,5</td><td class="no">2.000 N</td><td>Perds força, guanyes velocitat</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info">
+      <h4>🔑 Conclusió</h4>
+      <p>La relació entre radis ho és tot. Quan vols <strong>força</strong>, fes la roda molt més gran que l'eix (cabrestant). Quan vols <strong>velocitat</strong>, fes-ho al revés (molí, ventilador, bicicleta en pla).</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. HISTÒRIA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">7</div>
+      <h2>Una mica d'història</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="any">FA 5.500 ANYS</div>
+        <h4>El torn de terrissaire</h4>
+        <p>La combinació de roda i eix més antiga que es coneix és el torn de terrissaire de Mesopotàmia (3500 aC): un plat gran que gira un eix per modelar l'argila.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">FA 3.500 ANYS</div>
+        <h4>Els primers carros</h4>
+        <p>La roda de carro (roda gran) i el seu eix van revolucionar el transport i la guerra. Va ser una de les grans innovacions de l'edat del bronze.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLES XVII–XVIII</div>
+        <h4>L'energia de l'aigua i del vent</h4>
+        <p>Els molins d'aigua i de vent fan servir la roda i l'eix per transformar el moviment de les aspes en energia per moldre, serrular o forjar.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLE XXI</div>
+        <h4>Del timó al robot</h4>
+        <p>Els motors elèctrics, els engranatges dels robots, els turbines dels avions i els rellotges mecànics són sistemes de rodes i eixos acoblats.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. APLICACIONS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">8</div>
+      <h2>Aplicacions al món real</h2>
+    </div>
+    <div class="apps-grid">
+      <div class="app">
+        <span class="emoji">⚓</span>
+        <h3>Cabrestants</h3>
+        <p>A ports, grues i camions: pocs homes aixequen tones gràcies a una manovella i un eix.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🪟</span>
+        <h3>Manovelles</h3>
+        <p>Finestres, pòrtics de garatge, cadires de rodes... Girar un mànec petit mou grans superfícies.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🚢</span>
+        <h3>Timons de vaixell</h3>
+        <p>El timó dels vaixells i dels avions converteix el gir de la roda del pilot en el moviment dels governalls.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🚲</span>
+        <h3>Bicicletes i cotxes</h3>
+        <p>Plats, pinyons, rodes i eixos de transmissió: tot un entramat de roda i eix per moure'ns.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">⌚</span>
+        <h3>Rellotges mecànics</h3>
+        <p>Centenars de rodes i eixos minúsculs redueixen i multipliquen el moviment del mòl per indicar hores, minuts i segons.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🎡</span>
+        <h3>Parcs d'atraccions</h3>
+        <p>Les rodes gegants són roda i eix a escala monumental: un motor petit mou tota l'estructura.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CURIOSITATS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">9</div>
+      <h2>Curiositats</h2>
+    </div>
+    <div class="curiositats">
+      <div class="curiositat">
+        <span class="ico">🌎</span>
+        <h3>Amèrica sense roda</h3>
+        <p>Abans de Colom, a Amèrica la roda existia... en joguines! Però no es feia servir per transportar: el terreny i els animals de càrrega feien l'efecte del carro.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🎡</span>
+        <h3>La Noria de Barcelona</h3>
+        <p>La roda dels antics molins de Barcelona i les rodes de fira actuals són rodes i eixos gegants que juguen amb la mateixa fórmula R/r.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🔧</span>
+        <h3>La clau de forquilla</h3>
+        <p>Girar una clau llarga és aplicar roda i eix: el mànec és la roda gran i el cargol és l'eix petit.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">⏱️</span>
+        <h3>El volant del motor</h3>
+        <p>El volant del cotxe és un eix gran que redueix l'esforç per girar les rodes: un altre cop la fórmula AM = R/r a la feina.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. QUIZ ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">10</div>
+      <h2>Posa't a prova!</h2>
+    </div>
+    <p>5 preguntes ràpides per veure si domines la roda i l'eix. Endavant!</p>
+
+    <div class="quiz" id="quiz">
+      <div class="quiz-progres">
+        <div class="quiz-progres-bar" id="quizBar"></div>
+      </div>
+      <div id="quizContingut"></div>
+      <div class="quiz-final" id="quizFinal">
+        <div class="puntuacio" id="quizPuntuacio">0/5</div>
+        <p id="quizMissatge">Continua aprenent!</p>
+        <button class="sim-btn primari" onclick="reiniciarQuiz()">
+          <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+          Tornar-ho a provar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NAV FINAL ============ -->
+  <div class="seguir-nav">
+    <a href="pendol.html"><span class="emoji">⏱️</span>Pèndol</a>
+    <a href="politja.html"><span class="emoji">🔄</span>Politja</a>
+    <a href="palanca.html"><span class="emoji">⚖️</span>Palanca</a>
+    <a href="pla-inclinat.html"><span class="emoji">⛰️</span>Pla inclinat</a>
+    <a href="cargol.html"><span class="emoji">🔩</span>Cargol</a>
+    <a class="actiu" href="roda.html"><span class="emoji">🛞</span>Roda i eix</a>
+    <a href="activitats.html"><span class="emoji">🎯</span>Activitats</a>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#5c6678;font-size:.85rem">
+    <p>Fet amb 🧡 per a l'aula de Tecnologia · 2n d'ESO</p>
+    <p style="margin-top:6px"><a href="index.html" style="color:#fb7185;text-decoration:none">← Tornar al menú principal</a></p>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   ESTRELLES DE FONS
+   ============================================================ */
+const canvasEst = document.getElementById('estrelles');
+const ctxEst = canvasEst.getContext('2d');
+function midaEst(){ canvasEst.width = innerWidth; canvasEst.height = innerHeight; }
+midaEst(); addEventListener('resize', midaEst);
+const estrelles = [];
+for (let i = 0; i < 220; i++){
+  estrelles.push({
+    x: Math.random(), y: Math.random(),
+    r: Math.random()*1.2+0.25,
+    fase: Math.random()*Math.PI*2,
+    vel: 0.004+Math.random()*0.012,
+    color: ['255,255,255','255,255,255','205,218,255','255,228,196'][Math.floor(Math.random()*4)]
+  });
+}
+function animaEst(){
+  ctxEst.clearRect(0,0,canvasEst.width,canvasEst.height);
+  for (const e of estrelles){
+    e.fase += e.vel;
+    const a = 0.2 + Math.abs(Math.sin(e.fase))*0.7;
+    ctxEst.beginPath();
+    ctxEst.arc(e.x*canvasEst.width, e.y*canvasEst.height, e.r, 0, Math.PI*2);
+    ctxEst.fillStyle = `rgba(${e.color},${a})`;
+    ctxEst.fill();
+  }
+  requestAnimationFrame(animaEst);
+}
+animaEst();
+
+/* ============================================================
+   SPARKLE TRAIL
+   ============================================================ */
+const spkColors = ['#f43f5e','#fb7185','#fda4af','#fbbf24','#60a5fa'];
+let spkTimer = 0;
+addEventListener('mousemove', e => {
+  spkTimer++;
+  if (spkTimer % 5) return;
+  const s = document.createElement('div');
+  s.className = 'sparkle-trail';
+  s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+  const c = spkColors[Math.floor(Math.random()*spkColors.length)];
+  s.style.background = c;
+  s.style.boxShadow = '0 0 8px ' + c;
+  const sz = 2 + Math.random()*3;
+  s.style.width = s.style.height = sz + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+});
+
+/* ============================================================
+   SIMULADOR DE RODA I EIX
+   ============================================================ */
+const simCanvas = document.getElementById('simCanvas');
+const simCtx = simCanvas.getContext('2d');
+let simW, simH;
+
+function resizeSim(){
+  const wrap = simCanvas.parentElement;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  simW = wrap.clientWidth;
+  simH = wrap.clientHeight;
+  simCanvas.width = simW * dpr;
+  simCanvas.height = simH * dpr;
+  simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeSim();
+addEventListener('resize', () => { resizeSim(); });
+
+const sim = {
+  R: 0.40,      // radi de la roda (m)
+  r: 0.10,      // radi de l'eix (m)
+  C: 80,        // càrrega (kg)
+  gir: 0,       // angle de gir actual (rad)
+  girObj: 0,
+  voltesFetes: 0
+};
+
+function fmt(n, d=2){ return n.toFixed(d).replace('.', ','); }
+
+function actualitzaValors(){
+  document.getElementById('valR').textContent = Math.round(sim.R * 100) + ' cm';
+  document.getElementById('valE').textContent = Math.round(sim.r * 100) + ' cm';
+  document.getElementById('valC').textContent = Math.round(sim.C) + ' kg';
+
+  const AM = sim.R / sim.r;
+  const F = sim.C * 9.81 / AM;
+  const voltes = 1 / (2 * Math.PI * sim.r);
+
+  document.getElementById('resAM').textContent = fmt(AM, 2);
+  document.getElementById('resF').textContent = Math.round(F);
+  document.getElementById('resVoltes').textContent = fmt(voltes, 1);
+}
+
+document.getElementById('ctrlR').addEventListener('input', e => { sim.R = parseFloat(e.target.value) / 100; actualitzaValors(); });
+document.getElementById('ctrlE').addEventListener('input', e => { sim.r = parseFloat(e.target.value) / 100; actualitzaValors(); });
+document.getElementById('ctrlC').addEventListener('input', e => { sim.C = parseFloat(e.target.value); actualitzaValors(); });
+
+document.getElementById('btnGirar').addEventListener('click', () => {
+  sim.girObj += Math.PI * 8;
+  sim.voltesFetes += 4;
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  sim.gir = 0;
+  sim.girObj = 0;
+  sim.voltesFetes = 0;
+});
+
+function dibuixaRoda(){
+  simCtx.clearRect(0, 0, simW, simH);
+
+  const cx = simW * 0.42;
+  const cy = simH * 0.44;
+  const escala = Math.min(simH * 0.30, simW * 0.22) / 0.8; // px per metre (cap a 80 cm)
+  const radiRoda = sim.R * escala;
+  const radiEix = Math.max(sim.r * escala, 12);
+
+  // Roda gran
+  simCtx.beginPath();
+  simCtx.arc(cx, cy, radiRoda, 0, Math.PI * 2);
+  simCtx.fillStyle = 'rgba(244,63,94,.05)';
+  simCtx.fill();
+  simCtx.strokeStyle = '#f43f5e';
+  simCtx.lineWidth = 6;
+  simCtx.stroke();
+
+  // Radis
+  simCtx.lineWidth = 3;
+  for (let i = 0; i < 6; i++){
+    const a = sim.gir + i * Math.PI / 3;
+    simCtx.beginPath();
+    simCtx.moveTo(cx, cy);
+    simCtx.lineTo(cx + Math.cos(a) * radiRoda, cy + Math.sin(a) * radiRoda);
+    simCtx.strokeStyle = 'rgba(251,113,133,.35)';
+    simCtx.stroke();
+  }
+
+  // Puntador a la roda (mànec)
+  const knobA = sim.gir;
+  const knobX = cx + Math.cos(knobA) * radiRoda;
+  const knobY = cy + Math.sin(knobA) * radiRoda;
+  const gradKnob = simCtx.createRadialGradient(knobX - 3, knobY - 3, 2, knobX, knobY, 12);
+  gradKnob.addColorStop(0, '#fbbf24');
+  gradKnob.addColorStop(1, '#b45309');
+  simCtx.beginPath();
+  simCtx.arc(knobX, knobY, 11, 0, Math.PI * 2);
+  simCtx.fillStyle = gradKnob;
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(253,230,138,.6)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+
+  // Eix
+  const gradEix = simCtx.createRadialGradient(cx - radiEix * 0.3, cy - radiEix * 0.3, 2, cx, cy, radiEix);
+  gradEix.addColorStop(0, '#fb7185');
+  gradEix.addColorStop(1, '#9f1239');
+  simCtx.beginPath();
+  simCtx.arc(cx, cy, radiEix, 0, Math.PI * 2);
+  simCtx.fillStyle = gradEix;
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(251,113,133,.5)';
+  simCtx.lineWidth = 3;
+  simCtx.stroke();
+
+  // Centre
+  simCtx.beginPath();
+  simCtx.arc(cx, cy, 5, 0, Math.PI * 2);
+  simCtx.fillStyle = '#fda4af';
+  simCtx.fill();
+
+  // Corda enrotllada a l'eix (creix amb les voltes)
+  const voltesCorda = Math.min(sim.voltesFetes, 10);
+  simCtx.lineWidth = 2.5;
+  for (let k = 0; k < voltesCorda; k++){
+    simCtx.beginPath();
+    simCtx.arc(cx, cy, radiEix + 2 + k * 2.2, 0, Math.PI * 2);
+    simCtx.strokeStyle = 'rgba(154,165,181,.8)';
+    simCtx.stroke();
+  }
+
+  // Corda que baixa cap al pes
+  const pesX = cx + radiEix + 26;
+  simCtx.beginPath();
+  simCtx.moveTo(cx + radiEix + voltesCorda * 2, cy);
+  simCtx.lineTo(pesX, simH * 0.72);
+  simCtx.strokeStyle = '#9aa5b5';
+  simCtx.lineWidth = 3;
+  simCtx.stroke();
+
+  // Pes
+  const pesY = simH * 0.72;
+  const costat = 22 + Math.min(sim.C / 10, 30);
+  const gradPes = simCtx.createLinearGradient(pesX - costat, pesY, pesX + costat, pesY + costat * 1.4);
+  gradPes.addColorStop(0, '#60a5fa');
+  gradPes.addColorStop(1, '#1d4ed8');
+  simCtx.fillStyle = gradPes;
+  simCtx.beginPath();
+  simCtx.roundRect(pesX - costat, pesY, costat * 2, costat * 1.4, 8);
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(147,197,253,.5)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+  simCtx.fillStyle = '#fff';
+  simCtx.font = 'bold 13px Arial';
+  simCtx.textAlign = 'center';
+  simCtx.fillText(Math.round(sim.C) + ' kg', pesX, pesY + costat * 0.85);
+
+  // Fletxa de gir a la roda
+  simCtx.beginPath();
+  simCtx.arc(cx, cy, radiRoda + 16, -0.6, 0.6);
+  simCtx.strokeStyle = '#fbbf24';
+  simCtx.lineWidth = 3;
+  simCtx.stroke();
+  simCtx.beginPath();
+  const fa = 0.6;
+  const fx = cx + Math.cos(fa) * (radiRoda + 16);
+  const fy = cy + Math.sin(fa) * (radiRoda + 16);
+  simCtx.moveTo(fx, fy);
+  simCtx.lineTo(fx - 12, fy - 8);
+  simCtx.lineTo(fx - 4, fy + 10);
+  simCtx.closePath();
+  simCtx.fillStyle = '#fbbf24';
+  simCtx.fill();
+
+  // Etiquetes R i r
+  simCtx.font = 'bold 15px Arial';
+  simCtx.fillStyle = '#fda4af';
+  simCtx.textAlign = 'center';
+  simCtx.fillText('R', cx - radiRoda * 0.5, cy - 10);
+  simCtx.fillStyle = '#c4b5fd';
+  simCtx.fillText('r', cx + radiEix * 0.5, cy - 12);
+
+  // Informació
+  const AM = sim.R / sim.r;
+  simCtx.fillStyle = 'rgba(255,255,255,.7)';
+  simCtx.font = 'bold 15px Arial';
+  simCtx.textAlign = 'left';
+  simCtx.fillText('AM = ' + fmt(AM, 2) + ' · ' + sim.voltesFetes + ' voltes', 18, 30);
+}
+
+function animaSim(){
+  sim.gir += (sim.girObj - sim.gir) * 0.06;
+  if (Math.abs(sim.girObj - sim.gir) < 0.001) sim.gir = sim.girObj;
+  dibuixaRoda();
+  requestAnimationFrame(animaSim);
+}
+
+actualitzaValors();
+requestAnimationFrame(animaSim);
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+const preguntesQuiz = [
+  {
+    pregunta: "L'avantatge mecànic de la roda i l'eix depèn de...",
+    opcions: ["La massa de la càrrega", "La relació entre els radis de la roda i l'eix", "El color del mecanisme", "La velocitat de gir"],
+    correcte: 1,
+    explicacio: "Correcte! AM = R/r. Només importen els radis; la càrrega afecta la força però no l'avantatge."
+  },
+  {
+    pregunta: "En un cabrestant, la manovella fa la funció de...",
+    opcions: ["L'eix", "La roda gran", "La corda", "La càrrega"],
+    correcte: 1,
+    explicacio: "Correcte! La manovella és la roda gran (R) on apliquem l'esforç; el petit eix on s'enrotlla el cable és la roda petita (r)."
+  },
+  {
+    pregunta: "Si la roda té radi 30 cm i l'eix 10 cm, l'avantatge mecànic és...",
+    opcions: ["0,33", "3", "30", "300"],
+    correcte: 1,
+    explicacio: "Correcte! AM = R/r = 30/10 = 3. Amb una tercera part de la força serà prou per moure la càrrega."
+  },
+  {
+    pregunta: "La roda i l'eix permet...",
+    opcions: ["Només multiplicar la força", "Només multiplicar la velocitat", "Multiplicar la força o la velocitat, segons on actuem", "Crear energia"],
+    correcte: 2,
+    explicacio: "Correcte! Si actuem sobre la roda gran guanyem força (cabrestant); si actuem sobre la petita, guanyem velocitat (molí, bicicleta)."
+  },
+  {
+    pregunta: "Quin d'aquests NO és un exemple de roda i eix?",
+    opcions: ["Un cabrestant", "La manovella d'una finestra", "Una rampa de càrrega", "El torn de terrissaire"],
+    correcte: 2,
+    explicacio: "Correcte! La rampa és un pla inclinat. La resta són rodes i eixos: dues rodes de mida diferent que giren juntes."
+  }
+];
+
+let quizActual = 0;
+let quizEncerts = 0;
+
+function mostrarPregunta(){
+  const contingut = document.getElementById('quizContingut');
+  const final = document.getElementById('quizFinal');
+  const bar = document.getElementById('quizBar');
+
+  if (quizActual >= preguntesQuiz.length){
+    contingut.innerHTML = '';
+    final.classList.add('show');
+    bar.style.width = '100%';
+    document.getElementById('quizPuntuacio').textContent = quizEncerts + '/' + preguntesQuiz.length;
+    let missatge = '';
+    if (quizEncerts === 5) missatge = "🌟 Perfecte! La roda i l'eix no té secrets per a tu!";
+    else if (quizEncerts >= 3) missatge = '👏 Molt bé! Ho has entès força bé.';
+    else missatge = '📚 Continua aprenent! Torna a llegir la teoria.';
+    document.getElementById('quizMissatge').textContent = missatge;
+    return;
+  }
+
+  final.classList.remove('show');
+  const p = preguntesQuiz[quizActual];
+  bar.style.width = (quizActual / preguntesQuiz.length * 100) + '%';
+
+  const lletres = ['A', 'B', 'C', 'D'];
+  let opcionsHTML = '';
+  p.opcions.forEach((op, i) => {
+    opcionsHTML += `
+      <button class="quiz-opcio" data-i="${i}">
+        <span class="lletra">${lletres[i]}</span>
+        <span>${op}</span>
+      </button>
+    `;
+  });
+
+  contingut.innerHTML = `
+    <div class="quiz-pregunta">${quizActual + 1}. ${p.pregunta}</div>
+    <div class="quiz-opcions">${opcionsHTML}</div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  `;
+
+  document.querySelectorAll('.quiz-opcio').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.i);
+      const correcte = i === p.correcte;
+      const feedback = document.getElementById('quizFeedback');
+
+      document.querySelectorAll('.quiz-opcio').forEach(b => {
+        b.disabled = true;
+        const bi = parseInt(b.dataset.i);
+        if (bi === p.correcte) b.classList.add('correcte');
+        else if (bi === i && !correcte) b.classList.add('incorrecte');
+      });
+
+      if (correcte){
+        quizEncerts++;
+        feedback.className = 'quiz-feedback ok show';
+        feedback.textContent = '✅ ' + p.explicacio;
+      } else {
+        feedback.className = 'quiz-feedback ko show';
+        feedback.textContent = '❌ ' + p.explicacio;
+      }
+
+      setTimeout(() => {
+        quizActual++;
+        mostrarPregunta();
+      }, 2200);
+    });
+  });
+}
+
+function reiniciarQuiz(){
+  quizActual = 0;
+  quizEncerts = 0;
+  document.getElementById('quizFinal').classList.remove('show');
+  mostrarPregunta();
+}
+
+mostrarPregunta();
+</script>
+</body>
+</html>

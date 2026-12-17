@@ -1,1 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Pla Inclinat · Menú de Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',sans-serif;
+    background:#04060c;
+    color:#e8ecf4;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
 
+  /* ============ FONS ESPACIAL ============ */
+  #estrelles{position:fixed;inset:0;z-index:-3}
+  .nebulosa{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(ellipse 700px 500px at 20% 15%, rgba(34,150,190,.08), transparent),
+      radial-gradient(ellipse 600px 450px at 80% 85%, rgba(130,80,150,.06), transparent);
+  }
+
+  /* ============ BOTÓ TORNAR ============ */
+  .btn-tornar{
+    position:fixed;top:16px;left:16px;z-index:100;
+    padding:10px 18px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:.88rem;font-weight:600;
+    color:#e8ecf4;background:rgba(14,17,26,.78);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    display:flex;align-items:center;gap:8px;
+    text-decoration:none;
+    transition:all .25s;
+  }
+  .btn-tornar:hover{
+    color:#a5f3fc;
+    border-color:rgba(34,211,238,.5);
+    background:rgba(34,211,238,.08);
+    transform:translateX(-3px);
+  }
+  .btn-tornar svg{width:14px;height:14px;fill:currentColor}
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align:center;
+    padding:90px 20px 50px;
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .hero-icon{
+    width:110px;height:110px;
+    margin:0 auto 24px;
+    border-radius:30px;
+    background:linear-gradient(135deg, rgba(8,145,178,.15), rgba(6,182,212,.08));
+    border:1px solid rgba(8,145,178,.3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:48px;color:#22d3ee;
+    box-shadow:0 0 60px rgba(8,145,178,.25), inset 0 1px 0 rgba(255,255,255,.1);
+    animation:flotaIcon 4s ease-in-out infinite;
+  }
+  @keyframes flotaIcon{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-8px) rotate(3deg)}
+  }
+  .hero h1{
+    font-size:clamp(2rem,6vw,3.4rem);
+    font-weight:900;
+    letter-spacing:-.02em;
+    line-height:1.1;
+    margin-bottom:14px;
+    background:linear-gradient(105deg,#fff 0%,#fff 40%,#06b6d4 50%,#22d3ee 60%,#fff 70%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:200% center}}
+  .hero .subtitol{
+    color:#9aa5b5;
+    font-size:1.05rem;
+    max-width:600px;
+    margin:0 auto;
+  }
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:20px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(8,145,178,.1);
+    border:1px solid rgba(8,145,178,.25);
+    color:#22d3ee;font-size:.82rem;font-weight:600;
+    letter-spacing:.5px;
+  }
+
+  /* ============ CONTENIDOR ============ */
+  .contenidor{
+    max-width:920px;
+    margin:0 auto;
+    padding:20px 20px 100px;
+  }
+  .seccio{margin-bottom:70px}
+  .seccio-titol{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:22px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .seccio-titol .num{
+    flex-shrink:0;
+    width:38px;height:38px;
+    border-radius:11px;
+    background:linear-gradient(135deg, rgba(8,145,178,.2), rgba(6,182,212,.1));
+    border:1px solid rgba(8,145,178,.3);
+    color:#22d3ee;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1rem;
+  }
+  .seccio-titol h2{
+    font-size:clamp(1.3rem,3vw,1.7rem);
+    font-weight:700;
+    color:#f4f6fb;
+  }
+  .seccio p{
+    color:#c3ccd9;
+    margin-bottom:14px;
+    font-size:1rem;
+  }
+  .seccio p strong{color:#fff}
+  .seccio p em{color:#a5f3fc;font-style:normal}
+  .seccio a{color:#22d3ee;text-decoration:underline;text-underline-offset:3px}
+  .seccio a:hover{color:#a5f3fc}
+
+  /* ============ CAIXES ============ */
+  .destacat{
+    background:linear-gradient(135deg, rgba(8,145,178,.08), rgba(6,182,212,.04));
+    border:1px solid rgba(8,145,178,.2);
+    border-left:3px solid #06b6d4;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .destacat h4{
+    color:#22d3ee;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .destacat p{margin-bottom:0;font-size:.95rem}
+
+  .info{
+    background:rgba(37,99,235,.06);
+    border:1px solid rgba(37,99,235,.2);
+    border-left:3px solid #3b82f6;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .info h4{
+    color:#60a5fa;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .info p{margin-bottom:0;font-size:.95rem}
+
+  .avis{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    border-left:3px solid #ef4444;
+    border-radius:12px;
+    padding:20px 24px;
+    margin:20px 0;
+  }
+  .avis h4{
+    color:#f87171;font-size:.95rem;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .avis p{margin-bottom:0;font-size:.95rem}
+
+  /* ============ DIAGRAMA ============ */
+  .diagrama{
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:30px 20px;
+    margin:24px 0;
+    display:flex;
+    justify-content:center;
+  }
+  .diagrama svg{max-width:100%;height:auto}
+
+  /* ============ PARTS ============ */
+  .parts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .part{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    transition:transform .3s, border-color .3s;
+  }
+  .part:hover{
+    transform:translateY(-3px);
+    border-color:rgba(6,182,212,.35);
+  }
+  .part .ico{
+    width:36px;height:36px;
+    border-radius:10px;
+    background:rgba(8,145,178,.12);
+    border:1px solid rgba(8,145,178,.25);
+    color:#22d3ee;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    margin-bottom:10px;
+  }
+  .part h3{font-size:.95rem;color:#f4f6fb;margin-bottom:4px}
+  .part p{font-size:.85rem;color:#9aa5b5;margin:0}
+
+  /* ============ FÓRMULA ============ */
+  .formula-card{
+    background:linear-gradient(135deg, rgba(124,58,237,.08), rgba(139,92,246,.03));
+    border:1px solid rgba(124,58,237,.25);
+    border-radius:20px;
+    padding:36px 24px;
+    text-align:center;
+    margin:26px 0;
+  }
+  .formula-principal{
+    font-family:'Times New Roman',serif;
+    font-size:clamp(1.6rem,4.5vw,2.4rem);
+    color:#c4b5fd;
+    margin:18px 0;
+    letter-spacing:2px;
+    font-style:italic;
+  }
+  .formula-principal .frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.15;margin:0 4px}
+  .formula-principal .frac span{display:block}
+  .formula-principal .frac .num{border-bottom:2px solid #c4b5fd;padding-bottom:2px}
+  .formula-principal .frac .den{padding-top:2px}
+  .formula-legend{
+    display:flex;flex-wrap:wrap;gap:20px;justify-content:center;
+    margin-top:22px;color:#9aa5b5;font-size:.9rem;
+  }
+  .formula-legend span{display:flex;align-items:center;gap:6px}
+  .formula-legend strong{color:#c4b5fd;font-size:1.05rem}
+
+  /* ============ SIMULADOR ============ */
+  .simulador{
+    background:linear-gradient(180deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    overflow:hidden;
+    margin:26px 0;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,.8);
+  }
+  .sim-canvas-wrap{
+    position:relative;
+    height:380px;
+    background:radial-gradient(ellipse at center, #0a1020 0%, #02030a 100%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  #simCanvas{
+    width:100%;height:100%;display:block;
+  }
+  .sim-controls{
+    padding:24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .control{margin-bottom:14px}
+  .control label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:.85rem;color:#9aa5b5;margin-bottom:8px;
+  }
+  .control label .val{
+    color:#22d3ee;font-weight:700;font-size:.95rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .control input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:5px;border-radius:5px;
+    background:rgba(255,255,255,.1);
+    outline:none;
+  }
+  .control input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#0891b2,#06b6d4);
+    cursor:pointer;
+    border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(6,182,212,.6);
+  }
+  .control input[type=range]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,#0891b2,#06b6d4);
+    cursor:pointer;border:2px solid #0a0c12;
+    box-shadow:0 0 12px rgba(6,182,212,.6);
+  }
+  .sim-resultat{
+    grid-column:1/-1;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:16px;
+    text-align:center;
+  }
+  .resultat-item .r-label{
+    font-size:.75rem;color:#9aa5b5;
+    text-transform:uppercase;letter-spacing:.5px;
+    margin-bottom:6px;
+  }
+  .resultat-item .r-val{
+    font-size:1.4rem;font-weight:800;color:#22d3ee;
+    font-variant-numeric:tabular-nums;
+  }
+  .resultat-item .r-unit{
+    font-size:.75rem;color:#7c8698;margin-left:2px;font-weight:600;
+  }
+  .sim-botons{
+    grid-column:1/-1;
+    display:flex;gap:12px;justify-content:center;
+    flex-wrap:wrap;
+  }
+  .sim-btn{
+    padding:11px 22px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-weight:600;font-size:.9rem;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    color:#e8ecf4;
+    transition:all .25s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sim-btn:hover{
+    background:rgba(6,182,212,.12);
+    border-color:rgba(6,182,212,.4);
+    color:#22d3ee;
+  }
+  .sim-btn.primari{
+    background:linear-gradient(135deg,#0e7490,#06b6d4);
+    border-color:rgba(6,182,212,.5);
+    color:#fff;
+  }
+  .sim-btn.primari:hover{filter:brightness(1.1)}
+
+  /* ============ TAULA ============ */
+  .taula-wrap{
+    overflow-x:auto;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.08);
+    margin:24px 0;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.92rem;
+  }
+  thead{background:rgba(8,145,178,.1)}
+  th{
+    text-align:left;
+    padding:14px 18px;
+    color:#22d3ee;
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:.3px;
+    text-transform:uppercase;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  td{
+    padding:14px 18px;
+    color:#c3ccd9;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .si{color:#34d399;font-weight:700}
+  .no{color:#f87171;font-weight:700}
+
+  /* ============ TIPUS ============ */
+  .tipus-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .tipus{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:22px;
+    transition:transform .3s, border-color .3s;
+  }
+  .tipus:hover{
+    transform:translateY(-4px);
+    border-color:rgba(6,182,212,.35);
+  }
+  .tipus .ico{
+    font-size:2rem;
+    margin-bottom:12px;
+    display:block;
+  }
+  .tipus h3{font-size:1rem;color:#f4f6fb;margin-bottom:8px}
+  .tipus p{font-size:.88rem;color:#9aa5b5;margin:0;line-height:1.55}
+  .tipus .ordre{
+    display:inline-block;
+    margin-bottom:10px;
+    padding:3px 11px;border-radius:999px;
+    background:rgba(8,145,178,.12);
+    border:1px solid rgba(8,145,178,.3);
+    color:#22d3ee;font-size:.72rem;font-weight:700;
+    letter-spacing:.5px;text-transform:uppercase;
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline{
+    position:relative;
+    padding-left:36px;
+    margin:26px 0;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:11px;top:8px;bottom:8px;
+    width:2px;
+    background:linear-gradient(180deg, #06b6d4, rgba(6,182,212,.1));
+    border-radius:2px;
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:28px;
+  }
+  .timeline-item:last-child{padding-bottom:0}
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-31px;top:6px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:#06b6d4;
+    border:3px solid #0a0c12;
+    box-shadow:0 0 12px rgba(6,182,212,.6);
+  }
+  .timeline-item .any{
+    font-size:.8rem;
+    color:#22d3ee;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:4px;
+  }
+  .timeline-item h4{
+    font-size:1rem;color:#f4f6fb;margin-bottom:6px;font-weight:700;
+  }
+  .timeline-item p{font-size:.9rem;color:#9aa5b5;margin:0;line-height:1.55}
+
+  /* ============ APLICACIONS ============ */
+  .apps-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:14px;
+    margin:20px 0;
+  }
+  .app{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:20px;
+    text-align:center;
+  }
+  .app .emoji{font-size:2.2rem;display:block;margin-bottom:10px}
+  .app h3{font-size:.95rem;color:#f4f6fb;margin-bottom:6px}
+  .app p{font-size:.82rem;color:#9aa5b5;margin:0;line-height:1.5}
+
+  /* ============ CURIOSITATS ============ */
+  .curiositats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+    margin:22px 0;
+  }
+  .curiositat{
+    background:linear-gradient(135deg, rgba(251,191,36,.05), rgba(6,182,212,.02));
+    border:1px solid rgba(251,191,36,.2);
+    border-radius:16px;
+    padding:20px;
+  }
+  .curiositat .ico{
+    font-size:1.6rem;margin-bottom:10px;display:block;
+  }
+  .curiositat h3{font-size:.95rem;color:#fde68a;margin-bottom:6px}
+  .curiositat p{font-size:.86rem;color:#c3ccd9;margin:0;line-height:1.55}
+
+  /* ============ QUIZ ============ */
+  .quiz{
+    background:linear-gradient(135deg, rgba(15,20,35,.9), rgba(8,10,20,.9));
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:28px;
+    margin:20px 0;
+  }
+  .quiz-progres{
+    height:6px;background:rgba(255,255,255,.08);
+    border-radius:6px;overflow:hidden;
+    margin-bottom:20px;
+  }
+  .quiz-progres-bar{
+    height:100%;width:0;
+    background:linear-gradient(90deg,#06b6d4,#22d3ee);
+    transition:width .4s ease;
+    border-radius:6px;
+  }
+  .quiz-pregunta{
+    font-size:1.05rem;
+    color:#f4f6fb;
+    font-weight:600;
+    margin-bottom:18px;
+    line-height:1.5;
+  }
+  .quiz-opcions{display:flex;flex-direction:column;gap:10px}
+  .quiz-opcio{
+    padding:14px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,.03);
+    border:1.5px solid rgba(255,255,255,.08);
+    cursor:pointer;
+    font-family:inherit;
+    font-size:.95rem;
+    color:#c3ccd9;
+    text-align:left;
+    transition:all .25s;
+    display:flex;align-items:center;gap:12px;
+  }
+  .quiz-opcio:hover:not(:disabled){
+    background:rgba(6,182,212,.06);
+    border-color:rgba(6,182,212,.3);
+    transform:translateX(4px);
+  }
+  .quiz-opcio .lletra{
+    flex-shrink:0;
+    width:28px;height:28px;border-radius:8px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:800;color:#9aa5b5;
+  }
+  .quiz-opcio.correcte{
+    background:rgba(5,150,105,.12);
+    border-color:rgba(16,185,129,.5);
+    color:#6ee7b7;
+  }
+  .quiz-opcio.correcte .lletra{
+    background:rgba(16,185,129,.25);
+    color:#6ee7b7;border-color:rgba(16,185,129,.5);
+  }
+  .quiz-opcio.incorrecte{
+    background:rgba(239,68,68,.08);
+    border-color:rgba(239,68,68,.4);
+    color:#fca5a5;
+  }
+  .quiz-opcio.incorrecte .lletra{
+    background:rgba(239,68,68,.2);
+    color:#fca5a5;border-color:rgba(239,68,68,.5);
+  }
+  .quiz-opcio:disabled{cursor:default}
+  .quiz-feedback{
+    margin-top:16px;padding:14px 18px;
+    border-radius:12px;font-size:.9rem;
+    display:none;
+  }
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{
+    background:rgba(5,150,105,.08);
+    border:1px solid rgba(16,185,129,.25);
+    color:#6ee7b7;
+  }
+  .quiz-feedback.ko{
+    background:rgba(239,68,68,.06);
+    border:1px solid rgba(239,68,68,.2);
+    color:#fca5a5;
+  }
+  .quiz-final{
+    text-align:center;
+    display:none;
+  }
+  .quiz-final.show{display:block}
+  .quiz-final .puntuacio{
+    font-size:3.5rem;
+    font-weight:900;
+    background:linear-gradient(135deg,#22d3ee,#a5f3fc);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    line-height:1;margin-bottom:10px;
+  }
+  .quiz-final p{color:#9aa5b5;margin-bottom:20px}
+
+  /* ============ SPARKLE ============ */
+  .sparkle-trail{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:9998;
+    animation:sparkleFade 1s ease-out forwards;
+  }
+  @keyframes sparkleFade{0%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+
+  /* ============ NAV FINAL ============ */
+  .seguir-nav{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:26px 0 10px;
+  }
+  .seguir-nav a{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:16px 14px;
+    text-align:center;
+    text-decoration:none;
+    color:#c3ccd9;
+    font-size:.88rem;
+    font-weight:600;
+    transition:all .25s;
+  }
+  .seguir-nav a:hover{
+    transform:translateY(-3px);
+    border-color:rgba(34,211,238,.4);
+    color:#a5f3fc;
+  }
+  .seguir-nav a .emoji{display:block;font-size:1.5rem;margin-bottom:6px}
+  .seguir-nav a.actiu{border-color:rgba(34,211,238,.35);color:#22d3ee}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:640px){
+    .hero{padding:70px 16px 40px}
+    .hero-icon{width:88px;height:88px;font-size:38px}
+    .contenidor{padding:10px 16px 70px}
+    .sim-canvas-wrap{height:300px}
+    .sim-controls{grid-template-columns:1fr;padding:18px}
+    .formula-legend{font-size:.82rem;gap:12px}
+    .seccio{margin-bottom:50px}
+    .parts-grid{grid-template-columns:1fr}
+    .seccio-titol h2{font-size:1.2rem}
+    .quiz{padding:20px}
+    .btn-tornar{padding:8px 14px;font-size:.8rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="estrelles"></canvas>
+<div class="nebulosa"></div>
+
+<a class="btn-tornar" href="index.html">
+  <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  Tornar
+</a>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="hero-icon">⛰️</div>
+  <h1>El Pla Inclinat</h1>
+  <p class="subtitol">Una simple rampa et permet aixecar càrregues que mai podries aixecar en vertical. És la màquina que va construir les piràmides i que encara salva els camions cada dia.</p>
+  <div class="badge">
+    <iconify-icon icon="solar:book-bold-duotone"></iconify-icon>
+    Teoria · Màquines simples · Física
+  </div>
+</div>
+
+<div class="contenidor">
+
+  <!-- ============ 1. QUÈ ÉS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">1</div>
+      <h2>Què és un pla inclinat?</h2>
+    </div>
+    <p>Un <strong>pla inclinat</strong> és una superfície plana i rígida col·locada en <em>pendent</em>, formant un angle respecte a l'horitzontal. Permet aixecar objectes d'un nivell a un altre <strong>sense haver-los d'aixecar en vertical</strong>: en comptes de fer una força enorme sobre poca distància, fas una força petita sobre molta distància.</p>
+    <p>És una de les <strong>sis màquines simples</strong> clàssiques. De fet, dos altres membres de la família —el <a href="cargol.html">cargol</a> i el tascó— no són res més que un pla inclinat <em>enrotllat</em> o <em>esmolat</em>!</p>
+
+    <div class="destacat">
+      <h4>🎯 Idea clau</h4>
+      <p>El pla inclinat <strong>intercanvia distància per força</strong>: com més suau és el pendent (angle petit), menys força necessites... però més camí has de fer. És el mateix principi que la <a href="palanca.html">palanca</a> i la <a href="politja.html">politja</a>: l'avantatge mecànic mai surt de franc.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. PARTS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">2</div>
+      <h2>Les parts del pla inclinat</h2>
+    </div>
+    <p>Fixa't en els elements que formen un pla inclinat i les forces que hi actuen:</p>
+
+    <div class="diagrama">
+      <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+        <!-- Terra -->
+        <line x1="40" y1="280" x2="480" y2="280" stroke="#5a6a7a" stroke-width="3"/>
+        <line x1="60" y1="286" x2="50" y2="298" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="100" y1="286" x2="90" y2="298" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="140" y1="286" x2="130" y2="298" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="180" y1="286" x2="170" y2="298" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="220" y1="286" x2="210" y2="298" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="260" y1="286" x2="250" y2="298" stroke="#5a6a7a" stroke-width="2"/>
+        <line x1="300" y1="286" x2="290" y2="298" stroke="#5a6a7a" stroke-width="2"/>
+
+        <!-- Triangle del pla -->
+        <polygon points="80,280 420,280 420,120" fill="rgba(8,145,178,.12)" stroke="#22d3ee" stroke-width="2.5"/>
+        <line x1="80" y1="280" x2="420" y2="120" stroke="#67e8f9" stroke-width="4"/>
+
+        <!-- Angle -->
+        <path d="M 140 280 A 60 60 0 0 0 133 252" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="140" y="262" fill="#fbbf24" font-size="17" font-family="Arial" font-style="italic" font-weight="bold">θ</text>
+
+        <!-- Caixa sobre el pla -->
+        <g transform="rotate(-25.4 250 200)">
+          <rect x="215" y="165" width="70" height="52" rx="7" fill="#f59e0b" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="238" y="198" fill="#fff" font-size="17" font-family="Arial" font-weight="bold">m</text>
+        </g>
+
+        <!-- Fletxa de l'esforç (paral·lela al pla, amunt) -->
+        <line x1="232" y1="212" x2="172" y2="240" stroke="#34d399" stroke-width="5"/>
+        <polygon points="158,246 180,235 180,252" fill="#34d399"/>
+        <text x="140" y="228" fill="#34d399" font-size="15" font-family="Arial" font-weight="bold">F</text>
+
+        <!-- Fletxa del pes (vertical avall) -->
+        <line x1="252" y1="216" x2="252" y2="266" stroke="#fb7185" stroke-width="4"/>
+        <polygon points="252,280 244,262 260,262" fill="#fb7185"/>
+        <text x="258" y="252" fill="#fb7185" font-size="15" font-family="Arial" font-weight="bold">P = mg</text>
+
+        <!-- Fletxa normal (perpendicular al pla) -->
+        <line x1="262" y1="196" x2="300" y2="152" stroke="#60a5fa" stroke-width="3"/>
+        <polygon points="306,142 292,158 308,156" fill="#60a5fa"/>
+        <text x="308" y="150" fill="#60a5fa" font-size="14" font-family="Arial" font-weight="bold">N</text>
+
+        <!-- Alçada h -->
+        <line x1="440" y1="120" x2="440" y2="280" stroke="#c4b5fd" stroke-width="1.5"/>
+        <line x1="434" y1="120" x2="446" y2="120" stroke="#c4b5fd" stroke-width="1.5"/>
+        <line x1="434" y1="280" x2="446" y2="280" stroke="#c4b5fd" stroke-width="1.5"/>
+        <text x="450" y="205" fill="#c4b5fd" font-size="16" font-family="Arial" font-style="italic" font-weight="bold">h</text>
+
+        <!-- Longitud L -->
+        <text x="200" y="150" fill="#fde68a" font-size="16" font-family="Arial" font-style="italic" font-weight="bold" transform="rotate(-25.4 230 160)">L</text>
+      </svg>
+    </div>
+
+    <div class="parts-grid">
+      <div class="part">
+        <div class="ico">📐</div>
+        <h3>Angle de pendent (θ)</h3>
+        <p>L'angle entre el pla i l'horitzontal. Com més petit és, menys força necessites.</p>
+      </div>
+      <div class="part">
+        <div class="ico">📏</div>
+        <h3>Longitud del pla (L)</h3>
+        <p>El camí que recorre l'objecte per la rampa. Sempre és més llarg que l'alçada.</p>
+      </div>
+      <div class="part">
+        <div class="ico">⬆️</div>
+        <h3>Alçada (h)</h3>
+        <p>El desnivell que vols superar. És el que realment vols guanyar.</p>
+      </div>
+      <div class="part">
+        <div class="ico">📦</div>
+        <h3>Càrrega (m)</h3>
+        <p>L'objecte que vols aixecar. El seu pes (mg) és la resistència que has de vèncer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. FÓRMULA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">3</div>
+      <h2>La fórmula: com es redueix la força</h2>
+    </div>
+    <p>Quan puges un objecte per un pla inclinat <strong>sense fregament</strong>, la força que has d'aplicar (paral·lela al pla) és només una <em>fracció</em> del pes:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Força necessària (sense fregament)</p>
+      <div class="formula-principal">
+        F = m · g · sin θ
+      </div>
+      <div class="formula-legend">
+        <span><strong>F</strong> = força aplicada (N)</span>
+        <span><strong>m</strong> = massa (kg)</span>
+        <span><strong>g</strong> = gravetat (9,81 m/s²)</span>
+        <span><strong>θ</strong> = angle del pendent</span>
+      </div>
+    </div>
+
+    <p>I l'<strong>avantatge mecànic</strong> es pot calcular de dues maneres equivalents: amb les longituds o amb l'angle:</p>
+
+    <div class="formula-card">
+      <p style="color:#9aa5b5;font-size:.9rem;margin-bottom:8px">Avantatge mecànic</p>
+      <div class="formula-principal">
+        AM = <span class="frac"><span class="num">L</span><span class="den">h</span></span> =
+        <span class="frac"><span class="num">1</span><span class="den">sin θ</span></span>
+      </div>
+      <div class="formula-legend">
+        <span><strong>L</strong> = longitud del pla (m)</span>
+        <span><strong>h</strong> = alçada (m)</span>
+        <span><strong>θ</strong> = angle del pendent</span>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>🔎 Exemple ràpid</h4>
+      <p>Vols pujar una caixa de <strong>100 kg</strong> a un camió amb una rampa de <strong>30°</strong> (g = 10 m/s²). Llavors: F = 100 · 10 · sin 30° = 1000 · 0,5 = <em>500 N</em>. En lloc de sostenir 1.000 N en vertical, en prou feines n'has de fer 500! L'AM és 2.</p>
+    </div>
+
+    <div class="avis">
+      <h4>⚠️ El fregament existeix!</h4>
+      <p>A la vida real, la superfície mai és perfecta i has de vèncer també el <strong>fregament</strong>: F = m·g·sin θ + <strong>μ</strong>·m·g·cos θ (on μ és el coeficient de fregament). Per això les rampes massa suaus poden ser contraproduents: el fregament es menja l'avantatge.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. SIMULADOR ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">4</div>
+      <h2>Prova-ho tu mateix!</h2>
+    </div>
+    <p>Ajusta l'angle de la rampa, la massa de la caixa i el fregament de la superfície. Clica <strong>"Fer pujar la caixa"</strong> per veure l'animació i comprova com la força necessària canvia.</p>
+
+    <div class="simulador">
+      <div class="sim-canvas-wrap">
+        <canvas id="simCanvas"></canvas>
+      </div>
+      <div class="sim-controls">
+        <div class="control">
+          <label>Angle del pendent (θ) <span class="val" id="valAngle">30°</span></label>
+          <input type="range" id="ctrlAngle" min="5" max="60" step="1" value="30">
+        </div>
+        <div class="control">
+          <label>Massa de la caixa (m) <span class="val" id="valM">100 kg</span></label>
+          <input type="range" id="ctrlM" min="10" max="300" step="5" value="100">
+        </div>
+        <div class="control">
+          <label>Fregament (μ) <span class="val" id="valMu">0,00</span></label>
+          <input type="range" id="ctrlMu" min="0" max="0.5" step="0.01" value="0">
+        </div>
+        <div class="sim-resultat">
+          <div class="resultat-item">
+            <div class="r-label">Pes (P = mg)</div>
+            <div class="r-val"><span id="resP">1000</span><span class="r-unit">N</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Força necessària (F)</div>
+            <div class="r-val"><span id="resF">500</span><span class="r-unit">N</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Avantatge (AM)</div>
+            <div class="r-val"><span id="resAM">2,0</span><span class="r-unit">×</span></div>
+          </div>
+          <div class="resultat-item">
+            <div class="r-label">Longitud de rampa (L)</div>
+            <div class="r-val"><span id="resL">4,0</span><span class="r-unit">m</span></div>
+          </div>
+        </div>
+        <div class="sim-botons">
+          <button class="sim-btn primari" id="btnPujar">
+            <iconify-icon icon="solar:arrow-up-bold"></iconify-icon>
+            Fer pujar la caixa
+          </button>
+          <button class="sim-btn" id="btnReset">
+            <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="destacat">
+      <h4>💡 Experimenta això</h4>
+      <p>1. Amb 30°, l'AM és 2. Baixa l'angle fins a <strong>10°</strong>: l'AM puja a gairebé 6! Menys força... però la rampa és molt més llarga.</p>
+      <p style="margin-top:6px">2. Puja l'angle fins a <strong>60°</strong>: la força necessària s'acosta al pes complet. En vertical (90°) no hi hauria cap avantatge.</p>
+      <p style="margin-top:6px">3. Afegeix fregament (μ = 0,3) i fixa't com la força real supera la teòrica. Amb un angle petit i molt fregament, pots acabar fent <strong>més</strong> força que en vertical!</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. FAMÍLIA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">5</div>
+      <h2>La família del pla inclinat</h2>
+    </div>
+    <p>El pla inclinat té dos parents molt propers que comparteixen exactament el mateix principi:</p>
+
+    <div class="tipus-grid">
+      <div class="tipus">
+        <span class="ordre">El clàssic</span>
+        <span class="ico">⛰️</span>
+        <h3>La rampa</h3>
+        <p>El pla inclinat tal com és. Un camí en pendent que substitueix l'aixecament vertical.</p>
+        <p style="margin-top:10px"><strong style="color:#22d3ee">Exemples:</strong> rampa de càrrega, rampa de cadires de rodes, tobogan, pista d'esquí.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">El punxegut</span>
+        <span class="ico">🪓</span>
+        <h3>El tascó</h3>
+        <p>Dos plans inclinats units per la base. Converteix una força de <em>cop</em> en dues forces laterals que separen o subjecten.</p>
+        <p style="margin-top:10px"><strong style="color:#22d3ee">Exemples:</strong> destral, ganivet, clau, punxó, dents d'una serra.</p>
+      </div>
+      <div class="tipus">
+        <span class="ordre">L'enrotllat</span>
+        <span class="ico">🔩</span>
+        <h3>El cargol</h3>
+        <p>Un pla inclinat <em>enrotllat</em> al voltant d'un cilindre. Cada volta de rosca fa pujar la càrrega una mica. En tens la teoria completa <a href="cargol.html">aquí</a>.</p>
+        <p style="margin-top:10px"><strong style="color:#22d3ee">Exemples:</strong> cargols, taps de rosca, premses, cargol d'Arquimedes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. TAULA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">6</div>
+      <h2>Com canvia la força amb l'angle</h2>
+    </div>
+    <p>Per a una càrrega de <strong>1.000 N</strong> (uns 100 kg), aquesta taula mostra la força necessària segons l'angle de la rampa:</p>
+
+    <div class="taula-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Angle (θ)</th>
+            <th>AM = 1/sin θ</th>
+            <th>Força (F)</th>
+            <th>Camp que recorres</th>
+            <th>Veredicte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5°</td><td class="si">11,5</td><td class="si">87 N</td><td>11,5 m per 1 m d'altura</td><td>Molt de guany, molt camí</td></tr>
+          <tr><td>10°</td><td class="si">5,8</td><td class="si">174 N</td><td>5,8 m per 1 m</td><td>Molt eficient</td></tr>
+          <tr><td>30°</td><td>2,0</td><td>500 N</td><td>2 m per 1 m</td><td>Equilibri raonable</td></tr>
+          <tr><td>45°</td><td>1,4</td><td>707 N</td><td>1,4 m per 1 m</td><td>Poc guany</td></tr>
+          <tr><td>60°</td><td class="no">1,15</td><td class="no">866 N</td><td>1,15 m per 1 m</td><td>Gairebé vertical</td></tr>
+          <tr><td>90°</td><td class="no">1,0</td><td class="no">1.000 N</td><td>1 m per 1 m</td><td>Aixecar en vertical!</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info">
+      <h4>🔑 Conclusió</h4>
+      <p>Els angles petits donen grans avantatges mecànics. Per això les carreteres de muntanya fan <strong>revolts i zigzags</strong>: allarguen el camí per reduir el pendent efectiu i el motor no s'ofega.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. HISTÒRIA ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">7</div>
+      <h2>Una mica d'història</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="any">FA 3.000 ANYS</div>
+        <h4>Les piràmides d'Egipte</h4>
+        <p>Com es van aixecar blocs de 2 tones fins a 140 m d'altura? La teoria més acceptada és l'ús de <strong>rampes de terra</strong> que augmentaven de longitud a mesura que la piràmide pujava. Amb un AM de 10 o més, centenars de treballadors podien arrossegar cada bloc.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLE III aC</div>
+        <h4>Arquimedes el teoritza</h4>
+        <p>Arquimedes no només va estudiar la palanca: també va analitzar el pla inclinat i va calcular la força necessària per a cada angle, demostrant que el principi era el mateix.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLES XVIII–XIX</div>
+        <h4>Les carreteres de muntanya</h4>
+        <p>Enginyers com els dels passos alpins van dissenyar carreteres en zigzag perquè els carruatges i els primers automòbils poguessin superar pendents impossibles en línia recta.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="any">SEGLE XXI</div>
+        <h4>Rampes a tot arreu</h4>
+        <p>Rampes de càrrega de camions, accessibilitat universal (cadires de rodes), pistes de skate, tobogans, escales mecàniques... El pla inclinat és una de les màquines més presents del dia a dia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. APLICACIONS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">8</div>
+      <h2>Aplicacions al món real</h2>
+    </div>
+    <div class="apps-grid">
+      <div class="app">
+        <span class="emoji">🚚</span>
+        <h3>Rampa de càrrega</h3>
+        <p>Els magatzems fan servir rampes per pujar carretons i palets als camions sense grua.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">♿</span>
+        <h3>Accessibilitat</h3>
+        <p>Les rampes de les voreres permeten moure cadires de rodes i cotxets amb un esforç mínim.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🛣️</span>
+        <h3>Revolts de muntanya</h3>
+        <p>Les carreteres en zigzag redueixen el pendent efectiu perquè els vehicles puguin pujar.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🪓</span>
+        <h3>Eines de tall</h3>
+        <p>Destrals, ganivets i serres són tascos: plans inclinats dobles que separen les fibres.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">⛷️</span>
+        <h3>Esports d'hivern</h3>
+        <p>Pistes d'esquí, trampolins i salts de neu: tots juguen amb angles i pendents.</p>
+      </div>
+      <div class="app">
+        <span class="emoji">🎢</span>
+        <h3>Parcs temàtics</h3>
+        <p>Els muntanyes russes acumulen energia pujant per plans inclinats per gastar-la després en caigudes espectaculars.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CURIOSITATS ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">9</div>
+      <h2>Curiositats</h2>
+    </div>
+    <div class="curiositats">
+      <div class="curiositat">
+        <span class="ico">🇪🇬</span>
+        <h3>La rampa de la Gran Piràmide</h3>
+        <p>Alguns arqueòlegs calculen que la rampa d'accés a la Gran Piràmide de Kheops podria haver tingut més d'1 km de longitud per mantenir un pendent prou suau.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🚂</span>
+        <h3>Trens en espiral</h3>
+        <p>A les muntanyes, alguns trens fan túnels en espiral: pugen "en cercle" dins de la pròpia muntanya per guanyar alçada a poc a poc.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🧀</span>
+        <h3>El tall perfecte</h3>
+        <p>Un ganivet ben esmolat és un pla inclinat d'angle minúscul: com més fi és el tall, més gran és l'avantatge mecànic i menys força necessites per tallar.</p>
+      </div>
+      <div class="curiositat">
+        <span class="ico">🐌</span>
+        <h3>Els animals també hi pugen</h3>
+        <p>Les formigues transporten càrregues vegades el seu pes pujant per tiges inclinades: instintivament trien els camins amb menys pendent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. QUIZ ============ -->
+  <section class="seccio">
+    <div class="seccio-titol">
+      <div class="num">10</div>
+      <h2>Posa't a prova!</h2>
+    </div>
+    <p>5 preguntes ràpides per veure si domines el pla inclinat. Endavant!</p>
+
+    <div class="quiz" id="quiz">
+      <div class="quiz-progres">
+        <div class="quiz-progres-bar" id="quizBar"></div>
+      </div>
+      <div id="quizContingut"></div>
+      <div class="quiz-final" id="quizFinal">
+        <div class="puntuacio" id="quizPuntuacio">0/5</div>
+        <p id="quizMissatge">Continua aprenent!</p>
+        <button class="sim-btn primari" onclick="reiniciarQuiz()">
+          <iconify-icon icon="solar:refresh-bold"></iconify-icon>
+          Tornar-ho a provar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NAV FINAL ============ -->
+  <div class="seguir-nav">
+    <a href="pendol.html"><span class="emoji">⏱️</span>Pèndol</a>
+    <a href="politja.html"><span class="emoji">🔄</span>Politja</a>
+    <a href="palanca.html"><span class="emoji">⚖️</span>Palanca</a>
+    <a class="actiu" href="pla-inclinat.html"><span class="emoji">⛰️</span>Pla inclinat</a>
+    <a href="cargol.html"><span class="emoji">🔩</span>Cargol</a>
+    <a href="roda.html"><span class="emoji">🛞</span>Roda i eix</a>
+    <a href="activitats.html"><span class="emoji">🎯</span>Activitats</a>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#5c6678;font-size:.85rem">
+    <p>Fet amb 🧡 per a l'aula de Tecnologia · 2n d'ESO</p>
+    <p style="margin-top:6px"><a href="index.html" style="color:#22d3ee;text-decoration:none">← Tornar al menú principal</a></p>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   ESTRELLES DE FONS
+   ============================================================ */
+const canvasEst = document.getElementById('estrelles');
+const ctxEst = canvasEst.getContext('2d');
+function midaEst(){ canvasEst.width = innerWidth; canvasEst.height = innerHeight; }
+midaEst(); addEventListener('resize', midaEst);
+const estrelles = [];
+for (let i = 0; i < 220; i++){
+  estrelles.push({
+    x: Math.random(), y: Math.random(),
+    r: Math.random()*1.2+0.25,
+    fase: Math.random()*Math.PI*2,
+    vel: 0.004+Math.random()*0.012,
+    color: ['255,255,255','255,255,255','205,218,255','255,228,196'][Math.floor(Math.random()*4)]
+  });
+}
+function animaEst(){
+  ctxEst.clearRect(0,0,canvasEst.width,canvasEst.height);
+  for (const e of estrelles){
+    e.fase += e.vel;
+    const a = 0.2 + Math.abs(Math.sin(e.fase))*0.7;
+    ctxEst.beginPath();
+    ctxEst.arc(e.x*canvasEst.width, e.y*canvasEst.height, e.r, 0, Math.PI*2);
+    ctxEst.fillStyle = `rgba(${e.color},${a})`;
+    ctxEst.fill();
+  }
+  requestAnimationFrame(animaEst);
+}
+animaEst();
+
+/* ============================================================
+   SPARKLE TRAIL
+   ============================================================ */
+const spkColors = ['#06b6d4','#22d3ee','#67e8f9','#a5f3fc','#60a5fa'];
+let spkTimer = 0;
+addEventListener('mousemove', e => {
+  spkTimer++;
+  if (spkTimer % 5) return;
+  const s = document.createElement('div');
+  s.className = 'sparkle-trail';
+  s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+  const c = spkColors[Math.floor(Math.random()*spkColors.length)];
+  s.style.background = c;
+  s.style.boxShadow = '0 0 8px ' + c;
+  const sz = 2 + Math.random()*3;
+  s.style.width = s.style.height = sz + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+});
+
+/* ============================================================
+   SIMULADOR DEL PLA INCLINAT
+   ============================================================ */
+const simCanvas = document.getElementById('simCanvas');
+const simCtx = simCanvas.getContext('2d');
+let simW, simH;
+
+function resizeSim(){
+  const wrap = simCanvas.parentElement;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  simW = wrap.clientWidth;
+  simH = wrap.clientHeight;
+  simCanvas.width = simW * dpr;
+  simCanvas.height = simH * dpr;
+  simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeSim();
+addEventListener('resize', () => { resizeSim(); });
+
+const sim = {
+  angle: 30,     // graus
+  m: 100,        // kg
+  mu: 0,         // coeficient de fregament
+  h: 2,          // alçada fixa (m)
+  progres: 0,    // posició de la caixa a la rampa (0..1)
+  animant: false
+};
+
+function fmt(n, d=2){ return n.toFixed(d).replace('.', ','); }
+
+function actualitzaValors(){
+  document.getElementById('valAngle').textContent = sim.angle + '°';
+  document.getElementById('valM').textContent = Math.round(sim.m) + ' kg';
+  document.getElementById('valMu').textContent = fmt(sim.mu, 2);
+
+  const g = 9.81;
+  const rad = sim.angle * Math.PI / 180;
+  const P = sim.m * g;
+  const F = P * Math.sin(rad) + sim.mu * P * Math.cos(rad);
+  const AM = 1 / Math.sin(rad);
+  const L = sim.h / Math.sin(rad);
+
+  document.getElementById('resP').textContent = Math.round(P);
+  document.getElementById('resF').textContent = Math.round(F);
+  document.getElementById('resAM').textContent = fmt(AM, 2);
+  document.getElementById('resL').textContent = fmt(L, 1);
+}
+
+document.getElementById('ctrlAngle').addEventListener('input', e => { sim.angle = parseFloat(e.target.value); actualitzaValors(); });
+document.getElementById('ctrlM').addEventListener('input', e => { sim.m = parseFloat(e.target.value); actualitzaValors(); });
+document.getElementById('ctrlMu').addEventListener('input', e => { sim.mu = parseFloat(e.target.value); actualitzaValors(); });
+
+document.getElementById('btnPujar').addEventListener('click', () => {
+  if (sim.progres >= 1) sim.progres = 0;
+  sim.animant = true;
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  sim.progres = 0;
+  sim.animant = false;
+});
+
+function dibuixaFletxa(x1, y1, x2, y2, color, ample){
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  const cap = 10;
+  simCtx.strokeStyle = color;
+  simCtx.lineWidth = ample;
+  simCtx.beginPath();
+  simCtx.moveTo(x1, y1);
+  simCtx.lineTo(x2 - Math.cos(angle) * cap * 0.8, y2 - Math.sin(angle) * cap * 0.8);
+  simCtx.stroke();
+  simCtx.beginPath();
+  simCtx.moveTo(x2, y2);
+  simCtx.lineTo(x2 - Math.cos(angle - 0.45) * cap, y2 - Math.sin(angle + 0.45) * cap);
+  simCtx.lineTo(x2 - Math.cos(angle + 0.45) * cap, y2 - Math.sin(angle + 0.45) * cap);
+  simCtx.closePath();
+  simCtx.fillStyle = color;
+  simCtx.fill();
+}
+
+function dibuixaPla(){
+  simCtx.clearRect(0, 0, simW, simH);
+
+  const terra = simH * 0.78;
+  const x0 = simW * 0.12;          // inici de la rampa (a terra)
+  const x1 = simW * 0.88;          // fi de la rampa (base de dalt)
+  const rad = sim.angle * Math.PI / 180;
+  const ampladaBase = x1 - x0;
+  const alçada = Math.min(ampladaBase * Math.tan(rad), terra - 60);
+  const y1 = terra - alçada;
+
+  // Terra
+  simCtx.strokeStyle = '#3a4a5a';
+  simCtx.lineWidth = 3;
+  simCtx.beginPath();
+  simCtx.moveTo(30, terra);
+  simCtx.lineTo(simW - 30, terra);
+  simCtx.stroke();
+  simCtx.lineWidth = 2;
+  for (let x = 45; x < simW - 30; x += 42){
+    simCtx.beginPath();
+    simCtx.moveTo(x, terra + 4);
+    simCtx.lineTo(x - 10, terra + 18);
+    simCtx.stroke();
+  }
+
+  // Triangle del pla
+  simCtx.beginPath();
+  simCtx.moveTo(x0, terra);
+  simCtx.lineTo(x1, terra);
+  simCtx.lineTo(x1, y1);
+  simCtx.closePath();
+  const gradPla = simCtx.createLinearGradient(x0, terra, x1, y1);
+  gradPla.addColorStop(0, 'rgba(8,145,178,.16)');
+  gradPla.addColorStop(1, 'rgba(34,211,238,.05)');
+  simCtx.fillStyle = gradPla;
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(34,211,238,.5)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+
+  // Superfície de la rampa
+  simCtx.beginPath();
+  simCtx.moveTo(x0, terra);
+  simCtx.lineTo(x1, y1);
+  simCtx.strokeStyle = '#22d3ee';
+  simCtx.lineWidth = 4;
+  simCtx.stroke();
+
+  // Angle
+  simCtx.beginPath();
+  simCtx.arc(x0, terra, 52, -rad, 0);
+  simCtx.strokeStyle = '#fbbf24';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+  simCtx.fillStyle = '#fbbf24';
+  simCtx.font = 'bold 15px Arial';
+  simCtx.textAlign = 'left';
+  simCtx.fillText('θ = ' + sim.angle + '°', x0 + 62, terra - 12);
+
+  // Caixa sobre la rampa
+  const p = sim.progres;
+  const bx = x0 + (x1 - x0) * p;
+  const by = terra - alçada * p;
+  const costat = 26 + Math.min(sim.m / 12, 20);
+
+  simCtx.save();
+  simCtx.translate(bx, by);
+  simCtx.rotate(-rad);
+  const gradCaixa = simCtx.createLinearGradient(-costat, -costat, costat, costat);
+  gradCaixa.addColorStop(0, '#fbbf24');
+  gradCaixa.addColorStop(1, '#d97706');
+  simCtx.fillStyle = gradCaixa;
+  simCtx.beginPath();
+  simCtx.roundRect(-costat, -costat * 1.4, costat * 2, costat * 1.4, 7);
+  simCtx.fill();
+  simCtx.strokeStyle = 'rgba(253,230,138,.5)';
+  simCtx.lineWidth = 2;
+  simCtx.stroke();
+  simCtx.fillStyle = '#fff';
+  simCtx.font = 'bold 14px Arial';
+  simCtx.textAlign = 'center';
+  simCtx.fillText(Math.round(sim.m) + ' kg', 0, -costat * 0.6);
+  simCtx.restore();
+
+  // Fletxa de la força (paral·lela a la rampa, cap amunt)
+  const fOrigenX = bx - Math.cos(rad) * (costat * 1.2);
+  const fOrigenY = by + Math.sin(rad) * (costat * 1.2);
+  dibuixaFletxa(fOrigenX, fOrigenY,
+    fOrigenX + Math.cos(rad) * 74, fOrigenY - Math.sin(rad) * 74,
+    '#34d399', 5);
+  simCtx.fillStyle = '#34d399';
+  simCtx.font = 'bold 14px Arial';
+  simCtx.textAlign = 'right';
+  simCtx.fillText('F', fOrigenX - Math.cos(rad) * 6, fOrigenY + Math.sin(rad) * 6 + 16);
+
+  // Fletxa del pes (vertical avall)
+  dibuixaFletxa(bx, by + 4, bx, by + 72, '#fb7185', 4);
+  simCtx.fillStyle = '#fb7185';
+  simCtx.textAlign = 'left';
+  simCtx.fillText('mg', bx + 8, by + 72);
+
+  // Alçada (línia discontínua)
+  simCtx.setLineDash([6, 6]);
+  simCtx.strokeStyle = 'rgba(196,181,253,.6)';
+  simCtx.lineWidth = 1.5;
+  simCtx.beginPath();
+  simCtx.moveTo(x1 + 18, y1);
+  simCtx.lineTo(x1 + 18, terra);
+  simCtx.stroke();
+  simCtx.setLineDash([]);
+  simCtx.fillStyle = '#c4b5fd';
+  simCtx.font = 'bold 14px Arial';
+  simCtx.textAlign = 'left';
+  simCtx.fillText('h = 2 m', x1 + 26, (y1 + terra) / 2);
+
+  // Etiqueta F
+  const g = 9.81;
+  const P = sim.m * g;
+  const F = P * Math.sin(rad) + sim.mu * P * Math.cos(rad);
+  simCtx.fillStyle = 'rgba(255,255,255,.7)';
+  simCtx.font = 'bold 15px Arial';
+  simCtx.textAlign = 'left';
+  simCtx.fillText('F = ' + Math.round(F) + ' N  ·  AM = ' + fmt(1 / Math.sin(rad), 2), 18, 30);
+}
+
+function animaSim(){
+  if (sim.animant){
+    sim.progres += 0.006;
+    if (sim.progres >= 1){
+      sim.progres = 1;
+      sim.animant = false;
+    }
+  }
+  dibuixaPla();
+  requestAnimationFrame(animaSim);
+}
+
+actualitzaValors();
+requestAnimationFrame(animaSim);
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+const preguntesQuiz = [
+  {
+    pregunta: "Quan l'angle d'un pla inclinat augmenta, la força necessària per pujar la càrrega...",
+    opcions: ["Disminueix", "Augmenta", "No canvia", "Es fa zero"],
+    correcte: 1,
+    explicacio: "Correcte! Com més vertical és la rampa (angle gran), més s'acosta la força necessària al pes complet de la càrrega."
+  },
+  {
+    pregunta: "Una rampa té 2 m d'alçada i 8 m de longitud. Quin és el seu avantatge mecànic?",
+    opcions: ["2", "4", "0,25", "16"],
+    correcte: 1,
+    explicacio: "Correcte! AM = L/h = 8/2 = 4. Amb una quarta part de la força serà prou... però faràs 8 metres de camí."
+  },
+  {
+    pregunta: "Quina fórmula calcula la força en un pla inclinat sense fregament?",
+    opcions: ["F = m · g · cos θ", "F = m · g · sin θ", "F = m · g · tan θ", "F = m · g"],
+    correcte: 1,
+    explicacio: "Correcte! F = m·g·sin θ. La component del pes paral·lela al pla és la que has de vèncer."
+  },
+  {
+    pregunta: "El tascó (com un destral o un clau) és una variant de...",
+    opcions: ["La politja", "La roda i l'eix", "El pla inclinat", "El pèndol"],
+    correcte: 2,
+    explicacio: "Correcte! El tascó són dos plans inclinats units per la base. També el cargol és un pla inclinat enrotllat."
+  },
+  {
+    pregunta: "Per què les carreteres de muntanya fan revolts en zigzag?",
+    opcions: ["Per fer més bonics els paisatges", "Per reduir el pendent efectiu i estalviar combustible", "Perquè la llei ho obliga", "Per evitar els animals"],
+    correcte: 1,
+    explicacio: "Correcte! Allargant el camí es redueix l'angle efectiu del pendent, de manera que el motor ha de fer menys força... tot i que recorre més distància."
+  }
+];
+
+let quizActual = 0;
+let quizEncerts = 0;
+
+function mostrarPregunta(){
+  const contingut = document.getElementById('quizContingut');
+  const final = document.getElementById('quizFinal');
+  const bar = document.getElementById('quizBar');
+
+  if (quizActual >= preguntesQuiz.length){
+    contingut.innerHTML = '';
+    final.classList.add('show');
+    bar.style.width = '100%';
+    document.getElementById('quizPuntuacio').textContent = quizEncerts + '/' + preguntesQuiz.length;
+    let missatge = '';
+    if (quizEncerts === 5) missatge = '🌟 Perfecte! Domines els pendents com un enginyer!';
+    else if (quizEncerts >= 3) missatge = '👏 Molt bé! Ho has entès força bé.';
+    else missatge = '📚 Continua aprenent! Torna a llegir la teoria.';
+    document.getElementById('quizMissatge').textContent = missatge;
+    return;
+  }
+
+  final.classList.remove('show');
+  const p = preguntesQuiz[quizActual];
+  bar.style.width = (quizActual / preguntesQuiz.length * 100) + '%';
+
+  const lletres = ['A', 'B', 'C', 'D'];
+  let opcionsHTML = '';
+  p.opcions.forEach((op, i) => {
+    opcionsHTML += `
+      <button class="quiz-opcio" data-i="${i}">
+        <span class="lletra">${lletres[i]}</span>
+        <span>${op}</span>
+      </button>
+    `;
+  });
+
+  contingut.innerHTML = `
+    <div class="quiz-pregunta">${quizActual + 1}. ${p.pregunta}</div>
+    <div class="quiz-opcions">${opcionsHTML}</div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  `;
+
+  document.querySelectorAll('.quiz-opcio').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.i);
+      const correcte = i === p.correcte;
+      const feedback = document.getElementById('quizFeedback');
+
+      document.querySelectorAll('.quiz-opcio').forEach(b => {
+        b.disabled = true;
+        const bi = parseInt(b.dataset.i);
+        if (bi === p.correcte) b.classList.add('correcte');
+        else if (bi === i && !correcte) b.classList.add('incorrecte');
+      });
+
+      if (correcte){
+        quizEncerts++;
+        feedback.className = 'quiz-feedback ok show';
+        feedback.textContent = '✅ ' + p.explicacio;
+      } else {
+        feedback.className = 'quiz-feedback ko show';
+        feedback.textContent = '❌ ' + p.explicacio;
+      }
+
+      setTimeout(() => {
+        quizActual++;
+        mostrarPregunta();
+      }, 2200);
+    });
+  });
+}
+
+function reiniciarQuiz(){
+  quizActual = 0;
+  quizEncerts = 0;
+  document.getElementById('quizFinal').classList.remove('show');
+  mostrarPregunta();
+}
+
+mostrarPregunta();
+</script>
+</body>
+</html>

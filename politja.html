@@ -490,6 +490,33 @@
   }
   @keyframes sparkleFade{0%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
 
+  /* ============ NAV FINAL ============ */
+  .seguir-nav{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:26px 0 10px;
+  }
+  .seguir-nav a{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:16px 14px;
+    text-align:center;
+    text-decoration:none;
+    color:#c3ccd9;
+    font-size:.88rem;
+    font-weight:600;
+    transition:all .25s;
+  }
+  .seguir-nav a:hover{
+    transform:translateY(-3px);
+    border-color:rgba(167,139,250,.4);
+    color:#c4b5fd;
+  }
+  .seguir-nav a .emoji{display:block;font-size:1.5rem;margin-bottom:6px}
+  .seguir-nav a.actiu{border-color:rgba(167,139,250,.35);color:#a78bfa}
+
   @media(max-width:640px){
     .hero{padding:70px 16px 40px}
     .hero-icon{width:88px;height:88px;font-size:38px}
@@ -929,6 +956,16 @@
       </div>
     </div>
   </section>
+
+  <div class="seguir-nav">
+    <a href="pendol.html"><span class="emoji">⏱️</span>Pèndol</a>
+    <a class="actiu" href="politja.html"><span class="emoji">🔄</span>Politja</a>
+    <a href="palanca.html"><span class="emoji">⚖️</span>Palanca</a>
+    <a href="pla-inclinat.html"><span class="emoji">⛰️</span>Pla inclinat</a>
+    <a href="cargol.html"><span class="emoji">🔩</span>Cargol</a>
+    <a href="roda.html"><span class="emoji">🛞</span>Roda i eix</a>
+    <a href="activitats.html"><span class="emoji">🎯</span>Activitats</a>
+  </div>
 
   <div style="text-align:center;padding:20px;color:#5c6678;font-size:.85rem">
     <p>Fet amb 💜 per a l'aula de Tecnologia · 2n d'ESO</p>
